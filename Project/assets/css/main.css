@@ -1,0 +1,32 @@
+.mainGPS{
+    display: flex;
+    /* position: absolute; */
+    /* margin-left: 5%; */
+    margin-top: 4%;
+    border-radius: 7px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.error {
+	color: red;
+	margin-top:0.5rem;
+}
+
+.member{
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 7px;
+    margin-bottom: 2em;
+}
+.member img{
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+}
+
+.btn-callup{
+    background-color: rgb(0, 142, 211);
+}
+
+.btn-callup:hover{
+    transition: transform 0.4s;
+    background-color: #cadb2b;
+}

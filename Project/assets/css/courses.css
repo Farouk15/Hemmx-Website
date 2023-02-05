@@ -1,0 +1,81 @@
+.trainer2{
+    display: flex;
+}
+
+/*--------------------------------------------------------------
+# tracks
+--------------------------------------------------------------*/
+.tracks .course-item {
+  border-radius: 5px;
+  border: 1px solid #eef0ef;
+}
+.tracks .course-content {
+  padding: 15px;
+}
+.tracks .course-content h3 {
+  font-weight: 700;
+  font-size: 20px;
+}
+.tracks .course-content h3 a {
+  color: #37423b;
+  transition: 0.3s;
+}
+.tracks .course-content h3 a:hover {
+  color:  rgb(0, 142, 211);;
+}
+.tracks .course-content p {
+  font-size: 14px;
+  color: #777777;
+}
+.tracks .course-content h4 {
+  font-size: 14px;
+  background:  rgb(0, 142, 211);;
+  padding: 7px 14px;
+  color: #fff;
+  /* margin: 0; */
+}
+.tracks .course-content .price {
+  /* margin: 0; */
+  font-weight: 700;
+  font-size: 18px;
+  color: #37423b;
+}
+.tracks .trainer {
+  padding-top: 15px;
+  border-top: 1px solid #eef0ef;
+}
+.tracks .trainer .trainer-profile img {
+  max-width: 50px;
+  border-radius: 50px;
+}
+.tracks .trainer .trainer-profile span {
+  padding-left: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #5a6c60;
+}
+.tracks .trainer .trainer-rank {
+  font-size: 18px;
+  color: #657a6d;
+}
+
+.track-card{
+    width: 49%;
+    background-color: #f6f6f6;
+    padding-right: 1em;
+
+}
+
+.tracks img{
+    max-width: 60%;
+    height: auto;
+}
+
+.trackTopic{
+    display: flex; margin-left: 68%; margin-top: -50%; margin-bottom: 49%;
+}
+
+img, svg {
+    vertical-align: top;
+    align-items: left;
+}
