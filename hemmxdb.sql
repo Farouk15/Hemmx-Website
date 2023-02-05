@@ -244,6 +244,37 @@ INSERT INTO `students` (`ID`, `name`, `image`, `perfect_role`, `degree`, `phone_
 (3, 'Abdelrahman Diab', 'assets/img/Blank-Photo.jpg', 'FullStack Web Developer', 'excellent', 2147483647, 'Maadi'),
 (4, 'Mohamed Hassan', 'assets/img/Blank-Photo.jpg', 'FullStack Web Developer', 'excellent', 1003330000, 'Maadi');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tracks`
+--
+
+CREATE TABLE `tracks` (
+  `ID` int(11) NOT NULL,
+  `name` char(254) NOT NULL,
+  `image` mediumtext NOT NULL,
+  `topic` char(254) NOT NULL,
+  `C_ID` mediumtext NOT NULL,
+  `C_name` set('Scratch 1&2','App inventor 1&2','Arduino','Robot','Project','HTML','CSS','JavaScript','MySQL','NodeJS','Dart','Flutter') NOT NULL,
+  `description` mediumtext NOT NULL,
+  `instructor` char(254) NOT NULL,
+  `available_seats` smallint(255) NOT NULL,
+  `schedule` mediumtext NOT NULL,
+  `price` smallint(255) NOT NULL,
+  `duration` mediumtext NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `tracks`
+--
+
+INSERT INTO `tracks` (`ID`, `name`, `image`, `topic`, `C_ID`, `C_name`, `description`, `instructor`, `available_seats`, `schedule`, `price`, `duration`) VALUES
+(1, 'EMPOWER', 'assets/img/Blank-Photo.jpg', 'Web Development', '96,97,98,99', 'Scratch 1&2,App inventor 1&2,Arduino', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps, make circuits and enjoy animation.', 'Ahmed Majed', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(2, 'OMEGA', 'assets/img/Blank-Photo.jpg', 'Web development', '96,97,98,99', 'Robot,Project', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Students will explore the world of Internet of Things (IOT), construct models, and monitor/control through mobile.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(5, 'GOLDEN', 'assets/img/Blank-Photo.jpg', 'Web development', '96,97,98,99', 'HTML,CSS,JavaScript,MySQL,NodeJS', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and learn how to manipulate. Finally, student will learn how to create webserver, send/receive requests, and connect webpage to the database. By the end of this track, student can build a complete website, Frontend and Backend. Student can start exploring freelancing world, start real life, and promote his/her work.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(6, 'MEGA', 'assets/img/Blank-Photo.jpg', 'Multi-platform development', '96,97,98,99', 'Dart,Flutter', 'In this journey, student will develop mobile application using Flutter. Then how to integrate the application with the website and database. Finally, student will develop Mega project that cover all aspects.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks');
+
 --
 -- Indexes for dumped tables
 --
@@ -312,6 +343,12 @@ ALTER TABLE `students`
   ADD UNIQUE KEY `ID` (`ID`,`phone_number`);
 
 --
+-- Indexes for table `tracks`
+--
+ALTER TABLE `tracks`
+  ADD PRIMARY KEY (`ID`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -344,6 +381,25 @@ ALTER TABLE `latest_news`
 --
 ALTER TABLE `message`
   MODIFY `id` tinyint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+
+--
+-- AUTO_INCREMENT for table `request_registration`
+--
+ALTER TABLE `request_registration`
+  MODIFY `ID` tinyint(126) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `students`
+--
+ALTER TABLE `students`
+  MODIFY `ID` tinyint(126) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `tracks`
+--
+ALTER TABLE `tracks`
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+COMMIT;
 
 --
 -- Constraints for dumped tables
