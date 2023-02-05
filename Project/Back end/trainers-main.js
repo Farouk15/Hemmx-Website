@@ -24,4 +24,28 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
     }
 
 })
+let newinstractorsection = document.getElementById('new-instractor-section');
+fetch('http://localhost:2005/instructor').then((results)=>{return results.json();}).then((results)=>{
+    for (var i=0; i<results.results.length ; i++)
+    {  
+        newinstractorsection.innerHTML += 
+        `
+          
+        <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
+        <div class='member'>
+          <img src='./assets/img/trainers/${results.results[i].image}' class='img-fluid' alt=''>
+          <div class='member-content'>
+            <h4 style="text-align: center"><strong>${results.results[i].name}</strong></h4>
+            <span>${results.results[i].specialize}</span>
+            <br>
+            <span>${results.results[i].details}</span>
+          </div>
+        </div>
+      </div>
+
+
+      
+        
+        `
+    }})
 

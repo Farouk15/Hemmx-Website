@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 05, 2023 at 01:42 PM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Feb 05, 2023 at 11:31 PM
+-- Server version: 10.4.20-MariaDB
+-- PHP Version: 7.3.29
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -143,9 +143,9 @@ CREATE TABLE `instructors` (
 --
 
 INSERT INTO `instructors` (`id`, `name`, `image`, `specialize`, `details`) VALUES
-(1, 'Omar ahmed', 'Screenshot 2023-01-29 191357.png', 'sdafadwda', 'sdawdwdad'),
-(3, 'Omar', 'Screenshot_20221201_051814.png', 'wadwasdsssssssssssssssss', 'awdasdawdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'),
-(4, 'Omar', 'Screenshot_20221107_040512.png', 'sadwdasd', 'awwwwwwaaaaaaaaaaaaaaaaaaaaaaaa');
+(1, 'Omar ahmed', 'trainer-1.jpg', 'sdafadwda', 'sdawdwdad'),
+(3, 'Omar', 'trainer-1.jpg', 'wadwasdsssssssssssssssss', 'awdasdawdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'),
+(4, 'Omar', 'trainer-1.jpg', 'sadwdasd', 'awwwwwwaaaaaaaaaaaaaaaaaaaaaaaa');
 
 -- --------------------------------------------------------
 
