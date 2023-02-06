@@ -344,7 +344,6 @@ app.get('/category',(req,res)=>{
         res.send({'results':data})
     })
 })
-
 //==================== GET tracks from Database ==============================
 app.get('/Tracks',(req,res)=>{
     const getQuery = "SELECT * FROM tracks ";
