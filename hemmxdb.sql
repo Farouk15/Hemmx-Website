@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 06, 2023 at 09:41 AM
--- Server version: 10.4.25-MariaDB
--- PHP Version: 8.1.10
+-- Generation Time: Feb 07, 2023 at 12:29 AM
+-- Server version: 10.4.24-MariaDB
+-- PHP Version: 8.1.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -64,7 +64,7 @@ CREATE TABLE `achievements` (
   `id` smallint(10) NOT NULL,
   `title` char(50) NOT NULL,
   `description` varchar(500) NOT NULL,
-  `img` text NOT NULL,
+  `img` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`img`)),
   `type` char(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -73,7 +73,7 @@ CREATE TABLE `achievements` (
 --
 
 INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
-(2, 'hemmx', 'yuahdsvjhsfsdfsdfsdfsdfsdfsdasda', 'hagdaghj.png', 'competition');
+(7, 'hiasdbas', 'sbnajfkjkabsbjjkdsfjkdsjkdjkdjkjksjksdjk', '{\"data\":[\"ec636ef0-a674-11ed-97be-25490e93a974.jpg\",\"ec6ae900-a674-11ed-97be-25490e93a974.jpg\",\"ec6c4890-a674-11ed-97be-25490e93a974.jpg\"]}', 'competition');
 
 -- --------------------------------------------------------
 
@@ -139,9 +139,8 @@ INSERT INTO `courses` (`id`, `image`, `category_id`, `price`, `course_name`, `de
 (104, 'assets/img/Blank-Photo.jpg', 1, 110, 'test', 'test.', '2022-09-17', 1, NULL, NULL, 30, 'ggg'),
 (107, 'assets/img/Blank-Photo.jpg', 2, 999, 'test1', 'test', '2023-01-28', 1, NULL, NULL, 30, 'test'),
 (108, 'assets/img/Blank-Photo.jpg', 1, 999, 'FFFFF', 'FFFFF', '2023-01-29', 1, NULL, NULL, 60, '0'),
-(109, 'assets/img/Blank-Photo.jpg', 1, 999, 'test1', 'test1', '2023-01-29', 1, NULL, NULL, 30, '0'),
-(110, 'assets/img/Blank-Photo.jpg', 1, 100, 'test2', 'test2', '2023-01-29', 1, NULL, NULL, 30, '0'),
-(117, 'WhatsApp Image 2023-01-21 at 11.26.11 PM (1).jpeg', 1, 62, 'svxghsav', 'sahvxahvxahsxvasabhsavjxajsxvxas', '2023-02-08', 3, NULL, NULL, NULL, NULL);
+(109, '84e7c550-a65b-11ed-b552-afa63ee77117.jpg', 1, 999, 'test1', 'nasndasjkdnakjxnasknxaknsxjkasnddjkadsndsdsnkdk', '2023-02-07', 1, NULL, NULL, 30, '0'),
+(119, 'dfdb2830-a65b-11ed-b552-afa63ee77117.jpg', 1, 553, 'asudias', 'sindasidjbasjdbajbsindasidjbasjdbajbsindasidjbasjdbajbsindasidjbasjdbajbsindasidjbasjdbajb', '2023-02-07', 3, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -184,8 +183,7 @@ CREATE TABLE `instructors` (
 
 INSERT INTO `instructors` (`id`, `name`, `image`, `specialize`, `details`) VALUES
 (1, 'Omar ahmed', 'Screenshot 2023-01-29 191357.png', 'sdafadwda', 'sdawdwdad'),
-(3, 'Omar', 'Screenshot_20221201_051814.png', 'wadwasdsssssssssssssssss', 'awdasdawdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'),
-(4, 'Omar', 'Screenshot_20221107_040512.png', 'sadwdasd', 'awwwwwwaaaaaaaaaaaaaaaaaaaaaaaa');
+(3, 'Omar', 'Screenshot_20221201_051814.png', 'wadwasdsssssssssssssssss', 'awdasdawdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
 
 -- --------------------------------------------------------
 
@@ -409,13 +407,13 @@ ALTER TABLE `tracks`
 -- AUTO_INCREMENT for table `achievements`
 --
 ALTER TABLE `achievements`
-  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=118;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=120;
 
 --
 -- AUTO_INCREMENT for table `course_category`
@@ -427,7 +425,7 @@ ALTER TABLE `course_category`
 -- AUTO_INCREMENT for table `instructors`
 --
 ALTER TABLE `instructors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `latest_news`

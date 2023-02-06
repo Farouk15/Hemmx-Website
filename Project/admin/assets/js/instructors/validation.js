@@ -3,14 +3,13 @@ $(document).ready(function () {
         rules:{
             name :{
                 required : true,
-                minlength : 10 
+                minlength : 5 
             },
             image:{
                 required : true, 
             },
             specialize:{
                 required : true,
-                minlength : 10
             },
             details:{
                 required : true, 
@@ -21,14 +20,13 @@ $(document).ready(function () {
         messages:{
             name:{
                 required:"Please enter a valid name",
-                minlength: "Name must be a least 10 character"
+                minlength: "Name must be a least 5 character"
             },
             image:{
                 required : "Please upload your image", 
             },
             specialize:{
                 required : "Please enter a valid specialize",
-                minlength: "Specialize must be a least 10 character"
             },
             details:{
                 required :"Please enter a valid details",
@@ -42,14 +40,13 @@ $("#update_form").validate({
     rules:{
         name :{
             required : true,
-            minlength : 10 
+            minlength : 5 
         },
         image:{
             required : true, 
         },
         specialize:{
             required : true,
-            minlength : 10
         },
         details:{
             required : true, 
@@ -60,14 +57,13 @@ $("#update_form").validate({
     messages:{
         name:{
             required:"Please enter a valid name",
-            minlength: "Name must be a least 10 character"
+            minlength: "Name must be a least 5 character"
         },
         image:{
             required : "Please upload your image", 
         },
         specialize:{
             required : "Please enter a valid specialize",
-            minlength: "Specialize must be a least 10 character"
         },
         details:{
             required :"Please enter a valid details",
