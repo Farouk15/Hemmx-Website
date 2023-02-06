@@ -486,3 +486,46 @@ app.get('/Tracks/courses/show',(req,res)=>{
         res.send({'results':data})
     })
 });
+
+app.post('/category/store', (req,res)=>{
+    const saveQuery = "INSERT INTO course_category SET ?";
+    connection.query(saveQuery,req.body,(err)=>{
+        if(!err) {
+            res.redirect('/admin/pages/category/index.html');
+        }
+    })
+})
+
+app.get('/category',(req,res)=>{
+    const getQuery = "SELECT * FROM course_category ";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+app.get('/category/show',(req,res)=>{
+    const getQuery = "SELECT * FROM course_category where id = " + req.query.id;
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+app.post('/category/update', (req,res)=>{
+    const saveQuery = "UPDATE course_category SET ? WHERE id="+req.body.id;
+    connection.query(saveQuery,req.body,(err)=>{
+        if(!err) {
+            res.redirect('/admin/pages/category/index.html');
+        }
+    })
+})
+
+app.get('/category/destroy',(req,res)=>{
+    const deleteQuery = "DELETE FROM course_category WHERE id ="+req.query.id;
+    connection.query(deleteQuery, (err)=>{
+        if(!err) {
+            res.redirect('/admin/pages/category/index.html');
+        }
+    })
+})
