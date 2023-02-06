@@ -344,3 +344,41 @@ app.get('/category',(req,res)=>{
         res.send({'results':data})
     })
 })
+
+//==================== GET tracks from Database ==============================
+app.get('/Tracks',(req,res)=>{
+    const getQuery = "SELECT * FROM tracks ";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data});
+    });
+});
+
+//==================== Get selected track from database ======================
+app.get('/Tracks/show',(req,res)=>{
+    const getQuery = "SELECT * FROM tracks WHERE ID = '" + req.query.ID + "'";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+//==================== Get selected track courses from database ==============
+app.get('/Tracks/courses/show',(req,res)=>{
+    var IDarray = req.query.ID.split(",");
+    let getQuery = "SELECT * FROM courses WHERE ";
+    for(var i=0; i<IDarray.length; i++)
+    {
+        if(i == 0)
+        {
+            getQuery = getQuery.concat(" ID = '"+IDarray[i]+"'")
+        }else
+        {
+            getQuery = getQuery.concat(" OR ID = '"+IDarray[i]+"'")
+        }   
+    };
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+});
