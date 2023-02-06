@@ -1,5 +1,5 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
@@ -63,7 +63,7 @@ CREATE TABLE `achievements` (
   `id` smallint(10) NOT NULL,
   `title` char(50) NOT NULL,
   `description` varchar(500) NOT NULL,
-  `img` text NOT NULL,
+  `images` text NOT NULL,
   `type` char(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -71,8 +71,8 @@ CREATE TABLE `achievements` (
 -- Dumping data for table `achievements`
 --
 
-INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
-(2, 'hemmx', 'yuahdsvjhsfsdfsdfsdfsdfsdfsdasda', 'hagdaghj.png', 'competition');
+INSERT INTO `achievements` (`id`, `title`, `description`, `images`, `type`) VALUES
+(2, 'hemmx', 'yuahdsvjhsfsdfsdfsdfsdfsdfsdasda', '{\"data\":[\"test\",\"test\"]}', 'competition');
 
 -- --------------------------------------------------------
 
