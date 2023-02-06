@@ -6,6 +6,36 @@ let NCS_disable = document.getElementById('NCS-disable-div');                   
 let BSS_disable = document.getElementById('BSS-disable-div');                               // Get the ID of the Best-students Section "div"
 let goToTop = document.getElementById('goToTop');                                           // Scroll to top button
 let reviewDiv = document.getElementById('reviewDiv');
+let newinstractorsection = document.getElementById('new-instractor-section');
+
+
+/////////////////////////////////////////////////////
+let GETNewinstractorUrl = 'http://localhost:2005/instructor';
+
+
+fetch('http://localhost:2005/instructor').then((results)=>{return results.json();}).then((results)=>{
+    for (var i=0; i<results.results.length ; i++)
+    {  
+        newinstractorsection.innerHTML += 
+        `
+          
+        <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
+        <div class='member'>
+          <img src='./assets/img/trainers/${results.results[i].image}' class='img-fluid' alt=''>
+          <div class='member-content'>
+            <h4 style="text-align: center"><strong>${results.results[i].name}</strong></h4>
+            <span>${results.results[i].specialize}</span>
+            <br>
+            <span>${results.results[i].details}</span>
+          </div>
+        </div>
+      </div>
+
+
+      
+        
+        `
+    }})
 
 // ========================== Connect to local server and get data of New courses ======================================================================================
 // 1. Preparing the Url
