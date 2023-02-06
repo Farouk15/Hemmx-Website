@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 05, 2023 at 01:42 PM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Feb 06, 2023 at 04:14 AM
+-- Server version: 10.4.22-MariaDB
+-- PHP Version: 8.1.2
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,24 @@ SET time_zone = "+00:00";
 --
 -- Database: `hemmxdb`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `about_us`
+--
+
+CREATE TABLE `about_us` (
+  `id` tinyint(1) NOT NULL,
+  `description` varchar(1000) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `about_us`
+--
+
+INSERT INTO `about_us` (`id`, `description`) VALUES
+(1, '<p><strong>HEMMX Programming Academy</strong>&nbsp;in Egypt is dedicated to working in partnership with parents and students to provide a world-class teaching and learning environment to develop students as creative programmers ready for the present and future.<br><br>Our vision is to prepare&nbsp;<strong>professional young programmers&nbsp;</strong>up to the market level!<br>We cooperate with leading&nbsp;<code>software</code>&nbsp;and training companies to create simplified curriculum.<br><br>Our mission is to discover the abilities and potential of future generations, as well as erasing ignorance about programming.<br><br>HEMMX started mid 2017 and was able to successfully organize many programming programs.<br><br>The fruit of this was a large number of successful students, who had high hopes in their eyes for a bright future in which their ambitions would be realized.</p>');
 
 -- --------------------------------------------------------
 
@@ -45,7 +63,7 @@ CREATE TABLE `achievements` (
   `id` smallint(10) NOT NULL,
   `title` char(50) NOT NULL,
   `description` varchar(500) NOT NULL,
-  `img` text NOT NULL,
+  `images` text NOT NULL,
   `type` char(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -53,8 +71,8 @@ CREATE TABLE `achievements` (
 -- Dumping data for table `achievements`
 --
 
-INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
-(2, 'hemmx', 'yuahdsvjhsfsdfsdfsdfsdfsdfsdasda', 'hagdaghj.png', 'competition');
+INSERT INTO `achievements` (`id`, `title`, `description`, `images`, `type`) VALUES
+(2, 'hemmx', 'yuahdsvjhsfsdfsdfsdfsdfsdfsdasda', '{\"data\":[\"test\",\"test\"]}', 'competition');
 
 -- --------------------------------------------------------
 
@@ -96,7 +114,7 @@ CREATE TABLE `contact` (
 CREATE TABLE `courses` (
   `id` int(11) NOT NULL,
   `image` mediumtext NOT NULL,
-  `topic` char(254) NOT NULL,
+  `category_id` smallint(20) NOT NULL,
   `price` smallint(255) NOT NULL,
   `course_name` char(254) NOT NULL,
   `description` mediumtext NOT NULL,
@@ -112,17 +130,37 @@ CREATE TABLE `courses` (
 -- Dumping data for table `courses`
 --
 
-INSERT INTO `courses` (`id`, `image`, `topic`, `price`, `course_name`, `description`, `date`, `instructor_id`, `users`, `likes`, `available_seats`, `schedule`) VALUES
-(96, 'WhatsApp Image 2023-01-24 at 8.43.35 PM.jpeg', 'Web deveolpment1', 100, 'CSS', 'CSS is the language we use to style an HTML document. CSS describes how HTML elements should be displayed.', '2023-02-09', 1, NULL, NULL, 30, '0'),
-(97, 'javascript.webp', 'Web deveo', 150, 'JavaScript', 'JavaScript is the world\'s most popular programming language. JavaScript is the programming language of the Web. JavaScript is easy to learn.', '0000-00-00', 1, NULL, NULL, 30, '0'),
-(98, 'assets/img/Blank-Photo.jpg', 'Photo design & Software', 120, 'Photoshop', 'Create Beautiful Images, Graphics, Paintings, and 3D Artwork on Your Desktop and iPad. If You Can Dream It, You Can Make It with Photoshop course. Join Today! All-new Smart Sharpen. 3D Printing.  Camera shake reduction. Custom Toolbars.', '2022-07-28', 1, NULL, NULL, 10, '0'),
-(99, 'assets/img/Blank-Photo.jpg', 'Photo design & Software', 140, 'Illustrator', 'The Intuitive App for Creating Logos, Icons & Graphics for Mobile, Web or Print. Free Product Updates. Make Pixel-Perfect Art. Adobe Stock Templates. Step-by-Step Tutorials. Stability Enhancements. Crop Images More Easily. Faster Font Finding.', '2022-07-28', 1, NULL, NULL, 10, '0'),
-(104, 'assets/img/Blank-Photo.jpg', 'test', 110, 'test', 'test.', '2022-09-17', 1, NULL, NULL, 30, 'ggg'),
-(107, 'assets/img/Blank-Photo.jpg', 'test', 999, 'test1', 'test', '2023-01-28', 1, NULL, NULL, 30, 'test'),
-(108, 'assets/img/Blank-Photo.jpg', 'Web developer', 999, 'FFFFF', 'FFFFF', '2023-01-29', 1, NULL, NULL, 60, '0'),
-(109, 'assets/img/Blank-Photo.jpg', 'test1', 999, 'test1', 'test1', '2023-01-29', 1, NULL, NULL, 30, '0'),
-(110, 'assets/img/Blank-Photo.jpg', 'test2', 100, 'test2', 'test2', '2023-01-29', 1, NULL, NULL, 30, '0'),
-(117, 'WhatsApp Image 2023-01-21 at 11.26.11 PM (1).jpeg', 'Web deveolpment', 62, 'svxghsav', 'sahvxahvxahsxvasabhsavjxajsxvxas', '2023-02-08', 3, NULL, NULL, NULL, NULL);
+INSERT INTO `courses` (`id`, `image`, `category_id`, `price`, `course_name`, `description`, `date`, `instructor_id`, `users`, `likes`, `available_seats`, `schedule`) VALUES
+(96, 'WhatsApp Image 2023-01-24 at 8.43.35 PM.jpeg', 1, 100, 'CSS', 'CSS is the language we use to style an HTML document. CSS describes how HTML elements should be displayed.', '2023-02-09', 1, NULL, NULL, 30, '0'),
+(97, 'javascript.webp', 1, 150, 'JavaScript', 'JavaScript is the world\'s most popular programming language. JavaScript is the programming language of the Web. JavaScript is easy to learn.', '0000-00-00', 1, NULL, NULL, 30, '0'),
+(98, 'assets/img/Blank-Photo.jpg', 1, 120, 'Photoshop', 'Create Beautiful Images, Graphics, Paintings, and 3D Artwork on Your Desktop and iPad. If You Can Dream It, You Can Make It with Photoshop course. Join Today! All-new Smart Sharpen. 3D Printing.  Camera shake reduction. Custom Toolbars.', '2022-07-28', 1, NULL, NULL, 10, '0'),
+(99, 'assets/img/Blank-Photo.jpg', 1, 140, 'Illustrator', 'The Intuitive App for Creating Logos, Icons & Graphics for Mobile, Web or Print. Free Product Updates. Make Pixel-Perfect Art. Adobe Stock Templates. Step-by-Step Tutorials. Stability Enhancements. Crop Images More Easily. Faster Font Finding.', '2022-07-28', 1, NULL, NULL, 10, '0'),
+(104, 'assets/img/Blank-Photo.jpg', 1, 110, 'test', 'test.', '2022-09-17', 1, NULL, NULL, 30, 'ggg'),
+(107, 'assets/img/Blank-Photo.jpg', 2, 999, 'test1', 'test', '2023-01-28', 1, NULL, NULL, 30, 'test'),
+(108, 'assets/img/Blank-Photo.jpg', 1, 999, 'FFFFF', 'FFFFF', '2023-01-29', 1, NULL, NULL, 60, '0'),
+(109, 'assets/img/Blank-Photo.jpg', 1, 999, 'test1', 'test1', '2023-01-29', 1, NULL, NULL, 30, '0'),
+(110, 'assets/img/Blank-Photo.jpg', 1, 100, 'test2', 'test2', '2023-01-29', 1, NULL, NULL, 30, '0'),
+(117, 'WhatsApp Image 2023-01-21 at 11.26.11 PM (1).jpeg', 1, 62, 'svxghsav', 'sahvxahvxahsxvasabhsavjxajsxvxas', '2023-02-08', 3, NULL, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `course_category`
+--
+
+CREATE TABLE `course_category` (
+  `id` smallint(20) NOT NULL,
+  `name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `course_category`
+--
+
+INSERT INTO `course_category` (`id`, `name`) VALUES
+(1, 'web'),
+(2, 'app'),
+(3, 'machine learning');
 
 -- --------------------------------------------------------
 
@@ -244,9 +282,46 @@ INSERT INTO `students` (`ID`, `name`, `image`, `perfect_role`, `degree`, `phone_
 (3, 'Abdelrahman Diab', 'assets/img/Blank-Photo.jpg', 'FullStack Web Developer', 'excellent', 2147483647, 'Maadi'),
 (4, 'Mohamed Hassan', 'assets/img/Blank-Photo.jpg', 'FullStack Web Developer', 'excellent', 1003330000, 'Maadi');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tracks`
+--
+
+CREATE TABLE `tracks` (
+  `ID` int(11) NOT NULL,
+  `name` char(254) NOT NULL,
+  `image` mediumtext NOT NULL,
+  `topic` char(254) NOT NULL,
+  `C_ID` mediumtext NOT NULL,
+  `C_name` set('Scratch 1&2','App inventor 1&2','Arduino','Robot','Project','HTML','CSS','JavaScript','MySQL','NodeJS','Dart','Flutter') NOT NULL,
+  `description` mediumtext NOT NULL,
+  `instructor` char(254) NOT NULL,
+  `available_seats` smallint(255) NOT NULL,
+  `schedule` mediumtext NOT NULL,
+  `price` smallint(255) NOT NULL,
+  `duration` mediumtext NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `tracks`
+--
+
+INSERT INTO `tracks` (`ID`, `name`, `image`, `topic`, `C_ID`, `C_name`, `description`, `instructor`, `available_seats`, `schedule`, `price`, `duration`) VALUES
+(1, 'EMPOWER', 'assets/img/Blank-Photo.jpg', 'Web Development', '96,97,98,99', 'Scratch 1&2,App inventor 1&2,Arduino', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps, make circuits and enjoy animation.', 'Ahmed Majed', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(2, 'OMEGA', 'assets/img/Blank-Photo.jpg', 'Web development', '96,97,98,99', 'Robot,Project', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Students will explore the world of Internet of Things (IOT), construct models, and monitor/control through mobile.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(5, 'GOLDEN', 'assets/img/Blank-Photo.jpg', 'Web development', '96,97,98,99', 'HTML,CSS,JavaScript,MySQL,NodeJS', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and learn how to manipulate. Finally, student will learn how to create webserver, send/receive requests, and connect webpage to the database. By the end of this track, student can build a complete website, Frontend and Backend. Student can start exploring freelancing world, start real life, and promote his/her work.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(6, 'MEGA', 'assets/img/Blank-Photo.jpg', 'Multi-platform development', '96,97,98,99', 'Dart,Flutter', 'In this journey, student will develop mobile application using Flutter. Then how to integrate the application with the website and database. Finally, student will develop Mega project that cover all aspects.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks');
+
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `about_us`
+--
+ALTER TABLE `about_us`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `account`
@@ -279,7 +354,14 @@ ALTER TABLE `contact`
 --
 ALTER TABLE `courses`
   ADD UNIQUE KEY `ID` (`id`),
-  ADD KEY `instructor_fk` (`instructor_id`);
+  ADD KEY `instructor_fk` (`instructor_id`),
+  ADD KEY `category_fk` (`category_id`);
+
+--
+-- Indexes for table `course_category`
+--
+ALTER TABLE `course_category`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `instructors`
@@ -312,6 +394,12 @@ ALTER TABLE `students`
   ADD UNIQUE KEY `ID` (`ID`,`phone_number`);
 
 --
+-- Indexes for table `tracks`
+--
+ALTER TABLE `tracks`
+  ADD PRIMARY KEY (`ID`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -326,6 +414,12 @@ ALTER TABLE `achievements`
 --
 ALTER TABLE `courses`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=118;
+
+--
+-- AUTO_INCREMENT for table `course_category`
+--
+ALTER TABLE `course_category`
+  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `instructors`
@@ -346,6 +440,24 @@ ALTER TABLE `message`
   MODIFY `id` tinyint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
+-- AUTO_INCREMENT for table `request_registration`
+--
+ALTER TABLE `request_registration`
+  MODIFY `ID` tinyint(126) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `students`
+--
+ALTER TABLE `students`
+  MODIFY `ID` tinyint(126) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `tracks`
+--
+ALTER TABLE `tracks`
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
 -- Constraints for dumped tables
 --
 
@@ -353,6 +465,7 @@ ALTER TABLE `message`
 -- Constraints for table `courses`
 --
 ALTER TABLE `courses`
+  ADD CONSTRAINT `category_fk` FOREIGN KEY (`category_id`) REFERENCES `course_category` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `instructor_fk` FOREIGN KEY (`instructor_id`) REFERENCES `instructors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
