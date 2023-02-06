@@ -89,7 +89,7 @@ app.post('/instructor/store', (req,res)=>{
 
 //==================== GET course from Database ==============================
 app.get('/courses',(req,res)=>{
-    const getQuery = "SELECT courses.*, instructors.name FROM courses INNER JOIN instructors ON courses.instructor_id = instructors.id";
+    const getQuery = "SELECT courses.*, instructors.name,course_category.name as category_name FROM courses INNER JOIN instructors ON courses.instructor_id = instructors.id INNER JOIN course_category ON courses.category_id = course_category.id";
     connection.query(getQuery,(err,data)=>{
         console.log(err);
         res.send({'results':data})
@@ -319,6 +319,31 @@ app.get('/latest_news/destroy',(req,res)=>{
     })
 })
 
+app.post('/aboutus/update', (req,res)=>{
+    const updateQuery = "UPDATE about_us SET ? WHERE id=1";
+    connection.query(updateQuery,req.body,(err)=>{
+
+        if(!err) {
+            res.redirect('/admin/pages/about_us/create.html');
+        }
+    })
+})
+
+app.get('/aboutus/show',(req,res)=>{
+    const getQuery = "SELECT * FROM about_us where id=1";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+app.get('/category',(req,res)=>{
+    const getQuery = "SELECT * FROM course_category"
+    connection.query(getQuery,(err,data)=>{
+        console.log(err)
+        res.send({'results':data})
+    })
+})
 //==================== GET tracks from Database ==============================
 app.get('/Tracks',(req,res)=>{
     const getQuery = "SELECT * FROM tracks ";
