@@ -24,7 +24,7 @@ a {
 }
 
 a:hover {
-  color: #18d26e;
+  color: #2eca6a;
   text-decoration: none;
 }
 
@@ -962,7 +962,7 @@ h1, h2, h3, h4, h5, h6 {
 .contact .php-email-form .sent-message {
   display: none;
   color: #fff;
-  background: #18d26e;
+  background: #2eca6a;
   text-align: center;
   padding: 15px;
   margin-bottom: 24px;
@@ -982,7 +982,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 24px;
   height: 24px;
   margin: 0 10px -6px 0;
-  border: 3px solid #18d26e;
+  border: 3px solid #2eca6a;
   border-top-color: #eee;
   -webkit-animation: animate-loading 1s linear infinite;
   animation: animate-loading 1s linear infinite;
@@ -1055,7 +1055,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 8px 30px;
 }
 .error-404 .btn:hover {
-  background: #3e6f42;
+  background: #2eca6a;
 }
 @media (min-width: 992px) {
   .error-404 img {

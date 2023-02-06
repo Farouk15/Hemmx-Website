@@ -28,6 +28,15 @@
 	<link rel="stylesheet" href="../../assets/css/dark-theme.css" />
 	<link rel="stylesheet" href="../../assets/css/semi-dark.css" />
 	<link rel="stylesheet" href="../../assets/css/header-colors.css" />
+	<style>
+		#image{
+            max-width: 200px;
+            min-height: 150px;
+            max-height: 200px;
+            margin: 0 auto;
+            padding-top: 10px;
+        }
+	</style>
 </head>
 
 <body>
@@ -48,11 +57,17 @@
 			<!--navigation-->
 			<ul class="metismenu" id="menu">
 				<li class="mm-active">
-					<a href="index.html">
+					<a class="has-arrow">
 						<div class="parent-icon"><i class='bx bx-book-bookmark'></i>
 						</div>
 						<div class="menu-title">Courses</div>
 					</a>
+					<ul>
+						<li> <a href="index.html"><i class="bx bx-right-arrow-alt"></i>Courses</a>
+						</li>
+						<li> <a href="../category/index.html"><i class="bx bx-right-arrow-alt"></i>Category</a>
+						</li>
+					</ul>
 				</li>
 				<li>
 					<a href="../achievements/index.html">
@@ -80,6 +95,13 @@
 						<div class="parent-icon"><i class='bx bx-news'></i>
 						</div>
 						<div class="menu-title">News</div>
+					</a>
+				</li>
+				<li>
+					<a href="../about_us/create.html">
+						<div class="parent-icon"><i class='bx bx-question-mark'></i>
+						</div>
+						<div class="menu-title">About Us</div>
 					</a>
 				</li>
 			</ul>
@@ -198,7 +220,7 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<form id="update_form" action="http://localhost:2005/courses/update" method="POST">
+				<form id="update_form" action="http://localhost:2005/courses/update" method="POST" enctype="multipart/form-data">
 					<input name="id" type="hidden" id="course_id">
 					<div class="mb-3">
 						<label class="form-label">Course Name</label>
@@ -228,13 +250,14 @@
 					
 					<div class="mb-3">
 						<label class="form-label">Category</label>
-						<input name="topic" id="topic" type="text" class="form-control">
+						<select class="form-control" name="category_id" id="category_names">
+						</select>
 					</div>
 					
 					<div class="mb-3">
 						<label class="form-label">Image</label>
-						<input name="image" type="file" class="form-control">
-						<img id="image" class="mt-3" style="width:150px; height: 100px">
+						<input id="inputImage1" name="image" type="file" class="form-control">
+						<img id="image" class="mt-3">
 					</div>
 						<div class="modal-footer">
 							<button type="submit" class="btn btn-primary">Update</button>
@@ -244,10 +267,6 @@
 			</div>
 		</div>
 		</div>
-
-
-
-
 
 	<!--start switcher-->
 	<div class="switcher-wrapper">
@@ -367,7 +386,25 @@
 	<script src="../../assets/plugins/notifications/js/lobibox.min.js"></script>
 	<script src="../../assets/plugins/notifications/js/notifications.min.js"></script>
 	<script src="../../assets/js/index.js"></script>
-  
+	<script>
+        function previewImage(event, img_container) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const element = img_container;
+                element.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        const input1 = document.querySelector('#inputImage1');
+
+        const img_container1 = document.querySelector('#image');
+        input1.addEventListener('change', (event) => {
+            previewImage(event, img_container1);
+            img_container1.classList.remove('d-none');
+        });
+
+    </script>
 	<!--app JS-->
 	<script src="../../assets/js/app.js"></script>
 </body>

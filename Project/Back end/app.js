@@ -2,10 +2,45 @@
 const express = require('express');                     // use module named express 
 const app = express();                                  // excute express
 const Hash = require('./Hash');                         // import hashing function
+const multer = require('multer');
+const path = require("path");
+const uuid = require("uuid");
+const fs = require('fs');
 app.listen(2005);                                       // listen and reply on port 2005
 
 //==================== test the server =======================================
 app.get('/test',(req,res)=>{res.send('connection is working')});
+//==================== multer disk storage ===================================
+const C_storage = multer.diskStorage({
+    destination: (req,file,destStorage)=>{
+        destStorage(null,'../assets/img/courses');
+    },
+    filename: (req,file,fileName)=>{
+        let name = uuid.v1();
+        fileName(null,name+path.extname(file.originalname));
+    }
+})
+const I_storage = multer.diskStorage({
+    destination: (req,file,destStorage)=>{
+        destStorage(null,'../assets/img/instructors');
+    },
+    filename: (req,file,fileName)=>{
+        let name = uuid.v1();
+        fileName(null,name+path.extname(file.originalname));
+    }
+})
+const A_storage = multer.diskStorage({
+    destination: (req,file,destStorage)=>{
+        destStorage(null,'../assets/img/achievements');
+    },
+    filename: (req,file,fileName)=>{
+        let name = uuid.v1();
+        fileName(null,name+path.extname(file.originalname));
+    }
+})
+const upload_courses = multer({storage: C_storage});
+const upload_instructor = multer({storage: I_storage});
+const upload_achievement = multer({storage: A_storage});
 
 // // // // // // // MySql database connect // // // // // // // // // // // // 
 
@@ -35,9 +70,10 @@ app.use((req,res,next)=>{
 //==================== URL encoding ==========================================
 app.use(express.urlencoded({extended:false}));
 app.use(express.json());
-app.use('/admin', express.static('../admin'));
+app.use('/', express.static('../'));
 //==================== ADD course to Database ================================
-app.post('/courses/store', (req,res)=>{
+app.post('/courses/store', upload_courses.single('image') ,(req,res)=>{
+    req.body.image = req.file.filename;
     const saveQuery = "INSERT INTO courses SET ?";
     connection.query(saveQuery,req.body,(err)=>{
         if(!err) {
@@ -47,21 +83,35 @@ app.post('/courses/store', (req,res)=>{
 })
 
 //==================== Edit course to Database ================================
-app.post('/courses/update', (req,res)=>{
+app.post('/courses/update', upload_courses.single('image') ,(req,res)=>{
+    req.body.image = req.file.filename;
     const saveQuery = "UPDATE courses SET ? WHERE id='" + req.body.id + "'";
-    connection.query(saveQuery,req.body,(err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/courses/index.html');
+    const getImgQuery = `SELECT image FROM courses WHERE id ='${req.body.id}'`;
+    connection.query(getImgQuery, (err, data)=>{
+        if(!err){
+            fs.unlink("../assets/img/courses/"+data[0].image, (err)=>{console.log(err)});
+            connection.query(saveQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/courses/index.html');
+                }
+            })
         }
-    })
+    })    
 })
 
-//==================== Edit course to Database ================================
-app.post('/instructor/update', (req,res)=>{
+//==================== Edit instructor to Database ================================
+app.post('/instructor/update', upload_instructor.single('image') ,(req,res)=>{
+    req.body.image = req.file.filename;
     const saveQuery = "UPDATE instructors SET ? WHERE id="+req.body.id;
-    connection.query(saveQuery,req.body,(err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/instructors/index.html');
+    const getImgQuery = `SELECT image FROM instructors WHERE id ='${req.body.id}'`;
+    connection.query(getImgQuery, (err, data)=>{
+        if(!err){
+            fs.unlink("../assets/img/instructors/"+data[0].image, (err)=>{console.log(err)});
+            connection.query(saveQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/instructors/index.html');
+                }
+            })
         }
     })
 })
@@ -77,10 +127,11 @@ app.post('/AccRegister', (req,res)=>{
     });
 })
 
-//==================== ADD course to Database ================================
-app.post('/instructor/store', (req,res)=>{
+//==================== ADD instructor to Database ============================
+app.post('/instructor/store',  upload_instructor.single('image') ,(req,res)=>{
+    req.body.image = req.file.filename;
     const addTrainerQuery = "INSERT INTO instructors SET ?";
-    connection.query(addTrainerQuery,req.body,(err,data)=>{
+    connection.query(addTrainerQuery,req.body,(err)=>{
         if(!err) {
             res.redirect('/admin/pages/instructors/index.html');
         }
@@ -89,7 +140,7 @@ app.post('/instructor/store', (req,res)=>{
 
 //==================== GET course from Database ==============================
 app.get('/courses',(req,res)=>{
-    const getQuery = "SELECT courses.*, instructors.name FROM courses INNER JOIN instructors ON courses.instructor_id = instructors.id";
+    const getQuery = "SELECT courses.*, instructors.name,course_category.name as category_name FROM courses INNER JOIN instructors ON courses.instructor_id = instructors.id INNER JOIN course_category ON courses.category_id = course_category.id";
     connection.query(getQuery,(err,data)=>{
         console.log(err);
         res.send({'results':data})
@@ -165,20 +216,32 @@ app.get('/instructor/show',(req,res)=>{
 
 //==================== DELETE course from database ===========================
 app.get('/courses/destroy',(req,res)=>{
-    const deleteCourseQuery = "DELETE FROM `courses` WHERE id ='" + req.query.id + "'"
-    connection.query(deleteCourseQuery, (err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/courses/index.html');
+    const deleteCourseQuery = `DELETE FROM courses WHERE id ='${req.query.id}'`
+    const getImgQuery = `SELECT image FROM courses WHERE id ='${req.query.id}'`
+    connection.query(getImgQuery, (err,data)=>{
+        if(!err){
+            fs.unlink("../assets/img/courses/"+data[0].image, (err)=>{console.log(err)});
+            connection.query(deleteCourseQuery, (err)=>{
+                if(!err){
+                    res.redirect('/admin/pages/courses/index.html');
+                }
+            })
         }
     })
 })
 
 //==================== DELETE trainer from database ===========================
 app.get('/instructor/destroy',(req,res)=>{
-    const deleteinstructorQuery = "DELETE FROM instructors WHERE id ="+req.query.id
-    connection.query(deleteinstructorQuery,(err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/instructors/index.html');
+    const deleteTrainerQuery = `DELETE FROM instructors WHERE id ='${req.query.id}'`
+    const getImgQuery = `SELECT image FROM instructors WHERE id ='${req.query.id}'`
+    connection.query(getImgQuery, (err,data)=>{
+        if(!err){
+            fs.unlink("../assets/img/instructors/"+data[0].image, (err)=>{console.log(err)});
+            connection.query(deleteTrainerQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/instructors/index.html');
+                }
+            })
         }
     })
 })
@@ -223,9 +286,14 @@ app.get('/GETBestStudents',(req,res)=>{
 })
 
 
-app.post('/achievements/store', (req,res)=>{
+app.post('/achievements/store', upload_achievement.array('img') ,(req,res)=>{
     const saveQuery = "INSERT INTO achievements SET ?";
-    console.log(req.body)
+    let image =[];
+    console.log(req.files)
+    req.files.forEach((elem)=>{
+        image.push(elem.filename)
+    })
+    req.body.img = JSON.stringify({'data':image})
     connection.query(saveQuery,req.body,(err)=>{
         if(!err) {
             res.redirect('/admin/pages/achievements/index.html');
@@ -234,8 +302,15 @@ app.post('/achievements/store', (req,res)=>{
 })
 
 
-app.post('/achievements/update', (req,res)=>{
+app.post('/achievements/update', upload_achievement.array('image') ,(req,res)=>{
+    console.log(req.body)
     const updateQuery = "UPDATE achievements SET ? WHERE id=" + req.body.id;
+    if(req.files.length){
+        req.files.filename.forEach((elem)=>{
+            req.body.images.data.push(elem)
+        })
+    }
+    req.body.images = JSON.stringify(req.body.images)
     connection.query(updateQuery,req.body,(err)=>{
         if(!err) {
             res.redirect('/admin/pages/achievements/index.html');
@@ -245,16 +320,19 @@ app.post('/achievements/update', (req,res)=>{
 
 
 app.get('/achievements',(req,res)=>{
-    const getQuery = "SELECT * FROM achievements ";
+    const getQuery = "SELECT * FROM achievements";
     connection.query(getQuery,(err,data)=>{
-        console.log(err);
+        data.forEach(elem=>{
+            elem.img = JSON.parse(elem.img)
+        })
         res.send({'results':data})
     })
 })
 
 app.get('/achievements/show',(req,res)=>{
-    const getQuery = "SELECT * FROM achievements where id = " + req.query.id;
+    const getQuery = `SELECT * FROM achievements where id =${req.query.id}`;
     connection.query(getQuery,(err,data)=>{
+        data[0].img = JSON.parse(data[0].img)
         console.log(err);
         res.send({'results':data})
     })
@@ -262,10 +340,37 @@ app.get('/achievements/show',(req,res)=>{
 
 
 app.get('/achievements/destroy',(req,res)=>{
-    const deleteQuery = "DELETE FROM `achievements` WHERE id ='" + req.query.id + "'"
-    connection.query(deleteQuery, (err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/achievements/index.html');
+    const deleteQuery = `DELETE FROM achievements WHERE id ='${req.query.id}'`
+    const getImgQuery = `SELECT img FROM achievements WHERE id ='${req.query.id}'`
+    connection.query(getImgQuery,(err,data)=>{
+        if(!err){
+            data[0].img = JSON.parse(data[0].img)
+            data[0].img.data.forEach((elem)=>{
+                fs.unlink("../assets/img/achievements/"+elem, (err)=>{console.log(err)});
+            })
+            connection.query(deleteQuery, (err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/achievements/index.html');
+                }
+            })
+        }
+    })
+})
+
+
+app.get('/achievements/destroyImg', (req,res)=>{
+    fs.unlink("../assets/img/achievement"+req.query.img, (err)=>{console.log(err)});
+    let get_Q = `GET images FROM achievements WHERE id ='${req.query.id}' AS images`
+    let put_Q = `UPDATE achievements SET ? WHERE id = ${req.query.id}`
+    connection.query(get_Q,(err,data)=>{
+        if(!err){
+            data.images = JSON.parse(data.images)
+            data.images.data.splice(data.images.data.indexOf(req.query.img), 1)
+            connection.query(put_Q,{'images':JSON.stringify({'data':data.images.data})},(err)=>{
+                if(!err){
+                    res.status(200).send('done')
+                }
+            })
         }
     })
 })
@@ -315,6 +420,112 @@ app.get('/latest_news/destroy',(req,res)=>{
     connection.query(deleteQuery, (err)=>{
         if(!err) {
             res.redirect('../admin/pages/news/index.html');
+        }
+    })
+})
+
+app.post('/aboutus/update', (req,res)=>{
+    const updateQuery = "UPDATE about_us SET ? WHERE id=1";
+    connection.query(updateQuery,req.body,(err)=>{
+
+        if(!err) {
+            res.redirect('/admin/pages/about_us/create.html');
+        }
+    })
+})
+
+app.get('/aboutus/show',(req,res)=>{
+    const getQuery = "SELECT * FROM about_us where id=1";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+app.get('/category',(req,res)=>{
+    const getQuery = "SELECT * FROM course_category"
+    connection.query(getQuery,(err,data)=>{
+        console.log(err)
+        res.send({'results':data})
+    })
+})
+//==================== GET tracks from Database ==============================
+app.get('/Tracks',(req,res)=>{
+    const getQuery = "SELECT * FROM tracks ";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data});
+    });
+});
+
+//==================== Get selected track from database ======================
+app.get('/Tracks/show',(req,res)=>{
+    const getQuery = "SELECT * FROM tracks WHERE ID = '" + req.query.ID + "'";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+//==================== Get selected track courses from database ==============
+app.get('/Tracks/courses/show',(req,res)=>{
+    var IDarray = req.query.ID.split(",");
+    let getQuery = "SELECT * FROM courses WHERE ";
+    for(var i=0; i<IDarray.length; i++)
+    {
+        if(i == 0)
+        {
+            getQuery = getQuery.concat(" ID = '"+IDarray[i]+"'")
+        }else
+        {
+            getQuery = getQuery.concat(" OR ID = '"+IDarray[i]+"'")
+        }   
+    };
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+});
+
+app.post('/category/store', (req,res)=>{
+    const saveQuery = "INSERT INTO course_category SET ?";
+    connection.query(saveQuery,req.body,(err)=>{
+        if(!err) {
+            res.redirect('/admin/pages/category/index.html');
+        }
+    })
+})
+
+app.get('/category',(req,res)=>{
+    const getQuery = "SELECT * FROM course_category ";
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+app.get('/category/show',(req,res)=>{
+    const getQuery = "SELECT * FROM course_category where id = " + req.query.id;
+    connection.query(getQuery,(err,data)=>{
+        console.log(err);
+        res.send({'results':data})
+    })
+})
+
+app.post('/category/update', (req,res)=>{
+    const saveQuery = "UPDATE course_category SET ? WHERE id="+req.body.id;
+    connection.query(saveQuery,req.body,(err)=>{
+        if(!err) {
+            res.redirect('/admin/pages/category/index.html');
+        }
+    })
+})
+
+app.get('/category/destroy',(req,res)=>{
+    const deleteQuery = "DELETE FROM course_category WHERE id ="+req.query.id;
+    connection.query(deleteQuery, (err)=>{
+        if(!err) {
+            res.redirect('/admin/pages/category/index.html');
         }
     })
 })

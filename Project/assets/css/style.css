@@ -653,8 +653,9 @@ section {
 # Courses
 --------------------------------------------------------------*/
 .courses .course-item {
-  border-radius: 5px;
+  border-radius: 10px;
   border: 1px solid #eef0ef;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.05);
 }
 .courses .course-content {
   padding: 15px;
@@ -1544,9 +1545,9 @@ section {
 }
 
 ::-webkit-scrollbar-thumb:hover{
-  background-color: rgb(201, 219, 43);
+  background-color: #cadb2b;
 }
 
 ::-webkit-scrollbar-corner{
-  background-color: rgb(201, 219, 43);
+  background-color: #cadb2b;
 }

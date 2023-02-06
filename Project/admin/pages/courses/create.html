@@ -29,6 +29,7 @@
 	<link rel="stylesheet" href="../../assets/css/semi-dark.css" />
 	<link rel="stylesheet" href="../../assets/css/header-colors.css" />
     <style>
+
         #previewImage1{
             max-width: 200px;
             min-height: 150px;
@@ -57,13 +58,18 @@
 			<!--navigation-->
 			<ul class="metismenu" id="menu">
 				<li class="mm-active">
-					<a href="index.html">
+					<a class="has-arrow">
 						<div class="parent-icon"><i class='bx bx-book-bookmark'></i>
 						</div>
 						<div class="menu-title">Courses</div>
 					</a>
+					<ul>
+						<li> <a href="index.html"><i class="bx bx-right-arrow-alt"></i>Courses</a>
+						</li>
+						<li> <a href="../category/index.html"><i class="bx bx-right-arrow-alt"></i>Category</a>
+						</li>
+					</ul>
 				</li>
-
 				<li>
 					<a href="../achievements/index.html">
 						<div class="parent-icon"><i class='bx bx-medal'></i>
@@ -90,6 +96,13 @@
 						<div class="parent-icon"><i class='bx bx-news'></i>
 						</div>
 						<div class="menu-title">News</div>
+					</a>
+				</li>
+				<li>
+					<a href="../about_us/create.html">
+						<div class="parent-icon"><i class='bx bx-question-mark'></i>
+						</div>
+						<div class="menu-title">About Us</div>
 					</a>
 				</li>
 			</ul>
@@ -160,7 +173,7 @@
 									<h5 class="mb-0 text-primary">Add Course</h5>
 								</div>
 								<hr>
-                                <form class="row g-3" id="form" action="http://localhost:2005/courses/store" method="POST">
+                                <form class="row g-3" id="form" action="http://localhost:2005/courses/store" method="POST" enctype="multipart/form-data">
                                     <div class="mb-3">
                                         <label class="form-label">Course Name</label>
                                         <input name="course_name" type="text" class="form-control">
@@ -191,7 +204,8 @@
                                     
                                     <div class="mb-3">
                                         <label class="form-label">Category</label>
-                                        <input name="topic" type="text" class="form-control">
+                                        <select class="form-control" name="category_id" id="category_names">
+										</select>
                                     </div>
                                     
                                     <div class="mb-3">

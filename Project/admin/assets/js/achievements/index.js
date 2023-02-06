@@ -16,7 +16,8 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <td>${i+1}</td>
         <td>${results.results[i].title}</td>
         <td>${results.results[i].description}</td>
-        <td><img style="width:150px; height: 100px" src="../../assets/uploads/achievements/${results.results[i].image}"/></td>
+        <td id="td_${results.results[i].id}">
+        
         <td>${results.results[i].type}</td>
         <td>
         <button type="button" onclick="getAchievements(${results.results[i].id})" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -50,6 +51,13 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
 
     </tr>
     `
+    let td = document.getElementById(`td_${results.results[i].id}`)
+    for(var x=0; x<results.results[i].img.data.length; x++) {
+        td.innerHTML += `
+        <img style="width:50px; height: 50px" src="../../../assets/img/achievements/${results.results[i].img.data[x]}"/>
+        `
+    }
+        
     }
     $(document).ready(function() {
         var table = $('#example2').DataTable( {

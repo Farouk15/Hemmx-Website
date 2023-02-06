@@ -15,9 +15,9 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <tr>
         <td>${i+1}</td>
         <td>${results.results[i].name}</td>
-        <td><img style="width:150px; height: 100px" src="../../assets/uploads/achievements/${results.results[i].image}"/></td>
         <td>${results.results[i].specialize}</td>
         <td>${results.results[i].details}</td>
+        <td><img style="width:150px; height: 100px" src="../../../assets/img/instructors/${results.results[i].image}"/></td>
         <td>
         <button type="button" onclick="getInstructor(${results.results[i].id})" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
           Edit
@@ -66,7 +66,7 @@ function getInstructor(id){
     fetch("http://localhost:2005/instructor/show?id="+id).then((results)=>{return results.json()}).then((results)=>{
       id1.value = id;
       name1.value = results.results[0].name;
-      image.src = "../../assets/uploads/instructors/"+results.results[0].image;
+      image.src = "../../../assets/img/instructors/"+results.results[0].image;
       specialize.value = results.results[0].specialize;
       details.value = results.results[0].details;
 

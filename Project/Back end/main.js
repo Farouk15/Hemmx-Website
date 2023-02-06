@@ -39,7 +39,7 @@ fetch('http://localhost:2005/instructor').then((results)=>{return results.json()
 
 // ========================== Connect to local server and get data of New courses ======================================================================================
 // 1. Preparing the Url
-let GETNewCoursesUrl = 'http://localhost:2005/GETNewCourses';
+let GETNewCoursesUrl = 'http://localhost:2005/courses';
 // 2. Doing the fetch the takes the Url and return the data from Database ( object name : courses , Array name : results )
 fetch(GETNewCoursesUrl).then((courses)=>{return courses.json();}).then((courses)=>{
     
@@ -94,7 +94,7 @@ fetch(GETNewCoursesUrl).then((courses)=>{return courses.json();}).then((courses)
             <img src='${courses.results[card_array[i]].image}' class='img-fluid' alt='...'>
             <div class='course-content'>
             <div class='d-flex justify-content-between align-items-center mb-3'>
-            <h4>${courses.results[card_array[i]].topic}</h4>
+            <h4>${courses.results[card_array[i]].category_name}</h4>
             <p class='price'> ${courses.results[card_array[i]].price}$</p>
             </div>
         
@@ -103,7 +103,7 @@ fetch(GETNewCoursesUrl).then((courses)=>{return courses.json();}).then((courses)
             <div class='trainer d-flex justify-content-between align-items-center'>
             <div class='trainer-profile d-flex align-items-center'>
             <img src='${courses.results[card_array[i]].trainer_image}' class='img-fluid' alt=''>
-            <span>${courses.results[card_array[i]].trainer_name}</span>
+            <span>${courses.results[card_array[i]].name}</span>
             </div>
             <div class='trainer-rank d-flex align-items-center'>
             <i class='bx bx-user'></i>&nbsp;<!--${courses.results[card_array[i]].users}-->
@@ -116,7 +116,6 @@ fetch(GETNewCoursesUrl).then((courses)=>{return courses.json();}).then((courses)
             </div>
             `
         }
-        console.log('hello')
     }
 
     // 3.2. to disable the section if there is no options
