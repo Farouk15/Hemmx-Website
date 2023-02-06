@@ -183,7 +183,7 @@
 									<h5 class="mb-0 text-primary">Add Achievement</h5>
 								</div>
 								<hr>
-                                <form class="row g-3" id="form" action="http://localhost:2005/achievements/store" method="POST">
+                                <form class="row g-3" id="form" action="http://localhost:2005/achievements/store" method="POST" enctype="multipart/form-data">
                                     <div class="mb-3">
                                         <label class="form-label">Achievement Title</label>
                                         <input name="title" id="achievement_title" type="text" class="form-control">
@@ -191,12 +191,12 @@
             
                                     <div class="mb-3">
                                         <label class="form-label">Description</label>
-                                        <input name="description" id="description" type="text" class="form-control">
+										<textarea class="form-control" name="description"></textarea>
                                     </div>
                    
                                     <div class="mb-3">
-                                        <label for="cars">Choose a type:</label>
-										<select class="form-control" name="type" id="cars">
+                                        <label>Choose a type:</label>
+										<select class="form-control" name="type">
 											<option value="event">Event</option>
 											<option value="competition">Competition</option>
 										</select>
@@ -204,7 +204,7 @@
 
 									<div class="mb-3">
 										<label for="inputProductDescription" class="form-label">Achievement Images</label>
-										<input name="img" id="image-uploadify" type="file" accept=".xlsx,.xls,image/*,.doc,audio/*,.docx,video/*,.ppt,.pptx,.txt,.pdf" multiple>
+										<input name="img" id="image-uploadify" type="file" accept="image/*" multiple>
 									  </div>
     
                                     <div class="col-12">
@@ -356,12 +356,6 @@
 	<script src="../../assets/js/index.js"></script>
 	<!--app JS-->
 	<script src="../../assets/js/app.js"></script>
-	<!-- <script>
-		function submitForm() {
-			let form = document.getElementById('form');
-			form.submit()
-		}
-	</script> -->
 </body>
 
 </html>

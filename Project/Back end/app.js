@@ -22,16 +22,16 @@ const C_storage = multer.diskStorage({
 })
 const I_storage = multer.diskStorage({
     destination: (req,file,destStorage)=>{
-        destStorage(null,'../assets/img/trainers');
+        destStorage(null,'../assets/img/instructors');
     },
     filename: (req,file,fileName)=>{
         let name = uuid.v1();
         fileName(null,name+path.extname(file.originalname));
     }
 })
-const A_storage = multer.diskStorage({
+const storage = multer.diskStorage({
     destination: (req,file,destStorage)=>{
-        destStorage(null,'../assets/img/achievement');
+        destStorage(null,'../assets/img/achievements');
     },
     filename: (req,file,fileName)=>{
         let name = uuid.v1();
@@ -40,7 +40,7 @@ const A_storage = multer.diskStorage({
 })
 const upload_courses = multer({C_storage});
 const upload_instructor = multer({I_storage});
-const upload_achievement = multer({A_storage});
+const upload_achievement = multer({storage});
 
 // // // // // // // MySql database connect // // // // // // // // // // // // 
 
@@ -70,10 +70,10 @@ app.use((req,res,next)=>{
 //==================== URL encoding ==========================================
 app.use(express.urlencoded({extended:false}));
 app.use(express.json());
-app.use('/admin', express.static('../admin'));
+app.use('/', express.static('../'));
 //==================== ADD course to Database ================================
 app.post('/courses/store', upload_courses.single('image') ,(req,res)=>{
-    req.body.image = req.file.name;
+    req.body.image = req.file.filename;
     const saveQuery = "INSERT INTO courses SET ?";
     connection.query(saveQuery,req.body,(err)=>{
         if(!err) {
@@ -83,29 +83,35 @@ app.post('/courses/store', upload_courses.single('image') ,(req,res)=>{
 })
 
 //==================== Edit course to Database ================================
-app.put('/courses/update', upload_courses.single('image') ,(req,res)=>{
-    if(req.file){
-        fs.unlink("../assets/img/courses/"+req.body.image, (err)=>{console.log(err)});
-        req.body.image = req.file.filename;
-    }
-    const saveQuery = "UPDATE courses SET ? WHERE ID='" + req.query.id + "'";
-    connection.query(saveQuery,req.body,(err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/courses/index.html');
+app.post('/courses/update', upload_courses.single('image') ,(req,res)=>{
+    req.body.image = req.file.filename;
+    const saveQuery = "UPDATE courses SET ? WHERE id='" + req.body.id + "'";
+    const getImgQuery = `SELECT image FROM courses WHERE id ='${req.body.id}'`;
+    connection.query(getImgQuery, (err, data)=>{
+        if(!err){
+            fs.unlink("../assets/img/courses/"+data[0].image, (err)=>{console.log(err)});
+            connection.query(saveQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/courses/index.html');
+                }
+            })
         }
-    })
+    })    
 })
 
 //==================== Edit instructor to Database ================================
-app.put('/instructor/update', upload_instructor.single('image') ,(req,res)=>{
-    if(req.file){
-        fs.unlink("../assets/img/trainers/"+req.body.image, (err)=>{console.log(err)});
-        req.body.image = req.file.filename;
-    }
+app.post('/instructor/update', upload_instructor.single('image') ,(req,res)=>{
+    req.body.image = req.file.filename;
     const saveQuery = "UPDATE instructors SET ? WHERE id="+req.body.id;
-    connection.query(saveQuery,req.body,(err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/instructors/index.html');
+    const getImgQuery = `SELECT image FROM instructors WHERE id ='${req.body.id}'`;
+    connection.query(getImgQuery, (err, data)=>{
+        if(!err){
+            fs.unlink("../assets/img/instructors/"+data[0].image, (err)=>{console.log(err)});
+            connection.query(saveQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/instructors/index.html');
+                }
+            })
         }
     })
 })
@@ -125,7 +131,7 @@ app.post('/AccRegister', (req,res)=>{
 app.post('/instructor/store',  upload_instructor.single('image') ,(req,res)=>{
     req.body.image = req.file.filename;
     const addTrainerQuery = "INSERT INTO instructors SET ?";
-    connection.query(addTrainerQuery,req.body,(err,data)=>{
+    connection.query(addTrainerQuery,req.body,(err)=>{
         if(!err) {
             res.redirect('/admin/pages/instructors/index.html');
         }
@@ -214,7 +220,7 @@ app.get('/courses/destroy',(req,res)=>{
     const getImgQuery = `SELECT image FROM courses WHERE id ='${req.query.id}'`
     connection.query(getImgQuery, (err,data)=>{
         if(!err){
-            fs.unlink("../assets/img/courses/"+data.image, (err)=>{console.log(err)});
+            fs.unlink("../assets/img/courses/"+data[0].image, (err)=>{console.log(err)});
             connection.query(deleteCourseQuery, (err)=>{
                 if(!err){
                     res.redirect('/admin/pages/courses/index.html');
@@ -226,11 +232,11 @@ app.get('/courses/destroy',(req,res)=>{
 
 //==================== DELETE trainer from database ===========================
 app.get('/instructor/destroy',(req,res)=>{
-    const deleteTrainerQuery = `DELETE FROM instructors WHERE ID ='${req.body.id}'`
-    const getImgQuery = `SELECT image FROM instructors WHERE ID ='${req.query.id}'`
+    const deleteTrainerQuery = `DELETE FROM instructors WHERE id ='${req.query.id}'`
+    const getImgQuery = `SELECT image FROM instructors WHERE id ='${req.query.id}'`
     connection.query(getImgQuery, (err,data)=>{
         if(!err){
-            fs.unlink("../assets/img/trainers/"+data.image, (err)=>{console.log(err)});
+            fs.unlink("../assets/img/instructors/"+data[0].image, (err)=>{console.log(err)});
             connection.query(deleteTrainerQuery,req.body,(err)=>{
                 if(!err) {
                     res.redirect('/admin/pages/instructors/index.html');
@@ -280,14 +286,14 @@ app.get('/GETBestStudents',(req,res)=>{
 })
 
 
-app.post('/achievements/store', upload_achievement.array('image') ,(req,res)=>{
+app.post('/achievements/store', upload_achievement.array('img') ,(req,res)=>{
     const saveQuery = "INSERT INTO achievements SET ?";
     let image =[];
+    console.log(req.files)
     req.files.forEach((elem)=>{
         image.push(elem.filename)
     })
-    req.body.images = JSON.stringify({'data':image})
-    console.log(req.body)
+    req.body.img = JSON.stringify({'data':image})
     connection.query(saveQuery,req.body,(err)=>{
         if(!err) {
             res.redirect('/admin/pages/achievements/index.html');
@@ -314,12 +320,11 @@ app.post('/achievements/update', upload_achievement.array('image') ,(req,res)=>{
 
 
 app.get('/achievements',(req,res)=>{
-    const getQuery = "SELECT * FROM achievements ";
+    const getQuery = "SELECT * FROM achievements";
     connection.query(getQuery,(err,data)=>{
         data.forEach(elem=>{
-            elem.images = JSON.parse(elem.images)
+            elem.img = JSON.parse(elem.img)
         })
-        console.log(err);
         res.send({'results':data})
     })
 })
@@ -327,7 +332,7 @@ app.get('/achievements',(req,res)=>{
 app.get('/achievements/show',(req,res)=>{
     const getQuery = `SELECT * FROM achievements where id =${req.query.id}`;
     connection.query(getQuery,(err,data)=>{
-        data[0].images = JSON.parse(data[0].images)
+        data[0].img = JSON.parse(data[0].img)
         console.log(err);
         res.send({'results':data})
     })
@@ -336,12 +341,12 @@ app.get('/achievements/show',(req,res)=>{
 
 app.get('/achievements/destroy',(req,res)=>{
     const deleteQuery = `DELETE FROM achievements WHERE id ='${req.query.id}'`
-    const getImgQuery = `SELECT images FROM achievements WHERE id ='${req.query.id}'`
+    const getImgQuery = `SELECT img FROM achievements WHERE id ='${req.query.id}'`
     connection.query(getImgQuery,(err,data)=>{
         if(!err){
-            data.images = JSON.parse(data.images)
-            data.images.data.forEach((elem)=>{
-                fs.unlink("../assets/img/achievement/"+elem, (err)=>{console.log(err)});
+            data[0].img = JSON.parse(data[0].img)
+            data[0].img.data.forEach((elem)=>{
+                fs.unlink("../assets/img/achievements/"+elem, (err)=>{console.log(err)});
             })
             connection.query(deleteQuery, (err)=>{
                 if(!err) {

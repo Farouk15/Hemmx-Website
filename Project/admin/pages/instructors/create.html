@@ -38,21 +38,6 @@
             margin: 0 auto;
             padding-top: 10px;
         }
-		
-		.imageuploadify {
-			border: 2px dashed #d2d2d2;
-			position: relative;
-			min-height: 350px;
-			min-width: 250px;
-			max-width: 1000px;
-			margin: auto;
-			display: flex;
-			padding: 0;
-			flex-direction: column;
-			text-align: center;
-			background-color: #fff;
-			color: #007bff;
-		}
     </style>
 </head>
 
@@ -183,7 +168,7 @@
 									<h5 class="mb-0 text-primary">Add Instructor</h5>
 								</div>
 								<hr>
-                                <form class="row g-3" id="form" action="http://localhost:2005/instructor/store" method="POST">
+                                <form class="row g-3" id="form" action="http://localhost:2005/instructor/store" method="POST" enctype="multipart/form-data">
                                     <div class="mb-3">
                                         <label class="form-label">Instructor Name</label>
                                         <input name="name" type="text" class="form-control">
@@ -202,8 +187,8 @@
 									
 									<div class="mb-3">
 										<label class="form-label">Image</label>
-										<input name="image" type="file" class="form-control">
-										<img id="image" class="mt-3" style="width:150px; height: 100px">
+										<input id="inputImage1" name="image" type="file" class="form-control">
+										<img id="previewImage1" class="mt-3 d-none">
 									</div>
     
                                     <div class="col-12">
@@ -343,18 +328,31 @@
 	<script src="../../assets/plugins/chartjs/js/Chart.extension.js"></script>
 	<script src="../../assets/plugins/sparkline-charts/jquery.sparkline.min.js"></script>
 	<script src="../../assets/plugins/Drag-And-Drop/dist/imageuploadify.min.js"></script> 
+	<script>
+        function previewImage(event, img_container) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const element = img_container;
+                element.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        const input1 = document.querySelector('#inputImage1');
+
+        const img_container1 = document.querySelector('#previewImage1');
+        input1.addEventListener('change', (event) => {
+            previewImage(event, img_container1);
+            img_container1.classList.remove('d-none');
+        });
+
+    </script>
 	<!--notification js -->
 	<script src="../../assets/plugins/notifications/js/lobibox.min.js"></script>
 	<script src="../../assets/plugins/notifications/js/notifications.min.js"></script>
 	<script src="../../assets/js/index.js"></script>
 	<!--app JS-->
 	<script src="../../assets/js/app.js"></script>
-	<!-- <script>
-		function submitForm() {
-			let form = document.getElementById('form');
-			form.submit()
-		}
-	</script> -->
 </body>
 
 </html>
