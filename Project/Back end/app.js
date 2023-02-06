@@ -29,7 +29,7 @@ const I_storage = multer.diskStorage({
         fileName(null,name+path.extname(file.originalname));
     }
 })
-const storage = multer.diskStorage({
+const A_storage = multer.diskStorage({
     destination: (req,file,destStorage)=>{
         destStorage(null,'../assets/img/achievements');
     },
@@ -38,9 +38,9 @@ const storage = multer.diskStorage({
         fileName(null,name+path.extname(file.originalname));
     }
 })
-const upload_courses = multer({C_storage});
-const upload_instructor = multer({I_storage});
-const upload_achievement = multer({storage});
+const upload_courses = multer({storage: C_storage});
+const upload_instructor = multer({storage: I_storage});
+const upload_achievement = multer({storage: A_storage});
 
 // // // // // // // MySql database connect // // // // // // // // // // // // 
 
