@@ -54,7 +54,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
     let td = document.getElementById(`td_${results.results[i].id}`)
     for(var x=0; x<results.results[i].img.data.length; x++) {
         td.innerHTML += `
-        <img style="width:50px; height: 50px" src="../../../assets/img/achievements/${results.results[i].img.data[x]}"/>
+        <img style="width:50px; object-fit: cover; height: 50px" src="../../../assets/img/achievements/${results.results[i].img.data[x]}"/>
         `
     }
         
@@ -72,10 +72,27 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
 
 function getAchievements(id){
     fetch("http://localhost:2005/achievements/show?id="+id).then((results)=>{return results.json()}).then((results)=>{
-      id1.value = id;
-      title.value = results.results[0].title;
-      description.value = results.results[0].description;
-      type.value = results.results[0].type;
-      image.src = "../../assets/uploads/achievements/"+results.results[0].image;
+        id1.value = id;
+        title.value = results.results[0].title;
+        description.value = results.results[0].description;
+        type.value = results.results[0].type;
+        image.innerHTML = '';
+        results.results[0].img.data.forEach(elem => {
+            image.innerHTML +=`
+                <div id="${elem}" class="a-images-div col-md-3 col-6 p-2"><img class="a-images" src="../../../assets/img/achievements/${elem}" >
+                    <a href="javascript:deleteImg(${id},'${elem}')" class="del-btn"><i class='bx bx-x-circle'></i></a>
+                </div>`
+        });
   })
+}
+
+
+function deleteImg(id,name){
+    let imgDiv = document.getElementById(name);
+    let deleteAPI = `http://localhost:2005/achievements/destroyImg?id=${id}&img=${name}`
+    fetch(deleteAPI).then((results)=>{return results.json()}).then((results)=>{
+        if(results.results=='done'){
+            imgDiv.parentNode.removeChild(imgDiv);
+        }
+    })
 }
