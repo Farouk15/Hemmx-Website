@@ -2339,7 +2339,7 @@ input.search-control-2::placeholder {
 
 .switcher-wrapper {
 	width: 280px;
-	height: 100%;
+	height:57%;
 	position: fixed;
 	right: -280px;
 	top: 0;

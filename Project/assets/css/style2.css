@@ -2427,3 +2427,58 @@ span.email-notes {
     padding: 0;
   }
 }
+@media (max-width: 575px) {
+  .slider-content {
+    padding: 0;
+  }
+}
+.news_style{
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.disc_style{
+  margin-bottom: 7px;
+}
+.date{
+  font-weight: 830;
+}
+
+.typewriter {
+	width: 21.5ch;
+	white-space: nowrap;
+	overflow: hidden;
+	border-right: 4px solid #212121;
+	animation: cursor 1s step-start infinite, 
+    text 10s steps(50) alternate infinite;
+    width: 100%;
+}
+
+
+@keyframes cursor {
+	0%, 100% { 
+    border-color: #ffffff; 
+  }
+}
+@keyframes text {
+  0% { 
+    width: 0; 
+  }
+  100% { 
+    width: 51ch; 
+  }
+}
+
+@media(max-width: 600px) {
+  .typewriter{
+    width: 21.5ch;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 4px solid #212121;
+    animation: cursor 1s step-start infinite, 
+      text 10s steps(50) alternate infinite;
+      width: 100%;
+  
+  }
+  
+}

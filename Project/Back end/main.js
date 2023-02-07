@@ -7,6 +7,7 @@ let BSS_disable = document.getElementById('BSS-disable-div');                   
 let goToTop = document.getElementById('goToTop');                                           // Scroll to top button
 let reviewDiv = document.getElementById('reviewDiv');
 let newinstractorsection = document.getElementById('new-instractor-section');
+let latest_news = document.getElementById('latest-news');               // Get the ID of the Best-students Section 
 
 
 /////////////////////////////////////////////////////
@@ -227,6 +228,34 @@ fetch('http://localhost:2005/message/show').then((results)=>{return results.json
               </div>
             </div>    
           </div>
+
+        
+        `
+    }})
+
+let GetalllatsetNews = "http://localhost:2005/latest_news";
+
+fetch(GetalllatsetNews).then((results)=>{return results.json();}).then((results)=>{
+    for (var i=0; i<results.results.length ; i++)
+    {  
+        var nowDate = new Date(results.results[i].date); 
+        var date =  nowDate.getDate(results.results[i].date)+'/'+(nowDate.getMonth(results.results[i].date)+1)+'/'+nowDate.getFullYear(results.results[i].date); 
+        latest_news.innerHTML += 
+        `
+        <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
+        <div class='member'>
+          <img src='assets/img/${results.results[i].image}' class='img-fluid' alt=''>
+          <div class='member-content'>
+            <div style="padding-bottom:20px;" class="container">
+            <h4 class="news_style"><strong>${results.results[i].title}</strong></h4> 
+
+            <span class="disc_style">${results.results[i].description}</span> <br>
+            <span class="date">${date}</span>
+
+            </div>
+          </div>
+        </div>
+      </div>
 
         
         `
