@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 07, 2023 at 12:29 AM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Feb 07, 2023 at 03:09 AM
+-- Server version: 10.4.22-MariaDB
+-- PHP Version: 8.1.2
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -73,7 +73,8 @@ CREATE TABLE `achievements` (
 --
 
 INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
-(7, 'hiasdbas', 'sbnajfkjkabsbjjkdsfjkdsjkdjkdjkjksjksdjk', '{\"data\":[\"ec636ef0-a674-11ed-97be-25490e93a974.jpg\",\"ec6ae900-a674-11ed-97be-25490e93a974.jpg\",\"ec6c4890-a674-11ed-97be-25490e93a974.jpg\"]}', 'competition');
+(7, 'hiasdbas', 'sbnajfkjkabsbjjkdsfjkdsjkdjkdjkjksjksdjk', '{\"data\":[\"ec636ef0-a674-11ed-97be-25490e93a974.jpg\"]}', 'competition'),
+(9, 'test', 'testtesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttest', '{\"data\":[\"5c980f00-a67f-11ed-8d5f-c7fd4fda4379.jpg\",\"5c985d20-a67f-11ed-8d5f-c7fd4fda4379.jpg\",\"5c996e90-a67f-11ed-8d5f-c7fd4fda4379.jpg\",\"5c9b1c40-a67f-11ed-8d5f-c7fd4fda4379.jpg\"]}', 'event');
 
 -- --------------------------------------------------------
 
@@ -407,7 +408,7 @@ ALTER TABLE `tracks`
 -- AUTO_INCREMENT for table `achievements`
 --
 ALTER TABLE `achievements`
-  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `courses`
