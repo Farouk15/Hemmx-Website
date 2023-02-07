@@ -529,3 +529,23 @@ app.get('/category/destroy',(req,res)=>{
         }
     })
 })
+
+app.get('/achievements/event',(req,res)=>{
+    const getQuery = "SELECT * FROM achievements WHERE type = 'event'";
+    connection.query(getQuery,(err,data)=>{
+        data.forEach(elem=>{
+            elem.img = JSON.parse(elem.img)
+        })
+        res.send({'results':data})
+    })
+})
+
+app.get('/achievements/comp',(req,res)=>{
+    const getQuery = "SELECT * FROM achievements WHERE type = 'competition'";
+    connection.query(getQuery,(err,data)=>{
+        data.forEach(elem=>{
+            elem.img = JSON.parse(elem.img)
+        })
+        res.send({'results':data})
+    })
+})
