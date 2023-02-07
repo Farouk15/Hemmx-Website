@@ -2605,3 +2605,22 @@ input.search-control-2::placeholder {
 		display: none
 	}
 }
+/* ------------------ */
+.a-images{
+	aspect-ratio: 1.5;
+	border-radius: 8%;
+    box-shadow: 0px 0px 8px 0px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.a-images-div{
+	position: relative;
+}
+
+.del-btn{
+	position: absolute;
+    font-size: 20px;
+    right: 10px;
+    color: red;
+}

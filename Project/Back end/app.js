@@ -302,15 +302,15 @@ app.post('/achievements/store', upload_achievement.array('img') ,(req,res)=>{
 })
 
 
-app.post('/achievements/update', upload_achievement.array('image') ,(req,res)=>{
+app.post('/achievements/update', upload_achievement.array('img') ,(req,res)=>{
     console.log(req.body)
     const updateQuery = "UPDATE achievements SET ? WHERE id=" + req.body.id;
     if(req.files.length){
         req.files.filename.forEach((elem)=>{
-            req.body.images.data.push(elem)
+            req.body.img.data.push(elem)
         })
     }
-    req.body.images = JSON.stringify(req.body.images)
+    req.body.img = JSON.stringify(req.body.img)
     connection.query(updateQuery,req.body,(err)=>{
         if(!err) {
             res.redirect('/admin/pages/achievements/index.html');
@@ -359,16 +359,16 @@ app.get('/achievements/destroy',(req,res)=>{
 
 
 app.get('/achievements/destroyImg', (req,res)=>{
-    fs.unlink("../assets/img/achievement"+req.query.img, (err)=>{console.log(err)});
-    let get_Q = `GET images FROM achievements WHERE id ='${req.query.id}' AS images`
+    fs.unlink("../assets/img/achievements/"+req.query.img, (err)=>{console.log(err)});
+    let get_Q = `SELECT img FROM achievements WHERE id ='${req.query.id}'`
     let put_Q = `UPDATE achievements SET ? WHERE id = ${req.query.id}`
     connection.query(get_Q,(err,data)=>{
         if(!err){
-            data.images = JSON.parse(data.images)
-            data.images.data.splice(data.images.data.indexOf(req.query.img), 1)
-            connection.query(put_Q,{'images':JSON.stringify({'data':data.images.data})},(err)=>{
+            data[0].img = JSON.parse(data[0].img)
+            data[0].img.data.splice(data[0].img.data.indexOf(req.query.img), 1)
+            connection.query(put_Q,{'img':JSON.stringify({'data':data[0].img.data})},(err)=>{
                 if(!err){
-                    res.status(200).send('done')
+                    res.status(200).send({"results":'done'})
                 }
             })
         }
@@ -527,5 +527,25 @@ app.get('/category/destroy',(req,res)=>{
         if(!err) {
             res.redirect('/admin/pages/category/index.html');
         }
+    })
+})
+
+app.get('/achievements/event',(req,res)=>{
+    const getQuery = "SELECT * FROM achievements WHERE type = 'event'";
+    connection.query(getQuery,(err,data)=>{
+        data.forEach(elem=>{
+            elem.img = JSON.parse(elem.img)
+        })
+        res.send({'results':data})
+    })
+})
+
+app.get('/achievements/comp',(req,res)=>{
+    const getQuery = "SELECT * FROM achievements WHERE type = 'competition'";
+    connection.query(getQuery,(err,data)=>{
+        data.forEach(elem=>{
+            elem.img = JSON.parse(elem.img)
+        })
+        res.send({'results':data})
     })
 })
