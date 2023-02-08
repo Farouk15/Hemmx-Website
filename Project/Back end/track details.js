@@ -36,7 +36,7 @@ fetch(getSelectedTrackUrl).then((selectedTrack)=>{return selectedTrack.json();})
     track_Available_Seats.innerHTML = selectedTrack.results[0].available_seats ; 
 
     // insert the image of the track
-    track_image.src = selectedTrack.results[0].image ; 
+    track_image.src = 'assets/img/'+selectedTrack.results[0].image ; 
 
     // insert the trainer name of the track
     track_Trainer.innerHTML = selectedTrack.results[0].instructor ; 
