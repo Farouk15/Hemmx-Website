@@ -19,6 +19,14 @@ $(document).ready(function () {
             },
             image:{
                 required : true, 
+            },
+            sessions:{
+                required : true,
+                number: true
+            },
+            hours:{
+                required : true,
+                number: true
             }
         },
 
@@ -41,6 +49,14 @@ $(document).ready(function () {
             },
             image:{
                 required : "Please upload your image", 
+            },
+            sessions:{
+                required: "Please enter a valid sessions number",
+                number: "Please enter a valid number"
+            },
+            hours:{
+                required: "Please enter a valid hours number",
+                number: "Please enter a valid number"
             }
         }
     })
@@ -65,6 +81,14 @@ $(document).ready(function () {
             },
             image:{
                 required : true, 
+            },
+            sessions:{
+                required : true,
+                number: true
+            },
+            hours:{
+                required : true,
+                number: true
             }
         },
 
@@ -87,6 +111,14 @@ $(document).ready(function () {
             },
             image:{
                 required : "Please upload your image", 
+            },
+            sessions:{
+                required: "Please enter a valid sessions number",
+                number: "Please enter a valid number"
+            },
+            hours:{
+                required: "Please enter a valid hours number",
+                number: "Please enter a valid number"
             }
         }
     })

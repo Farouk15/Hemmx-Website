@@ -8,6 +8,8 @@ let image = document.getElementById('image');
 let course_id = document.getElementById('course_id');
 let instructor_names = document.getElementById('instructor_names');
 let category_names = document.getElementById('category_names');
+let sessions = document.getElementById('sessions');
+let hours = document.getElementById('hours');
 
 let geturl = 'http://localhost:2005/courses'
 
@@ -21,6 +23,9 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <td>${results.results[i].course_name}</td>
         <td>${results.results[i].name}</td>
         <td>${results.results[i].price}</td>
+        <td>${results.results[i].sessions}</td>
+        <td>${results.results[i].hours}</td>
+
         <td>${results.results[i].description}</td>
         <td><img style="width:150px; height: 100px" src="../../../assets/img/courses/${results.results[i].image}"/></td>
         <td>${results.results[i].date}</td>
@@ -76,6 +81,8 @@ function getCourse(id){
         price.value = results.results[0].price;
         description.value = results.results[0].description;
         date.value = results.results[0].date;
+        sessions.value = results.results[0].sessions;
+        hours.value = results.results[0].hours;
         image.src = "../../../assets/img/courses/"+results.results[0].image;
         category_names.innerHTML = '';
         fetch("http://localhost:2005/category").then((data)=>{return data.json();}).then((data)=>{

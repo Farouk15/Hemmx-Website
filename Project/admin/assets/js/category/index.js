@@ -30,7 +30,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Do You Want To Delete This Course ?
+                    Do You Want To Delete This Category ?
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
