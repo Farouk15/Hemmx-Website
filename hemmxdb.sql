@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 07, 2023 at 12:29 AM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Feb 08, 2023 at 05:29 PM
+-- Server version: 10.4.20-MariaDB
+-- PHP Version: 7.3.29
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -161,7 +161,8 @@ INSERT INTO `course_category` (`id`, `name`) VALUES
 (1, 'web'),
 (2, 'app'),
 (3, 'machine learning'),
-(4, 'hi');
+(4, 'hi'),
+(5, 'Multi-platform Development');
 
 -- --------------------------------------------------------
 
@@ -293,9 +294,11 @@ CREATE TABLE `tracks` (
   `name` char(254) NOT NULL,
   `image` mediumtext NOT NULL,
   `topic` char(254) NOT NULL,
+  `topic_ID` smallint(20) NOT NULL,
   `C_ID` mediumtext NOT NULL,
   `C_name` set('Scratch 1&2','App inventor 1&2','Arduino','Robot','Project','HTML','CSS','JavaScript','MySQL','NodeJS','Dart','Flutter') NOT NULL,
   `description` mediumtext NOT NULL,
+  `instructor_id` smallint(20) NOT NULL,
   `instructor` char(254) NOT NULL,
   `available_seats` smallint(255) NOT NULL,
   `schedule` mediumtext NOT NULL,
@@ -307,11 +310,11 @@ CREATE TABLE `tracks` (
 -- Dumping data for table `tracks`
 --
 
-INSERT INTO `tracks` (`ID`, `name`, `image`, `topic`, `C_ID`, `C_name`, `description`, `instructor`, `available_seats`, `schedule`, `price`, `duration`) VALUES
-(1, 'EMPOWER', 'assets/img/Blank-Photo.jpg', 'Web Development', '96,97,98,99', 'Scratch 1&2,App inventor 1&2,Arduino', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps, make circuits and enjoy animation.', 'Ahmed Majed', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(2, 'OMEGA', 'assets/img/Blank-Photo.jpg', 'Web development', '96,97,98,99', 'Robot,Project', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Students will explore the world of Internet of Things (IOT), construct models, and monitor/control through mobile.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(5, 'GOLDEN', 'assets/img/Blank-Photo.jpg', 'Web development', '96,97,98,99', 'HTML,CSS,JavaScript,MySQL,NodeJS', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and learn how to manipulate. Finally, student will learn how to create webserver, send/receive requests, and connect webpage to the database. By the end of this track, student can build a complete website, Frontend and Backend. Student can start exploring freelancing world, start real life, and promote his/her work.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(6, 'MEGA', 'assets/img/Blank-Photo.jpg', 'Multi-platform development', '96,97,98,99', 'Dart,Flutter', 'In this journey, student will develop mobile application using Flutter. Then how to integrate the application with the website and database. Finally, student will develop Mega project that cover all aspects.', 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks');
+INSERT INTO `tracks` (`ID`, `name`, `image`, `topic`, `topic_ID`, `C_ID`, `C_name`, `description`, `instructor_id`, `instructor`, `available_seats`, `schedule`, `price`, `duration`) VALUES
+(1, 'EMPOWER', 'Blank-Photo.jpg', 'machine learning', 3, '96,97,98,99', 'Scratch 1&2,App inventor 1&2,Arduino', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps, make circuits and enjoy animation.', 3, 'Ahmed Majed', 40, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(2, 'OMEGA', 'Blank-Photo.jpg', 'machine learning', 3, '96,97,98,99', 'Robot,Project', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Students will explore the world of Internet of Things (IOT), construct models, and monitor/control through mobile.', 1, 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(5, 'GOLDEN', 'Blank-Photo.jpg', 'web', 1, '96,97,98,99', 'HTML,CSS,JavaScript,MySQL,NodeJS', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and learn how to manipulate. Finally, student will learn how to create webserver, send/receive requests, and connect webpage to the database. By the end of this track, student can build a complete website, Frontend and Backend. Student can start exploring freelancing world, start real life, and promote his/her work.', 3, 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(6, 'MEGA', 'Blank-Photo.jpg', 'app', 2, '96,97,98,99', 'Dart,Flutter', 'In this journey, student will develop mobile application using Flutter. Then how to integrate the application with the website and database. Finally, student will develop Mega project that cover all aspects.', 1, 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks');
 
 --
 -- Indexes for dumped tables
@@ -419,7 +422,7 @@ ALTER TABLE `courses`
 -- AUTO_INCREMENT for table `course_category`
 --
 ALTER TABLE `course_category`
-  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `instructors`
@@ -455,7 +458,7 @@ ALTER TABLE `students`
 -- AUTO_INCREMENT for table `tracks`
 --
 ALTER TABLE `tracks`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- Constraints for dumped tables

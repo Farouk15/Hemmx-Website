@@ -16,7 +16,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         `
         <div class='col-lg-4 col-md-6 d-flex align-items-stretch mt-4' style='margin-top: 5em;'>
         <div class='course-item' style="border-radius: 10px;">
-        <img src=' ${results.results[i].image} ' class='img-fluid' alt='...'>
+        <img src='assets/img/${results.results[i].image} ' class='img-fluid' alt='...'>
         <div class='course-content'>
         <div class='d-flex justify-content-between align-items-center mb-3'>
         <h4> ${results.results[i].topic} </h4>
