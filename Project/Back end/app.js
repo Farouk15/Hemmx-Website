@@ -38,9 +38,29 @@ const A_storage = multer.diskStorage({
         fileName(null,name+path.extname(file.originalname));
     }
 })
+const N_storage = multer.diskStorage({
+    destination: (req,file,destStorage)=>{
+        destStorage(null,'../assets/img/news');
+    },
+    filename: (req,file,fileName)=>{
+        let name = uuid.v1();
+        fileName(null,name+path.extname(file.originalname));
+    }
+})
+const Us_storage = multer.diskStorage({
+    destination: (req,file,destStorage)=>{
+        destStorage(null,'../assets/img');
+    },
+    filename: (req,file,fileName)=>{
+        let name = uuid.v1();
+        fileName(null,name+path.extname(file.originalname));
+    }
+})
 const upload_courses = multer({storage: C_storage});
 const upload_instructor = multer({storage: I_storage});
 const upload_achievement = multer({storage: A_storage});
+const upload_news = multer({storage: N_storage});
+const upload_aboutUs = multer({storage: Us_storage});
 
 // // // // // // // MySql database connect // // // // // // // // // // // // 
 
@@ -84,12 +104,16 @@ app.post('/courses/store', upload_courses.single('image') ,(req,res)=>{
 
 //==================== Edit course to Database ================================
 app.post('/courses/update', upload_courses.single('image') ,(req,res)=>{
-    req.body.image = req.file.filename;
     const saveQuery = "UPDATE courses SET ? WHERE id='" + req.body.id + "'";
     const getImgQuery = `SELECT image FROM courses WHERE id ='${req.body.id}'`;
     connection.query(getImgQuery, (err, data)=>{
         if(!err){
-            fs.unlink("../assets/img/courses/"+data[0].image, (err)=>{console.log(err)});
+            if(req.file){
+                req.body.image = req.file.filename;
+                fs.unlink("../assets/img/courses/"+data[0].image, (err)=>{console.log(err)});
+            }else{
+                delete req.body.image
+            }
             connection.query(saveQuery,req.body,(err)=>{
                 if(!err) {
                     res.redirect('/admin/pages/courses/index.html');
@@ -101,12 +125,16 @@ app.post('/courses/update', upload_courses.single('image') ,(req,res)=>{
 
 //==================== Edit instructor to Database ================================
 app.post('/instructor/update', upload_instructor.single('image') ,(req,res)=>{
-    req.body.image = req.file.filename;
     const saveQuery = "UPDATE instructors SET ? WHERE id="+req.body.id;
     const getImgQuery = `SELECT image FROM instructors WHERE id ='${req.body.id}'`;
     connection.query(getImgQuery, (err, data)=>{
         if(!err){
-            fs.unlink("../assets/img/instructors/"+data[0].image, (err)=>{console.log(err)});
+            if(req.file){
+                req.body.image = req.file.filename;
+                fs.unlink("../assets/img/instructors/"+data[0].image, (err)=>{console.log(err)});
+            }else{
+                delete req.body.image
+            }
             connection.query(saveQuery,req.body,(err)=>{
                 if(!err) {
                     res.redirect('/admin/pages/instructors/index.html');
@@ -305,15 +333,21 @@ app.post('/achievements/store', upload_achievement.array('img') ,(req,res)=>{
 app.post('/achievements/update', upload_achievement.array('img') ,(req,res)=>{
     console.log(req.body)
     const updateQuery = "UPDATE achievements SET ? WHERE id=" + req.body.id;
-    if(req.files.length){
-        req.files.filename.forEach((elem)=>{
-            req.body.img.data.push(elem)
-        })
-    }
-    req.body.img = JSON.stringify(req.body.img)
-    connection.query(updateQuery,req.body,(err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/achievements/index.html');
+    const getImgQuery = `SELECT img FROM achievements WHERE id ='${req.body.id}'`
+    connection.query(getImgQuery,(err,data)=>{
+        if(!err){
+            data[0].img = JSON.parse(data[0].img)
+            if(req.files.length){
+                req.files.forEach((elem)=>{
+                    data[0].img.data.push(elem.filename)
+                })
+            }
+            req.body.img = JSON.stringify(data[0].img)
+            connection.query(updateQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/achievements/index.html');
+                }
+            })        
         }
     })
 })
@@ -376,8 +410,9 @@ app.get('/achievements/destroyImg', (req,res)=>{
 })
 
 
-app.post('/latest_news/store', (req,res)=>{
+app.post('/latest_news/store', upload_news.single('image'), (req,res)=>{
     const saveQuery = "INSERT INTO latest_news SET ?";
+    req.body.image = req.file.filename;
     console.log(req.body)
     connection.query(saveQuery,req.body,(err)=>{
         if(!err) {
@@ -387,12 +422,23 @@ app.post('/latest_news/store', (req,res)=>{
 })
 
 
-app.post('/latest_news/update', (req,res)=>{
+app.post('/latest_news/update', upload_news.single('image'), (req,res)=>{
     console.log(req.body)
     const updateQuery = "UPDATE latest_news SET ? WHERE id=" + req.body.id;
-    connection.query(updateQuery,req.body,(err)=>{
-        if(!err) {
-            res.redirect('../admin/pages/news/index.html');
+    const getImgQuery = `SELECT image FROM latest_news WHERE id =${req.body.id}`
+    connection.query(getImgQuery,(err,data)=>{
+        if(!err){
+            if(req.file){
+                req.body.image = req.file.filename;
+                fs.unlink("../assets/img/news/"+data[0].image, (err)=>{console.log(err)});
+            }else{
+                delete req.body.image
+            }
+            connection.query(updateQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('../admin/pages/news/index.html');
+                }
+            })
         }
     })
 })
@@ -417,19 +463,35 @@ app.get('/latest_news/show',(req,res)=>{
 
 app.get('/latest_news/destroy',(req,res)=>{
     const deleteQuery = "DELETE FROM `latest_news` WHERE ID ='" + req.query.id + "'"
-    connection.query(deleteQuery, (err)=>{
-        if(!err) {
-            res.redirect('../admin/pages/news/index.html');
+    const getImgQuery = `SELECT image FROM latest_news WHERE id =${req.query.id}`
+    connection.query(getImgQuery,(err,data)=>{
+        if(!err){
+            fs.unlink("../assets/img/news/"+data[0].image, (err)=>{console.log(err)});
+            connection.query(deleteQuery, (err)=>{
+                if(!err) {
+                    res.redirect('../admin/pages/news/index.html');
+                }
+            })
         }
     })
 })
 
-app.post('/aboutus/update', (req,res)=>{
+app.post('/aboutus/update', upload_aboutUs.single('image'), (req,res)=>{
     const updateQuery = "UPDATE about_us SET ? WHERE id=1";
-    connection.query(updateQuery,req.body,(err)=>{
-
-        if(!err) {
-            res.redirect('/admin/pages/about_us/create.html');
+    const getImgQuery = `SELECT image FROM about_us WHERE id =1`
+    connection.query(getImgQuery,(err,data)=>{
+        if(!err){
+            if(req.file){
+                req.body.image = req.file.filename;
+                fs.unlink('../assets/img/'+data[0].image,(err)=>{console.log(err)})
+            }else{
+                delete req.body.image
+            }
+            connection.query(updateQuery,req.body,(err)=>{
+                if(!err) {
+                    res.redirect('/admin/pages/about_us/create.html');
+                }
+            })
         }
     })
 })

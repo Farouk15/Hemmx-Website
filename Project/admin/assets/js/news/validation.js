@@ -59,7 +59,7 @@ $(document).ready(function () {
             },
 
             image:{
-                required : true, 
+                required : false, 
             }
         },
 
@@ -77,11 +77,11 @@ $(document).ready(function () {
             },
             expiration_date:{
                 required : "Please enter a valid expiration date",
-            },
-
-            image:{
-                required : "Please upload your image", 
             }
+            // ,
+            // image:{
+            //     required : "Please upload your image", 
+            // }
         }
     })
 })
