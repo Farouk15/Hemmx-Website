@@ -43,7 +43,7 @@ $("#update_form").validate({
             minlength : 5 
         },
         image:{
-            required : true, 
+            required : false, 
         },
         specialize:{
             required : true,
@@ -59,9 +59,9 @@ $("#update_form").validate({
             required:"Please enter a valid name",
             minlength: "Name must be a least 5 character"
         },
-        image:{
-            required : "Please upload your image", 
-        },
+        // image:{
+        //     required : "Please upload your image", 
+        // },
         specialize:{
             required : "Please enter a valid specialize",
         },

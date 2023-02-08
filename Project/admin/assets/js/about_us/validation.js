@@ -6,17 +6,18 @@ $(document).ready(function () {
                 minlength : 50
             },
             image:{
-                required : true, 
+                required : false, 
             }
         },
         messages:{
             description:{
                 required :"Please enter a valid description",
                 minlength: "Description must be a least 30 character"
-            },
-            image:{
-                required : "Please upload your image", 
             }
+            // ,
+            // image:{
+            //     required : "Please upload your image", 
+            // }
         }
 
     })

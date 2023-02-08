@@ -17,7 +17,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <td>${results.results[i].name}</td>
         <td>${results.results[i].specialize}</td>
         <td>${results.results[i].details}</td>
-        <td><img style="width:150px; height: 100px" src="../../../assets/img/instructors/${results.results[i].image}"/></td>
+        <td><img style="width:150px; object-fit:cover; height: 100px" src="../../../assets/img/instructors/${results.results[i].image}"/></td>
         <td>
         <button type="button" onclick="getInstructor(${results.results[i].id})" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
           Edit

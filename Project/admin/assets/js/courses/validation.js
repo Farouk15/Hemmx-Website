@@ -80,7 +80,7 @@ $(document).ready(function () {
                 required : true, 
             },
             image:{
-                required : true, 
+                required : false, 
             },
             sessions:{
                 required : true,
@@ -109,9 +109,9 @@ $(document).ready(function () {
             topic:{
                 required : "Please enter a valid category",
             },
-            image:{
-                required : "Please upload your image", 
-            },
+            // image:{
+            //     required : "Please upload your image", 
+            // },
             sessions:{
                 required: "Please enter a valid sessions number",
                 number: "Please enter a valid number"

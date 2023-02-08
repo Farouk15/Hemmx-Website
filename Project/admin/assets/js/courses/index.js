@@ -27,8 +27,8 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <td>${results.results[i].hours}</td>
 
         <td>${results.results[i].description}</td>
-        <td><img style="width:150px; height: 100px" src="../../../assets/img/courses/${results.results[i].image}"/></td>
-        <td>${results.results[i].date}</td>
+        <td><img style="width:150px; object-fit:cover; height: 100px" src="../../../assets/img/courses/${results.results[i].image}"/></td>
+        <td>${stringDate(results.results[i].date)}</td>
         <td>${results.results[i].category_name}</td>
         <td>
         <button type="button" onclick="getCourse(${results.results[i].id})" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -80,7 +80,7 @@ function getCourse(id){
         courseName.value = results.results[0].course_name;
         price.value = results.results[0].price;
         description.value = results.results[0].description;
-        date.value = results.results[0].date;
+        date.value = stringDate(results.results[0].date);
         sessions.value = results.results[0].sessions;
         hours.value = results.results[0].hours;
         image.src = "../../../assets/img/courses/"+results.results[0].image;
@@ -110,3 +110,12 @@ function getCourse(id){
         })
   })
 } 
+
+function stringDate(date){
+    let js_date = new Date(Date.parse(date.replace(/[-]/g,'/').replace("T"," ")))
+    let str_date = js_date.toLocaleString().split(",")[0]
+    let date_array = str_date.split("/")
+    if(parseInt(date_array[0])<10){date_array[0]='0'+date_array[0]}
+    if(parseInt(date_array[1])<10){date_array[1]='0'+date_array[1]}
+    return date_array[2]+"-"+date_array[0]+"-"+date_array[1]
+}
