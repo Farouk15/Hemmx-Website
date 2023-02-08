@@ -22,19 +22,14 @@ fetch('http://localhost:2005/instructor').then((results)=>{return results.json()
           
         <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
         <div class='member'>
-          <img src='./assets/img/trainers/${results.results[i].image}' class='img-fluid' alt=''>
-          <div class='member-content'>
+          <img style="width:100%; height:400px" src='assets/img/instructors/${results.results[i].image}' class='img-fluid' alt=''>
+          <div class='container py-3 member-content'>
             <h4 style="text-align: center"><strong>${results.results[i].name}</strong></h4>
-            <span>${results.results[i].specialize}</span>
-            <br>
+            <p class="text-center">${results.results[i].specialize}</p>
             <span>${results.results[i].details}</span>
           </div>
         </div>
       </div>
-
-
-      
-        
         `
     }})
 
@@ -92,7 +87,7 @@ fetch(GETNewCoursesUrl).then((courses)=>{return courses.json();}).then((courses)
             `
             <div class='col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0'>
             <div class='course-item'>
-            <img src='${courses.results[card_array[i]].image}' class='img-fluid' alt='...'>
+            <img style="width:100%; height:400px" src='assets/img/courses/${courses.results[card_array[i]].image}' alt='...'>
             <div class='course-content'>
             <div class='d-flex justify-content-between align-items-center mb-3'>
             <h4>${courses.results[card_array[i]].category_name}</h4>
@@ -101,9 +96,12 @@ fetch(GETNewCoursesUrl).then((courses)=>{return courses.json();}).then((courses)
         
             <h3><a href='course-details.html'>${courses.results[card_array[i]].course_name}</a></h3>
             <p>${courses.results[card_array[i]].description}</p>
+            <div class="d-flex justify-content-between">
+                <p class="fw-bold">Sessions: ${courses.results[i].sessions}</p>
+                <p class="fw-bold">Hours: ${courses.results[i].hours}</p>
+            </div>
             <div class='trainer d-flex justify-content-between align-items-center'>
             <div class='trainer-profile d-flex align-items-center'>
-            <img src='${courses.results[card_array[i]].trainer_image}' class='img-fluid' alt=''>
             <span>${courses.results[card_array[i]].name}</span>
             </div>
             <div class='trainer-rank d-flex align-items-center'>
@@ -244,12 +242,12 @@ fetch(GetalllatsetNews).then((results)=>{return results.json();}).then((results)
         `
         <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
         <div class='member'>
-          <img src='assets/img/${results.results[i].image}' class='img-fluid' alt=''>
+          <img src='assets/img/news/${results.results[i].image}' class='img-fluid' alt=''>
           <div class='member-content'>
             <div style="padding-bottom:20px;" class="container">
             <h4 class="news_style"><strong>${results.results[i].title}</strong></h4> 
 
-            <span class="disc_style">${results.results[i].description}</span> <br>
+            <p class="disc_style">${results.results[i].description}</p>
             <span class="date">${date}</span>
 
             </div>

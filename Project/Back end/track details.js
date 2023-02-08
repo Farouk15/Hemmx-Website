@@ -89,7 +89,7 @@ function prepareTabs (C_ID)
                        <p>${Track_courses.results[tbloop].description}</p>
                      </div>
                      <div class="col-lg-4 text-center order-1 order-lg-2">
-                       <img src="${Track_courses.results[tbloop].image}" alt="" class="img-fluid">
+                       <img src="assets/img/courses/${Track_courses.results[tbloop].image}" alt="" class="img-fluid">
                      </div>
                     </div>
                 </div>
@@ -106,7 +106,7 @@ function prepareTabs (C_ID)
                         <p>${Track_courses.results[tbloop].description}</p>
                       </div>
                       <div class="col-lg-4 text-center order-1 order-lg-2">
-                        <img src="${Track_courses.results[tbloop].image}" alt="" class="img-fluid">
+                        <img src="assets/img/courses/${Track_courses.results[tbloop].image}" alt="" class="img-fluid">
                       </div>
                     </div>
                 </div>

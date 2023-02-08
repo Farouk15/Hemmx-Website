@@ -20,7 +20,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <td>${i+1}</td>
         <td>${results.results[i].title}</td>
         <td>${results.results[i].description}</td>
-        <td><img style="width:150px; height: 100px" src="../../assets/uploads/news/${results.results[i].image}"/></td>
+        <td><img style="width:150px; height: 100px" src="../../../assets/img/news/${results.results[i].image}"/></td>
         <td>${results.results[i].date}</td>
         <td>${results.results[i].expiration_date}</td>
 
@@ -73,6 +73,6 @@ function getnews(id){
       id1.value = id;
       title.value = results.results[0].title;
       description.value = results.results[0].description;
-      image.src = "../../assets/uploads/news/"+results.results[0].image;
+      image.src = "../../../assets/img/news/"+results.results[0].image;
   })
 }

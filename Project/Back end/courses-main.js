@@ -16,19 +16,23 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         `
         <div class='col-lg-4 col-md-6 d-flex align-items-stretch mt-4' style='margin-top: 5em;'>
         <div class='course-item' style="border-radius: 10px;">
-        <img src=' ${results.results[i].image} ' class='img-fluid' alt='...'>
+        <img src='assets/img/courses/${results.results[i].image} ' class='img-fluid' alt='...'>
         <div class='course-content'>
         <div class='d-flex justify-content-between align-items-center mb-3'>
-        <h4> ${results.results[i].topic} </h4>
+        <h4> ${results.results[i].category_name} </h4>
         <p class='price'> ${results.results[i].price} EGP</p>
         </div>
     
         <h3><a href='#'> ${results.results[i].course_name} </a></h3>
         <p class="dis-Overflow"> ${results.results[i].description} </p>
+        <div class="d-flex justify-content-between">
+          <p class="fw-bold">Sessions: ${results.results[i].sessions}</p>
+          <p class="fw-bold">Hours: ${results.results[i].hours}</p>
+        </div>
         <div class='d-flex justify-content-between align-items-center trainer trainer2'>
         <div class='trainer-profile d-flex align-items-center'>
         <img src='  ' class='img-fluid' alt=''>
-        <span> ${results.results[i].trainer_name} </span>
+        <span>Instructor: ${results.results[i].name} </span>
         </div>
         <div class='trainer-rank d-flex align-items-center'>
         <i class='bx bx-user'></i>&nbsp; <!--${results.results[i].users}--> 

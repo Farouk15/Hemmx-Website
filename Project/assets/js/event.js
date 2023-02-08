@@ -6,9 +6,9 @@ fetch('http://localhost:2005/achievements/event').then((results)=>{return result
 
         eventDiv.innerHTML += 
         `
-        <h1 style="text-align: center;">${results.results[i].title}</h1>
+        <h1 class="event-header" style="text-align: center;">${results.results[i].title}</h1>
         <h4 style="text-align: center;">${results.results[i].description}</h4>
-        <div id="myCarousel${results.results[i].id}" class="carousel slide" data-ride="carousel">
+        <div id="myCarousel${results.results[i].id}" class="carousel slide" style="margin-bottom: 5rem" data-ride="carousel">
           <!-- Indicators -->
           <ol class="carousel-indicators" id="ind_${results.results[i].id}">
 
@@ -27,8 +27,6 @@ fetch('http://localhost:2005/achievements/event').then((results)=>{return result
             <span class="sr-only">Next</span>
           </a>
         </div> 
-        <div style="margin-bottom: 20px;">
-        <hr>
         </div>
         `
         let tab = document.getElementById(`tab_${results.results[i].id}`)
@@ -43,7 +41,7 @@ fetch('http://localhost:2005/achievements/event').then((results)=>{return result
             tab.innerHTML +=
             `
             <div class="item${active}">
-              <img src="assets/img/achievements/${results.results[i].img.data[j]}">
+              <img class="w-100" src="assets/img/achievements/${results.results[i].img.data[j]}">
             </div>
             `
             ind.innerHTML +=
