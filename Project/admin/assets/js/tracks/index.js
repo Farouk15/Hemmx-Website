@@ -23,21 +23,21 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
     var namesString
     // 3.looping on all array indexes
     for (var i=0; i<tracks.results.length ; i++)
-    {
+    {   console.log(tracks.results[i].ID)
         // 4. Inserting data into the table
         tbody.innerHTML += 
         `
         <tr>
         <td>${i+1}</td>
         <td>${tracks.results[i].name}</td>
-        <td>${tracks.results[i].instructor}</td>
+        <td>${tracks.results[i].instructor_name}</td>
         <td>${tracks.results[i].price}</td>
         <td>${tracks.results[i].description}</td>
         <td id="C_name${tracks.results[i].ID}"></td>
-        <td><img style="width:150px; height: 100px" src="../../../assets/img/${tracks.results[i].image}"/></td>
+        <td><img style="width:150px; height: 100px" src="../../../assets/img/tracks/${tracks.results[i].image}"/></td>
         <td>${tracks.results[i].schedule}</td>
         <td>${tracks.results[i].duration}</td>
-        <td>${tracks.results[i].topic}</td>
+        <td>${tracks.results[i].topic_name}</td>
         <td>
         <button type="button" onclick="getCourse(${tracks.results[i].ID})" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
           Edit
@@ -72,27 +72,6 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
     `
     callcourse(tracks.results[i].C_ID , tracks.results[i].ID);
     
-    // 1.Preparing the Url
-    let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+tracks.results[i].C_ID;
-    // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
-    fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
-        console.log(Track_courses);
-        namesString = "";
-        let C_name = document.getElementById(`C_name${tracks.results[i].ID}`);
-        console.log(C_name)
-        for(var h = 0 ; h<Track_courses.results.length ; h++)
-        {
-           if(h==0)
-           {
-                namesString = namesString.concat(Track_courses.results[h].course_name);
-           }else
-           {
-                namesString = namesString.concat(" , "+Track_courses.results[h].course_name);
-           } 
-        }
-        console.log(namesString)
-        C_name.innerHTML = namesString
-    });
     
 
     }
@@ -136,7 +115,7 @@ function getCourse(id){
         schedule.value = selectedTrack.results[0].schedule;
         description.value = selectedTrack.results[0].description;
         duration.value = selectedTrack.results[0].duration;
-        image.src = "../../../assets/img/"+selectedTrack.results[0].image;
+        image.src = "../../../assets/img/tracks/"+selectedTrack.results[0].image;
         topic.innerHTML = '';
         fetch("http://localhost:2005/category").then((data)=>{return data.json();}).then((data)=>{
             for(var i=0; i<data.results.length; i++) {

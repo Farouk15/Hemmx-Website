@@ -28,8 +28,8 @@ fetch(getCoursesUrl).then((courses)=>{return courses.json();}).then((courses)=>{
         courses_checkbox.innerHTML +=
         `
         <div class="form-check form-check-inline" style="padding-right: 1.5em;">
-            <input class="form-check-input" name="C_ID" type="checkbox" id="${courses.results[i].id}" value="${courses.results[i].id}">
-            <label class="form-check-label" for="${courses.results[i].id}">${courses.results[i].course_name}</label>
+            <input class="form-check-input" name="C_ID" type="checkbox" id="course_${courses.results[i].id}" value="${courses.results[i].id}">
+            <label class="form-check-label" for="course_${courses.results[i].id}">${courses.results[i].course_name}</label>
         </div>
         `
     }

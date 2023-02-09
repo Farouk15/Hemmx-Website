@@ -123,7 +123,9 @@ CREATE TABLE `courses` (
   `users` smallint(255) DEFAULT NULL,
   `likes` smallint(255) DEFAULT NULL,
   `available_seats` smallint(255) DEFAULT NULL,
-  `schedule` mediumtext DEFAULT NULL
+  `schedule` mediumtext DEFAULT NULL,
+  `sessions` smallint(255) NOT NULL,
+  `hours` smallint(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
