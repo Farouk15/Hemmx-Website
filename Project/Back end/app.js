@@ -487,15 +487,17 @@ app.get('/Tracks/courses/show',(req,res)=>{
     })
 });
 
-//==================== ADD course to Database ================================
+//==================== ADD track to Database ================================
 app.post('/tracks/store', /*upload_courses.single('image') ,*/(req,res)=>{
-    // req.body.image = req.file.filename;
+    req.body.C_ID = req.body.C_ID.toString();
+    // req.body.C_name = req.body.C_name.toString();
+    console.log(req.body.C_name);
     const saveQuery = "INSERT INTO tracks SET ?";
-    connection.query(saveQuery,req.body,(err)=>{
-        if(!err) {
-            res.redirect('/admin/pages/tracks/index.html');
-        }
-    })
+    // connection.query(saveQuery,req.body,(err)=>{
+    //     if(!err) {
+    //         res.redirect('/admin/pages/tracks/index.html');
+    //     }
+    // })
 })
 
 //==================== UPDATE Track from database ===========================
@@ -503,9 +505,7 @@ app.post('/Tracks/update' ,upload_courses.single('image') ,(req,res)=>{
     req.body.image = req.file.filename;
     const saveQuery = "UPDATE tracks SET ? WHERE ID=" + req.body.ID + "";
     const getImgQuery = `SELECT image FROM courses WHERE id ='${req.body.id}'`;
-    console.log(req.body.ID)
-    console.log(req.body);
-    console.log(saveQuery);
+    req.body.C_ID = req.body.C_ID.toString();
     connection.query(getImgQuery, (err, data)=>{
         if(!err){
             fs.unlink("../assets/img/"+data[0].image, (err)=>{console.log(err)});
@@ -527,7 +527,7 @@ app.get('/Tracks/destroy',(req,res)=>{
             // fs.unlink("../assets/img/Tracks/"+data[0].image, (err)=>{console.log(err)});
             connection.query(deleteTrackQuery, (err)=>{
                 if(!err){
-                    
+                    res.redirect('/admin/pages/tracks/index.html');
                 }
             })
         // }
