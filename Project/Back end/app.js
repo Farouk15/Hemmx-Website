@@ -658,3 +658,48 @@ app.get('/achievements/comp',(req,res)=>{
         res.send({'results':data})
     })
 })
+
+app.get('/courses/count',(req,res)=>{
+    const getQuery = "SELECT COUNT(course_name) AS courses_count FROM courses";
+    connection.query(getQuery,(err,data)=>{
+        res.send({'results':data})
+    })
+})
+
+app.get('/tracks/count',(req,res)=>{
+    const getQuery = "SELECT COUNT(name) AS tracks_count FROM tracks";
+    connection.query(getQuery,(err,data)=>{
+        res.send({'results':data})
+    })
+})
+
+app.get('/instructors/count',(req,res)=>{
+    const getQuery = "SELECT COUNT(name) AS instructors_count FROM instructors";
+    connection.query(getQuery,(err,data)=>{
+        res.send({'results':data})
+    })
+})
+
+app.get('/achievements/count',(req,res)=>{
+    const getQuery = "SELECT COUNT(title) AS achievements_count FROM achievements";
+    connection.query(getQuery,(err,data)=>{
+        res.send({'results':data})
+    })
+})
+
+app.get('/categories/chart', (req, res)=>{
+    const getCategories = "SELECT COUNT(courses.category_id) AS course_count, course_category.name FROM courses INNER JOIN course_category ON courses.category_id = course_category.id GROUP by category_id";
+    connection.query(getCategories, (err, data)=>{
+        if(err) {
+            console.log(err);
+        } else {
+            let category_names = [];
+            let course_count = [];
+            for(let i =0; i<data.length; i++) {
+                category_names.push(data[i].name);
+                course_count.push(data[i].course_count)
+            }
+            res.send({"names": category_names, "count": course_count});
+        }
+    })
+})
