@@ -11,6 +11,7 @@ let image = document.getElementById('image');                                   
 let track_id = document.getElementById('track_id');                                     // Get the ID of track id text box in modal
 let instructor_names = document.getElementById('instructor_names');                     // Get the ID of topic text box in modal
 let courses_checkbox = document.getElementById('courses_checkbox');                     // Get the ID of courses checkbox section in modal
+let included_courses = document.getElementById('included_courses');                     // Get the ID of included courses section in modal
 // let category_names = document.getElementById('category_names');                         // Get the ID of topic text box in modal
 
 
@@ -19,6 +20,7 @@ let courses_checkbox = document.getElementById('courses_checkbox');             
 let geturl = 'http://localhost:2005/tracks'
 // 2. Doing the fetch the takes the Url and return the data from Database ( object name : tracks , Array name : results )
 fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
+    var namesString
     // 3.looping on all array indexes
     for (var i=0; i<tracks.results.length ; i++)
     {
@@ -31,7 +33,7 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
         <td>${tracks.results[i].instructor}</td>
         <td>${tracks.results[i].price}</td>
         <td>${tracks.results[i].description}</td>
-        <td>${tracks.results[i].C_name}</td>
+        <td id="C_name${tracks.results[i].ID}"></td>
         <td><img style="width:150px; height: 100px" src="../../../assets/img/${tracks.results[i].image}"/></td>
         <td>${tracks.results[i].schedule}</td>
         <td>${tracks.results[i].duration}</td>
@@ -68,6 +70,31 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
 
     </tr>
     `
+    callcourse(tracks.results[i].C_ID , tracks.results[i].ID);
+    
+    // 1.Preparing the Url
+    let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+tracks.results[i].C_ID;
+    // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
+    fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
+        console.log(Track_courses);
+        namesString = "";
+        let C_name = document.getElementById(`C_name${tracks.results[i].ID}`);
+        console.log(C_name)
+        for(var h = 0 ; h<Track_courses.results.length ; h++)
+        {
+           if(h==0)
+           {
+                namesString = namesString.concat(Track_courses.results[h].course_name);
+           }else
+           {
+                namesString = namesString.concat(" , "+Track_courses.results[h].course_name);
+           } 
+        }
+        console.log(namesString)
+        C_name.innerHTML = namesString
+    });
+    
+
     }
     $(document).ready(function() {
         var table = $('#example2').DataTable( {
@@ -91,8 +118,8 @@ fetch(getCoursesUrl).then((courses)=>{return courses.json();}).then((courses)=>{
         courses_checkbox.innerHTML +=
         `
         <div class="form-check form-check-inline" style="padding-right: 1.5em;">
-            <input class="form-check-input" type="checkbox" id="${courses.results[i].id}" value="${courses.results[i].id}">
-            <label class="form-check-label" for="${courses.results[i].id}">${courses.results[i].course_name}</label>
+            <input class="form-check-input" name="C_ID" type="checkbox" id="${courses.results[i].id}" value="${courses.results[i].id}">
+            <label class="form-check-label" name"C_name" for="${courses.results[i].id}">${courses.results[i].course_name}</label>
         </div>
         `
     }
@@ -163,3 +190,24 @@ function updateTrack()
       })
 
 }
+
+function callcourse(C_ID,T_ID)
+{
+    let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+C_ID;
+    // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
+    fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
+        namesString = "";
+        let C_name = document.getElementById(`C_name${T_ID}`);
+        for(var h = 0 ; h<Track_courses.results.length ; h++)
+        {
+           if(h==0)
+           {
+                namesString = namesString.concat(Track_courses.results[h].course_name);
+           }else
+           {
+                namesString = namesString.concat(" , "+Track_courses.results[h].course_name);
+           } 
+        }
+        C_name.innerHTML = namesString
+    });
+}//tracks.results[i].C_name

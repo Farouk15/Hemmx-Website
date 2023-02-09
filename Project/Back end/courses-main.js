@@ -61,7 +61,7 @@ fetch(getTracksUrl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
         `
         <div class='col-lg-6 col-md-12 col-sm-12 d-flex align-items-stretch mt-4 track-card' style='margin-top: 5em;'>
             <div class='course-item'>
-              <img src='${tracks.results[tloop].image}' class='img-fluid' style="display: block;" alt='Track photo'>
+              <img src='assets/img/${tracks.results[tloop].image}' class='img-fluid' style="display: block;" alt='Track photo'>
               <div class='course-content'>
                 <div class='d-flex'>
                   <h4 class="trackTopic" style="display: flex; margin-left: 63%; margin-top: -51%; margin-bottom: 50%;"> ${tracks.results[tloop].topic} </h4>
