@@ -1,4 +1,7 @@
+
+
 $(function() {
+	
 	"use strict";
 	$(".mobile-search-icon").on("click", function() {
 		$(".search-bar").addClass("full-search-bar")
@@ -42,31 +45,43 @@ $(function() {
 		$(".switcher-wrapper").toggleClass("switcher-toggled")
 	}), $(".close-switcher").on("click", function() {
 		$(".switcher-wrapper").removeClass("switcher-toggled")
-	}), $("#lightmode").on("click", function() {
+
+	}),
+	////////////// light - datrk - semidark
+	 $("#lightmode").on("click", function() {
+		localStorage.setItem("mode", "lightmode");
 		$("html").attr("class", "light-theme")
-	}), $("#darkmode").on("click", function() {
+		document.getElementById('lightmode').checked = "checked";
+
+	}),
+	 $("#darkmode").on("click", function() {
+		localStorage.setItem("mode", "darkmode");
 		$("html").attr("class", "dark-theme")
-	}), $("#semidark").on("click", function() {
+		document.getElementById('darkmode').checked = "checked";
+
+	}),
+	 $("#semidark").on("click", function() {
 		$("html").attr("class", "semi-dark")
-	}), $("#minimaltheme").on("click", function() {
-		$("html").attr("class", "minimal-theme")
-	}), $("#headercolor1").on("click", function() {
-		$("html").addClass("color-header headercolor1"), $("html").removeClass("headercolor2 headercolor3 headercolor4 headercolor5 headercolor6 headercolor7 headercolor8")
-	}), $("#headercolor2").on("click", function() {
-		$("html").addClass("color-header headercolor2"), $("html").removeClass("headercolor1 headercolor3 headercolor4 headercolor5 headercolor6 headercolor7 headercolor8")
-	}), $("#headercolor3").on("click", function() {
-		$("html").addClass("color-header headercolor3"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor6 headercolor7 headercolor8")
-	}), $("#headercolor4").on("click", function() {
-		$("html").addClass("color-header headercolor4"), $("html").removeClass("headercolor1 headercolor2 headercolor3 headercolor5 headercolor6 headercolor7 headercolor8")
-	}), $("#headercolor5").on("click", function() {
-		$("html").addClass("color-header headercolor5"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor3 headercolor6 headercolor7 headercolor8")
-	}), $("#headercolor6").on("click", function() {
-		$("html").addClass("color-header headercolor6"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor3 headercolor7 headercolor8")
-	}), $("#headercolor7").on("click", function() {
-		$("html").addClass("color-header headercolor7"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor6 headercolor3 headercolor8")
-	}), $("#headercolor8").on("click", function() {
-		$("html").addClass("color-header headercolor8"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor6 headercolor7 headercolor3")
+		localStorage.setItem("mode", "semidark");
+		document.getElementById('semidark').checked = "checked";
+
 	})
+	if(localStorage.getItem("mode" ) == "darkmode"){
+		$("html").attr("class", "dark-theme")
+		document.getElementById('darkmode').checked = "checked";
+       
+	}	
+	else if(localStorage.getItem("mode") == "lightmode"){
+		$("html").attr("class", "light-theme")
+		document.getElementById('lightmode').checked = "checked";
+
+	}
+	else if(localStorage.getItem("mode") == "semidark"){
+		$("html").attr("class", "semi-dark")
+		document.getElementById('semidark').checked = "checked";
+
+	}
+
 
 
 

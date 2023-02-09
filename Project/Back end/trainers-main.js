@@ -11,11 +11,9 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
     <div class='member'>
     <img src='${results.results[i].image}' class='img-fluid' alt=''>
     <div class='member-content'>
-    <h4>${results.results[i].name}</h4>
-    <span>${results.results[i].specialize}</span>
-    <p>
-    ${results.results[i].details}
-    </p>
+      <h4>${results.results[i].name}</h4>
+      <span>${results.results[i].specialize}</span>
+      <p>${results.results[i].details}</p>
     <h6>${results.results[i].experience} years of experience</h6>
     </div>
     </div>
@@ -33,11 +31,10 @@ fetch('http://localhost:2005/instructor').then((results)=>{return results.json()
           
         <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
         <div class='member'>
-          <img src='./assets/img/trainers/${results.results[i].image}' class='img-fluid' alt=''>
-          <div class='member-content'>
+          <img style="width:100%; height:400px" src='assets/img/instructors/${results.results[i].image}' class='img-fluid' alt=''>
+          <div class='container py-3 member-content'>
             <h4 style="text-align: center"><strong>${results.results[i].name}</strong></h4>
-            <span>${results.results[i].specialize}</span>
-            <br>
+            <p class="text-center">${results.results[i].specialize}</p>
             <span>${results.results[i].details}</span>
           </div>
         </div>
