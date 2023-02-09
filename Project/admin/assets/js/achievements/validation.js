@@ -49,7 +49,7 @@ $(document).ready(function () {
                 minlength : 30
             },
             img:{
-                required : true, 
+                required : false, 
             }
         },
 
@@ -66,9 +66,10 @@ $(document).ready(function () {
             },
             topic:{
                 required : "Please enter a valid category",
-            },
-            img:{
-                required : "Please upload your image", 
             }
+            // ,
+            // img:{
+            //     required : "Please upload your image", 
+            // }
         }})
 })

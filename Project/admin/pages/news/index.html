@@ -224,7 +224,7 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<form id="update_form" action="http://localhost:2005/latest_news/update" method="POST">
+				<form id="update_form" action="http://localhost:2005/latest_news/update" method="POST" enctype="multipart/form-data">
 					<input type="hidden" name="id" id="id">
 
 
@@ -246,7 +246,7 @@
 					
 					<div class="mb-3">
 						<label class="form-label">Expiration date</label>
-						<input name="expiration_date" id="topic" type="date" class="form-control">
+						<input name="expiration_date" id="expiration_date" type="date" class="form-control">
 					</div>
 					
 					<div class="mb-3">

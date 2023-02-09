@@ -3,10 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 09, 2023 at 01:10 AM
--- Server version: 10.4.20-MariaDB
--- PHP Version: 7.3.29
-
+-- Generation Time: Feb 08, 2023 at 02:58 AM
+-- Server version: 10.4.24-MariaDB
+-- PHP Version: 8.1.6
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -38,7 +37,7 @@ CREATE TABLE `about_us` (
 --
 
 INSERT INTO `about_us` (`id`, `description`, `image`) VALUES
-(1, '<p><strong>HEMMX Programming Academy</strong>&nbsp;in Egypt is dedicated to working in partnership with parents and students to provide a world-class teaching and learning environment to develop students as creative programmers ready for the present and future.<br><br>Our vision is to prepare&nbsp;<strong>professional young programmers&nbsp;</strong>up to the market level!<br>We cooperate with leading&nbsp;<code>software</code>&nbsp;and training companies to create simplified curriculum.<br><br>Our mission is to discover the abilities and potential of future generations, as well as erasing ignorance about programming.<br><br>HEMMX started mid 2017 and was able to successfully organize many programming programs.<br><br>The fruit of this was a large number of successful students, who had high hopes in their eyes for a bright future in which their ambitions would be realized.</p>', 'hagdaghj.png');
+(1, '<p><strong>HEMMX Programming Academy</strong>&nbsp;in Egypt is dedicated to working in partnership with parents and students to provide a world-class teaching and learning environment to develop students as creative programmers ready for the present and future.<br><br>Our vision is to prepare&nbsp;<strong>professional young programmers&nbsp;</strong>up to the market level!<br>We cooperate with leading&nbsp;<code>software</code>&nbsp;and training companies to create simplified curriculum.<br><br>Our mission is to discover the abilities and potential of future generations, as well as erasing ignorance about programming.<br><br>HEMMX started mid 2017 and was able to successfully organize many programming programs.<br><br>The fruit of this was a large number of successful students, who had high hopes in their eyes for a bright future in which their ambitions would be realized.</p>', 'ef4147c0-a7b7-11ed-ac3c-83cfb07802e1.jpeg');
 
 -- --------------------------------------------------------
 
@@ -131,17 +130,11 @@ CREATE TABLE `courses` (
 -- Dumping data for table `courses`
 --
 
-INSERT INTO `courses` (`id`, `image`, `category_id`, `price`, `course_name`, `description`, `date`, `instructor_id`, `users`, `likes`, `available_seats`, `schedule`) VALUES
-(96, 'WhatsApp Image 2023-01-24 at 8.43.35 PM.jpeg', 1, 100, 'CSS', 'CSS is the language we use to style an HTML document. CSS describes how HTML elements should be displayed.', '2023-02-09', 1, NULL, NULL, 30, '0'),
-(97, 'javascript.webp', 1, 150, 'JavaScript', 'JavaScript is the world\'s most popular programming language. JavaScript is the programming language of the Web. JavaScript is easy to learn.', '0000-00-00', 1, NULL, NULL, 30, '0'),
-(98, 'assets/img/Blank-Photo.jpg', 1, 120, 'Photoshop', 'Create Beautiful Images, Graphics, Paintings, and 3D Artwork on Your Desktop and iPad. If You Can Dream It, You Can Make It with Photoshop course. Join Today! All-new Smart Sharpen. 3D Printing.  Camera shake reduction. Custom Toolbars.', '2022-07-28', 1, NULL, NULL, 10, '0'),
-(99, 'assets/img/Blank-Photo.jpg', 1, 140, 'Illustrator', 'The Intuitive App for Creating Logos, Icons & Graphics for Mobile, Web or Print. Free Product Updates. Make Pixel-Perfect Art. Adobe Stock Templates. Step-by-Step Tutorials. Stability Enhancements. Crop Images More Easily. Faster Font Finding.', '2022-07-28', 1, NULL, NULL, 10, '0'),
-(104, 'assets/img/Blank-Photo.jpg', 1, 110, 'test', 'test.', '2022-09-17', 1, NULL, NULL, 30, 'ggg'),
-(107, 'assets/img/Blank-Photo.jpg', 2, 999, 'test1', 'test', '2023-01-28', 1, NULL, NULL, 30, 'test'),
-(108, 'assets/img/Blank-Photo.jpg', 1, 999, 'FFFFF', 'FFFFF', '2023-01-29', 1, NULL, NULL, 60, '0'),
-(109, '84e7c550-a65b-11ed-b552-afa63ee77117.jpg', 1, 999, 'test1', 'nasndasjkdnakjxnasknxaknsxjkasnddjkadsndsdsnkdk', '2023-02-07', 1, NULL, NULL, 30, '0'),
-(119, 'dfdb2830-a65b-11ed-b552-afa63ee77117.jpg', 1, 553, 'asudias', 'sindasidjbasjdbajbsindasidjbasjdbajbsindasidjbasjdbajbsindasidjbasjdbajbsindasidjbasjdbajb', '2023-02-07', 3, NULL, NULL, NULL, NULL);
-
+INSERT INTO `courses` (`id`, `image`, `category_id`, `price`, `course_name`, `description`, `date`, `instructor_id`, `users`, `likes`, `available_seats`, `schedule`, `sessions`, `hours`) VALUES
+(1, '772910d0-a747-11ed-a3e2-af95595eaee7.webp', 1, 100, 'CSS', 'CSS is the language we use to style an HTML document. CSS describes how HTML elements should be displayed.', '2023-02-09', 1, NULL, NULL, 30, '0', 12, 2),
+(2, '3a787490-a748-11ed-87ec-c554edb1227e.webp', 1, 150, 'JavaScript', 'JavaScript is the world\'s most popular programming language. JavaScript is the programming language of the Web. JavaScript is easy to learn.', '2023-02-08', 1, NULL, NULL, 30, '0', 12, 2),
+(3, '97675950-a748-11ed-87ec-c554edb1227e.webp', 1, 200, 'Node JS', 'Node. js is an open-source, cross-platform JavaScript runtime environment and library for running web applications outside the client\'s browser.', '2023-02-17', 2, NULL, NULL, 10, '0', 20, 2),
+(123, '966ab4f0-a7b8-11ed-ac3c-83cfb07802e1.jpg', 1, 56, 'test', 'testtesttesttesttesttesttesttesttesttesttesttesttesttesttest', '2023-02-25', 1, NULL, NULL, NULL, NULL, 45, 45);
 -- --------------------------------------------------------
 
 --
@@ -183,8 +176,8 @@ CREATE TABLE `instructors` (
 --
 
 INSERT INTO `instructors` (`id`, `name`, `image`, `specialize`, `details`) VALUES
-(1, 'Omar ahmed', 'Screenshot 2023-01-29 191357.png', 'sdafadwda', 'sdawdwdad'),
-(3, 'Omar', 'Screenshot_20221201_051814.png', 'wadwasdsssssssssssssssss', 'awdasdawdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
+(1, 'Ahmed Morsy', '8dadceb0-a74a-11ed-9ed1-d36feb2ae008.jpg', 'Web Development', 'Experience in web development using PHP, Laravel'),
+(2, 'Omar1', '65ffd700-a7b8-11ed-ac3c-83cfb07802e1.jpg', 'wadwasdsssssssssssssssss', 'awdasdawdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
 
 -- --------------------------------------------------------
 
@@ -206,8 +199,9 @@ CREATE TABLE `latest_news` (
 --
 
 INSERT INTO `latest_news` (`id`, `image`, `title`, `description`, `date`, `expiration_date`) VALUES
-(6, 'web.webp', 'test', 'testtesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttestte', '2000-02-12 00:00:00', '4566-03-04'),
-(7, 'WhatsApp Image 2023-01-21 at 11.26.11 PM (1).jpeg', 'asvuvxvasvhxa', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww', '2023-02-04 00:00:00', '2023-02-11');
+(1, 'flutter.jpg', 'Flutter Course', 'We are happy to announce that we have added a new course for mobile development using flutter', '2023-02-08 00:00:00', '2023-02-15'),
+(2, '95c44520-a79f-11ed-9842-5545c83c0634.jpg', 'asvuvxvasvhxa', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww', '2023-02-25 00:00:00', '2023-02-25'),
+(10, '8e149240-a7b7-11ed-ac3c-83cfb07802e1.jpg', 'test', 'testtesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttest', '2023-03-04 00:00:00', '2023-02-25');
 
 -- --------------------------------------------------------
 
@@ -412,13 +406,13 @@ ALTER TABLE `tracks`
 -- AUTO_INCREMENT for table `achievements`
 --
 ALTER TABLE `achievements`
-  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=120;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=124;
 
 --
 -- AUTO_INCREMENT for table `course_category`
@@ -430,13 +424,13 @@ ALTER TABLE `course_category`
 -- AUTO_INCREMENT for table `instructors`
 --
 ALTER TABLE `instructors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `latest_news`
 --
 ALTER TABLE `latest_news`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `message`
