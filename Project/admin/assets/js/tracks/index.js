@@ -12,7 +12,6 @@ let track_id = document.getElementById('track_id');                             
 let instructor_names = document.getElementById('instructor_names');                     // Get the ID of topic text box in modal
 let courses_checkbox = document.getElementById('courses_checkbox');                     // Get the ID of courses checkbox section in modal
 let included_courses = document.getElementById('included_courses');                     // Get the ID of included courses section in modal
-// let category_names = document.getElementById('category_names');                         // Get the ID of topic text box in modal
 
 
 // ========================== Connect to local server and get data of the courses ======================================================================================
@@ -20,10 +19,9 @@ let included_courses = document.getElementById('included_courses');             
 let geturl = 'http://localhost:2005/tracks'
 // 2. Doing the fetch the takes the Url and return the data from Database ( object name : tracks , Array name : results )
 fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
-    var namesString
     // 3.looping on all array indexes
     for (var i=0; i<tracks.results.length ; i++)
-    {   console.log(tracks.results[i].ID)
+    {   
         // 4. Inserting data into the table
         tbody.innerHTML += 
         `
@@ -33,11 +31,10 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
         <td>${tracks.results[i].instructor_name}</td>
         <td>${tracks.results[i].price}</td>
         <td>${tracks.results[i].description}</td>
-        <td id="C_name${tracks.results[i].ID}"></td>
+        <td id="track_${tracks.results[i].ID}"></td>
         <td><img style="width:150px; height: 100px" src="../../../assets/img/tracks/${tracks.results[i].image}"/></td>
         <td>${tracks.results[i].schedule}</td>
         <td>${tracks.results[i].duration}</td>
-        <td>${tracks.results[i].topic_name}</td>
         <td>
         <button type="button" onclick="getCourse(${tracks.results[i].ID})" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
           Edit
@@ -70,7 +67,7 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
 
     </tr>
     `
-    callcourse(tracks.results[i].C_ID , tracks.results[i].ID);
+    callcourse(tracks.results[i].ID);
     
     
 
@@ -116,18 +113,6 @@ function getCourse(id){
         description.value = selectedTrack.results[0].description;
         duration.value = selectedTrack.results[0].duration;
         image.src = "../../../assets/img/tracks/"+selectedTrack.results[0].image;
-        topic.innerHTML = '';
-        fetch("http://localhost:2005/category").then((data)=>{return data.json();}).then((data)=>{
-            for(var i=0; i<data.results.length; i++) {
-                let selected = "";
-                if(selectedTrack.results[0].topic_ID == data.results[i].id) {
-                    selected = "selected";
-                }
-                topic.innerHTML += `
-                    <option ${selected} id="ins${data.results[i].id}" value=${data.results[i].id}>${data.results[i].name}</option>
-                `
-            }
-        })
         instructor_names.innerHTML = '';
         fetch("http://localhost:2005/instructor").then((data)=>{return data.json();}).then((data)=>{
             for(var i=0; i<data.results.length; i++) {
@@ -141,52 +126,30 @@ function getCourse(id){
             }
         })
         // ======== Make included courses checkbox checked =============================
-        var includedCoursesArr = selectedTrack.results[0].C_ID.split(",");
-        var checkboxItem = document.querySelectorAll('.courses_checkbox > div > input');
-        var charr = Array.from(checkboxItem)
-        for(var i=0 ; i<charr.length ; i++ )
-        {
-            for(var ii=0 ; ii<includedCoursesArr.length ; ii++)
-            {
-                if (includedCoursesArr[ii] == charr[i].id)
-                {
-                    charr[i].checked = 'true'
+        let includedCoursesArr = selectedTrack.results[0].courses.map(elem=>{return elem.id});
+        let checkboxItem = document.querySelectorAll('.courses_checkbox > div > input');
+        let charr = Array.from(checkboxItem)
+        charr.forEach(elem=>{
+            includedCoursesArr.forEach(elem2=>{
+                if(elem2 == elem.value){
+                    elem.checked = 'true'
                 }
-            }
-        } 
+            })
+        })
   })
 } 
 
-function updateTrack()
-{
-    let saveDataToDatabase = { 'ID' : track_id.value , 'name' : trackName.value}
-    let saveUrl = 'http://localhost:2005/Tracks/update?ID='+f; // address = API = URL = Hotline
-
-    fetch(saveUrl,{
-        method : 'PUT',
-        headers : {'content-Type':'application/json'},
-        body : JSON.stringify(saveDataToDatabase)
-      })
-
-}
-
-function callcourse(C_ID,T_ID)
-{
-    let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+C_ID;
+function callcourse(T_ID)
+{   
+    let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+T_ID;
     // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
     fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
-        namesString = "";
-        let C_name = document.getElementById(`C_name${T_ID}`);
-        for(var h = 0 ; h<Track_courses.results.length ; h++)
-        {
-           if(h==0)
-           {
-                namesString = namesString.concat(Track_courses.results[h].course_name);
-           }else
-           {
-                namesString = namesString.concat(" , "+Track_courses.results[h].course_name);
-           } 
-        }
-        C_name.innerHTML = namesString
+        let namesString = "";
+        let td = document.getElementById(`track_${T_ID}`)
+        Track_courses.results.forEach((elem,i)=>{
+            if(i) namesString += ` ,${elem.course_name}`
+            else namesString += elem.course_name
+        });
+        td.innerHTML = namesString
     });
 }//tracks.results[i].C_name

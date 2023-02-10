@@ -3,9 +3,10 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 08, 2023 at 02:58 AM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Feb 10, 2023 at 03:07 PM
+-- Server version: 10.4.22-MariaDB
+-- PHP Version: 8.1.2
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -72,7 +73,7 @@ CREATE TABLE `achievements` (
 --
 
 INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
-(7, 'hiasdbas', 'sbnajfkjkabsbjjkdsfjkdsjkdjkdjkjksjksdjk', '{\"data\":[\"ec636ef0-a674-11ed-97be-25490e93a974.jpg\",\"ec6ae900-a674-11ed-97be-25490e93a974.jpg\",\"ec6c4890-a674-11ed-97be-25490e93a974.jpg\"]}', 'competition');
+(7, 'hiasdbas', 'sbnajfkjkabsbjjkdsfjkdsjkdjkdjkjksjksdjk', '{\"data\":[\"6d8656e0-a928-11ed-8f9d-9f5b17aae025.png\",\"6d86a500-a928-11ed-8f9d-9f5b17aae025.png\",\"6d86a501-a928-11ed-8f9d-9f5b17aae025.png\"]}', 'competition');
 
 -- --------------------------------------------------------
 
@@ -137,6 +138,15 @@ INSERT INTO `courses` (`id`, `image`, `category_id`, `price`, `course_name`, `de
 (2, '3a787490-a748-11ed-87ec-c554edb1227e.webp', 1, 150, 'JavaScript', 'JavaScript is the world\'s most popular programming language. JavaScript is the programming language of the Web. JavaScript is easy to learn.', '2023-02-08', 1, NULL, NULL, 30, '0', 12, 2),
 (3, '97675950-a748-11ed-87ec-c554edb1227e.webp', 1, 200, 'Node JS', 'Node. js is an open-source, cross-platform JavaScript runtime environment and library for running web applications outside the client\'s browser.', '2023-02-17', 2, NULL, NULL, 10, '0', 20, 2),
 (123, '966ab4f0-a7b8-11ed-ac3c-83cfb07802e1.jpg', 1, 56, 'test', 'testtesttesttesttesttesttesttesttesttesttesttesttesttesttest', '2023-02-25', 1, NULL, NULL, NULL, NULL, 45, 45);
+
+--
+-- Triggers `courses`
+--
+DELIMITER $$
+CREATE TRIGGER `course_rel` BEFORE DELETE ON `courses` FOR EACH ROW DELETE FROM tracks_courses_relations WHERE course_id = OLD.id
+$$
+DELIMITER ;
+
 -- --------------------------------------------------------
 
 --
@@ -158,6 +168,14 @@ INSERT INTO `course_category` (`id`, `name`) VALUES
 (3, 'machine learning'),
 (4, 'hi'),
 (5, 'Multi-platform Development');
+
+--
+-- Triggers `course_category`
+--
+DELIMITER $$
+CREATE TRIGGER `course_category` BEFORE DELETE ON `course_category` FOR EACH ROW DELETE FROM courses WHERE course_category = OLD.id
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -289,13 +307,8 @@ CREATE TABLE `tracks` (
   `ID` int(11) NOT NULL,
   `name` char(254) NOT NULL,
   `image` mediumtext NOT NULL,
-  `topic` char(254) NOT NULL,
-  `topic_ID` smallint(20) NOT NULL,
-  `C_ID` mediumtext NOT NULL,
-  `C_name` mediumtext NOT NULL,
   `description` mediumtext NOT NULL,
-  `instructor_id` smallint(20) NOT NULL,
-  `instructor` char(254) NOT NULL,
+  `instructor_id` int(11) NOT NULL,
   `available_seats` smallint(255) NOT NULL,
   `schedule` mediumtext NOT NULL,
   `price` smallint(255) NOT NULL,
@@ -306,13 +319,40 @@ CREATE TABLE `tracks` (
 -- Dumping data for table `tracks`
 --
 
-INSERT INTO `tracks` (`ID`, `name`, `image`, `topic`, `topic_ID`, `C_ID`, `C_name`, `description`, `instructor_id`, `instructor`, `available_seats`, `schedule`, `price`, `duration`) VALUES
-(1, 'EMPOWER', 'Blank-Photo.jpg', 'machine learning', 3, '96,97,98,99', 'Scratch 1&2,App inventor 1&2,Arduino', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps, make circuits and enjoy animation.', 3, 'Ahmed Majed', 40, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(2, 'OMEGA', 'Blank-Photo.jpg', 'machine learning', 3, '96,97,98,99', 'Robot,Project', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Students will explore the world of Internet of Things (IOT), construct models, and monitor/control through mobile.', 1, 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(5, 'GOLDEN', 'Blank-Photo.jpg', 'web', 1, '96,97,98,99', 'HTML,CSS,JavaScript,MySQL,NodeJS', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and learn how to manipulate. Finally, student will learn how to create webserver, send/receive requests, and connect webpage to the database. By the end of this track, student can build a complete website, Frontend and Backend. Student can start exploring freelancing world, start real life, and promote his/her work.', 3, 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(6, 'MEGA', 'Blank-Photo.jpg', 'app', 2, '96,97,98,99', 'Dart,Flutter', 'In this journey, student will develop mobile application using Flutter. Then how to integrate the application with the website and database. Finally, student will develop Mega project that cover all aspects.', 1, 'Ahmed Majid', 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(11, 'WEB5', 'Blank-Photo.jpg', '', 1, '96,97', '', 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH', 1, '', 15, '5.00 pm - 7.00 pm', 799, '15 weeks'),
-(12, 'WEB10', 'Blank-Photo.jpg', '', 1, '96,97,98', '', 'QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ', 1, '', 10, '5.00 pm - 7.00 pm', 999, '15 weeks');
+INSERT INTO `tracks` (`ID`, `name`, `image`, `description`, `instructor_id`, `available_seats`, `schedule`, `price`, `duration`) VALUES
+(1, 'EMPOWER', 'Blank-Photo.jpg', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps, make circuits and enjoy animation.', 1, 40, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(2, 'OMEGA', 'Blank-Photo.jpg', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Students will explore the world of Internet of Things (IOT), construct models, and monitor/control through mobile.', 1, 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(5, 'GOLDEN', 'Blank-Photo.jpg', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and learn how to manipulate. Finally, student will learn how to create webserver, send/receive requests, and connect webpage to the database. By the end of this track, student can build a complete website, Frontend and Backend. Student can start exploring freelancing world, start real life, and promote his/her work.', 2, 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(6, 'MEGA', 'Blank-Photo.jpg', 'In this journey, student will develop mobile application using Flutter. Then how to integrate the application with the website and database. Finally, student will develop Mega project that cover all aspects.', 2, 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(11, 'WEB5', 'Blank-Photo.jpg', 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH', 2, 15, '5.00 pm - 7.00 pm', 799, '15 weeks'),
+(12, 'WEB10', 'Blank-Photo.jpg', 'QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ', 1, 10, '5.00 pm - 7.00 pm', 999, '15 weeks');
+
+--
+-- Triggers `tracks`
+--
+DELIMITER $$
+CREATE TRIGGER `track_rel` BEFORE DELETE ON `tracks` FOR EACH ROW DELETE FROM tracks_courses_relations WHERE track_id = OLD.id
+$$
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tracks_courses_relations`
+--
+
+CREATE TABLE `tracks_courses_relations` (
+  `id` int(11) NOT NULL,
+  `course_id` int(11) NOT NULL,
+  `track_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `tracks_courses_relations`
+--
+
+INSERT INTO `tracks_courses_relations` (`id`, `course_id`, `track_id`) VALUES
+(20, 3, 2);
 
 --
 -- Indexes for dumped tables
@@ -401,6 +441,14 @@ ALTER TABLE `tracks`
   ADD PRIMARY KEY (`ID`);
 
 --
+-- Indexes for table `tracks_courses_relations`
+--
+ALTER TABLE `tracks_courses_relations`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `track_fk` (`track_id`),
+  ADD KEY `course_fk` (`course_id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -414,7 +462,7 @@ ALTER TABLE `achievements`
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=124;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=126;
 
 --
 -- AUTO_INCREMENT for table `course_category`
@@ -432,7 +480,7 @@ ALTER TABLE `instructors`
 -- AUTO_INCREMENT for table `latest_news`
 --
 ALTER TABLE `latest_news`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `message`
@@ -456,7 +504,13 @@ ALTER TABLE `students`
 -- AUTO_INCREMENT for table `tracks`
 --
 ALTER TABLE `tracks`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+
+--
+-- AUTO_INCREMENT for table `tracks_courses_relations`
+--
+ALTER TABLE `tracks_courses_relations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- Constraints for dumped tables
@@ -468,6 +522,13 @@ ALTER TABLE `tracks`
 ALTER TABLE `courses`
   ADD CONSTRAINT `category_fk` FOREIGN KEY (`category_id`) REFERENCES `course_category` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `instructor_fk` FOREIGN KEY (`instructor_id`) REFERENCES `instructors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `tracks_courses_relations`
+--
+ALTER TABLE `tracks_courses_relations`
+  ADD CONSTRAINT `course_fk` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`),
+  ADD CONSTRAINT `track_fk` FOREIGN KEY (`track_id`) REFERENCES `tracks` (`ID`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
