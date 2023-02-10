@@ -67,7 +67,7 @@
 						</li>
 						<li> <a href="../tracks/index.html"><i class="bx bx-right-arrow-alt"></i>Tracks</a>
 						</li>
-						<li> <a href="index.html"><i class="bx bx-right-arrow-alt"></i>Category</a> 
+						<li> <a href="../category/index.html"><i class="bx bx-right-arrow-alt"></i>Category</a> 
 						</li>
 					</ul>
 				</li>
@@ -189,7 +189,6 @@
 										<th>Image</th>
                                         <th>Schedule</th>
 										<th>Duration</th>
-										<th>Category</th>
 										<th>Action</th>
 									</tr>
 								</thead>
@@ -224,7 +223,7 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<form id="update_form" action="http://localhost:2005/Tracks/update" method="POST">
+				<form id="update_form" action="http://localhost:2005/Tracks/update" method="POST" enctype="multipart/form-data">
 					<input name="ID" type="hidden" id="track_id">
 					<div class="mb-3">
 						<label class="form-label">Track Name</label>
@@ -266,13 +265,7 @@
 						<label class="form-label">duration</label>
 						<input name="duration" id="duration" class="form-control"/>
 					</div>
-					
-					<div class="mb-3">
-						<label class="form-label">Category</label>
-						<select class="form-control" name="topic_id" id="topic">  <!-- name = topic !!!!! -->
-						</select>
-					</div>
-					
+										
 					<div class="mb-3">
 						<label class="form-label">Image</label>
 						<input id="inputImage1" name="image" type="file" class="form-control">
