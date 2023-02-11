@@ -1,0 +1,17 @@
+const env = process.env;
+const config = {
+            db:{
+                host: env.DB_HOST || 'localhost',
+                user: env.DB_USER || 'root',
+                password: env.DB_PASSWORD || '',
+                database: env.DB_NAME || 'hemmxdb',
+                port: env.DB_PORT || 3306
+            },
+            salt:10,
+            privateKey:'my website private key',
+            senderEmail: 'adelsabour.courses@gmail.com',
+            emailPass: 'hieaxpwziqkmqwvz',
+            smtpServer: 'smtp.gmail.com',
+            smtpPort: 587
+}
+module.exports = config;

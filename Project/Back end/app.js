@@ -6,8 +6,12 @@ const multer = require('multer');
 const path = require("path");
 const uuid = require("uuid");
 const fs = require('fs');
+const cors = require('cors');
+const userRouter = require('./routes/user.route');
+const permissionRouter = require('./routes/permission.route');
+const Authorization = require('./middleware/Authorization');
 app.listen(2005);                                       // listen and reply on port 2005
-
+app.use(cors());
 //==================== test the server =======================================
 app.get('/test',(req,res)=>{res.send('connection is working')});
 //==================== multer disk storage ===================================
@@ -73,33 +77,37 @@ const upload_aboutUs = multer({storage: Us_storage});
 const upload_tracks = multer({storage: T_storage});
 // // // // // // // MySql database connect // // // // // // // // // // // // 
 
-//==================== require Mysql =========================================
-const mysql = require ('mysql');
 
-//==================== creat connection ======================================
-const Database = {'host':'localhost','user':'root','database':'hemmxdb'};
-
-//==================== connect ===============================================
-const connection = mysql.createConnection(Database);
-connection.connect((err)=>{
-    if (err)
-    console.log(err)
-    else
-    console.log('database is connected')
-});
-
-//==================== Allow Access ==========================================
-app.use((req,res,next)=>{
-    res.setHeader('Access-Control-Allow-Origin','*');
-    res.setHeader('Access-Control-Allow-Methods','*');
-    res.setHeader('Access-Control-Allow-Headers','*');
-    next();
-})
 
 //==================== URL encoding ==========================================
-app.use(express.urlencoded({extended:false}));
 app.use(express.json());
-app.use('/', express.static('../'));
+
+app.use(express.urlencoded({extended:true}));
+
+//==================== Allow Access ==========================================
+app.use((req, res, next)=>{
+    res.setHeader("Access-Control-Allow-Origin",
+                "*");
+    res.setHeader("Access-Control-Allow-Headers",
+                "Origin, Content-Type, Accept, token, Authorization");
+    res.setHeader("Access-Control-Allow-Methods",
+                "GET, POST, PUT, DELETE, OPTIONS");
+    console.log("req.url:"+req.url.substring(0,  req.url.indexOf("s")+1   ));
+    console.log("req.method:"+req.method);
+    console.log("req.headers.token:"+req.headers.token);
+    if(req.method=="OPTIONS" ||
+        (req.method=="POST" && (req.url=="/users/login" || req.url=="/users/")) ||
+        (req.method=="GET" && (req.url.substring(0,req.url.lastIndexOf("/"))=="/users") ) ){
+            console.log("Allowed without token")
+            next();
+        }else
+        Authorization.authorize(req, res, next);
+});
+
+
+//==================== Routers ===============================================
+app.use("/users",userRouter);
+app.use("/permissions", permissionRouter);
 //==================== ADD course to Database ================================
 app.post('/courses/store', upload_courses.single('image') ,(req,res)=>{
     req.body.image = req.file.filename;
