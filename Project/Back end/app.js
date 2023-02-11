@@ -84,6 +84,40 @@ app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
 
+// //==================== Allow Access ==========================================
+// app.use((req, res, next)=>{
+//     res.setHeader("Access-Control-Allow-Origin",
+//                 "*");
+//     res.setHeader("Access-Control-Allow-Headers",
+//                 "Origin, Content-Type, Accept, token, Authorization");
+//     res.setHeader("Access-Control-Allow-Methods",
+//                 "GET, POST, PUT, DELETE, OPTIONS");
+//     console.log("req.url:"+req.url.substring(0,  req.url.indexOf("s")+1   ));
+//     console.log("req.method:"+req.method);
+//     console.log("req.headers.token:"+req.headers.token);
+//     if(req.method=="OPTIONS" ||
+//         (req.method=="POST" && (req.url=="/users/login" || req.url=="/users/")) ||
+//         (req.method=="GET" && (req.url.substring(0,req.url.lastIndexOf("/"))=="/users") ) ){
+//             console.log("Allowed without token")
+//             next();
+//         }else
+//         Authorization.authorize(req, res, next);
+// });
+
+//==================== require Mysql =========================================
+const mysql = require ('mysql');
+
+//==================== creat connection ======================================
+const Database = {'host':'localhost','user':'root','database':'hemmxdb'};
+
+//==================== connect ===============================================
+const connection = mysql.createConnection(Database);
+connection.connect((err)=>{
+    if (err)
+    console.log(err)
+    else
+    console.log('database is connected')
+});
 //==================== Allow Access ==========================================
 app.use((req, res, next)=>{
     res.setHeader("Access-Control-Allow-Origin",
@@ -92,16 +126,17 @@ app.use((req, res, next)=>{
                 "Origin, Content-Type, Accept, token, Authorization");
     res.setHeader("Access-Control-Allow-Methods",
                 "GET, POST, PUT, DELETE, OPTIONS");
-    console.log("req.url:"+req.url.substring(0,  req.url.indexOf("s")+1   ));
-    console.log("req.method:"+req.method);
-    console.log("req.headers.token:"+req.headers.token);
-    if(req.method=="OPTIONS" ||
-        (req.method=="POST" && (req.url=="/users/login" || req.url=="/users/")) ||
-        (req.method=="GET" && (req.url.substring(0,req.url.lastIndexOf("/"))=="/users") ) ){
-            console.log("Allowed without token")
-            next();
-        }else
-        Authorization.authorize(req, res, next);
+                next();
+    // console.log("req.url:"+req.url.substring(0,  req.url.indexOf("s")+1   ));
+    // console.log("req.method:"+req.method);
+    // console.log("req.headers.token:"+req.headers.token);
+    // if(req.method=="OPTIONS" ||
+    //     (req.method=="POST" && (req.url=="/users/login" || req.url=="/users/")) ||
+    //     (req.method=="GET" && (req.url.substring(0,req.url.lastIndexOf("/"))=="/users") ) ){
+    //         console.log("Allowed without token")
+    //         next();
+    //     }else
+    //     Authorization.authorize(req, res, next);
 });
 
 

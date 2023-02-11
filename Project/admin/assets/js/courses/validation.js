@@ -101,7 +101,7 @@ $(document).ready(function () {
             },
             description:{
                 required :"Please enter a valid description",
-                minlength: "Description must be a least 30 character"
+                minlength: "Description must be at least 30 character"
             },
             date:{
                 required : "Please enter a valid date",
