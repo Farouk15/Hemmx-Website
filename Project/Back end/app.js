@@ -84,6 +84,7 @@ app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
 
+<<<<<<< HEAD
 // //==================== Allow Access ==========================================
 // app.use((req, res, next)=>{
 //     res.setHeader("Access-Control-Allow-Origin",
@@ -104,6 +105,8 @@ app.use(express.urlencoded({extended:true}));
 //         Authorization.authorize(req, res, next);
 // });
 
+=======
+>>>>>>> 72bfc4339a60df08158dd9492255728f9189de1b
 //==================== require Mysql =========================================
 const mysql = require ('mysql');
 
@@ -810,5 +813,56 @@ app.get('/categories/chart', (req, res)=>{
             }
             res.send({"names": category_names, "count": course_count});
         }
+    })
+})
+
+app.post('/promo_code/store',(req,res)=>{
+    const saveQuery = "INSERT INTO promo_code SET ?";
+    connection.query(saveQuery,req.body,(err)=>{
+        if(!err) {
+            res.redirect('/admin/pages/promo_code/index.html');
+        }
+    })
+})
+
+
+app.post('/promo_code/update',(req,res)=>{
+    const updateQuery = "UPDATE promo_code SET ? WHERE id=" + req.body.id;
+        connection.query(updateQuery,req.body,(err)=>{
+            if(!err) {
+                res.redirect('/admin/pages/promo_code/index.html');
+            }
+        })     
+})
+
+
+app.get('/promo_code',(req,res)=>{
+    const getQuery = "SELECT * FROM promo_code";
+    connection.query(getQuery,(err,data)=>{
+        res.send({'results':data})
+    })
+})
+
+app.get('/promo_code/show',(req,res)=>{
+    const getQuery = `SELECT * FROM promo_code where id =${req.query.id}`;
+    connection.query(getQuery,(err,data)=>{
+        res.send({'results':data})
+    })
+})
+
+
+app.get('/promo_code/destroy',(req,res)=>{
+    const deleteQuery = `DELETE FROM promo_code WHERE id ='${req.query.id}'`
+        connection.query(deleteQuery, (err)=>{
+            if(!err) {
+                res.redirect('/admin/pages/promo_code/index.html');
+            }
+        })
+})
+
+app.get('/markters',(req,res)=>{
+    const getQuery = "SELECT * FROM users WHERE type = 3";
+    connection.query(getQuery,(err,data)=>{
+        res.send({'results':data})
     })
 })

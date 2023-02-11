@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 10, 2023 at 03:07 PM
--- Server version: 10.4.22-MariaDB
--- PHP Version: 8.1.2
+-- Generation Time: Feb 11, 2023 at 03:33 PM
+-- Server version: 10.4.27-MariaDB
+-- PHP Version: 8.1.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,25 +24,6 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `about_us`
---
-
-CREATE TABLE `about_us` (
-  `id` tinyint(1) NOT NULL,
-  `description` varchar(1000) NOT NULL,
-  `image` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `about_us`
---
-
-INSERT INTO `about_us` (`id`, `description`, `image`) VALUES
-(1, '<p><strong>HEMMX Programming Academy</strong>&nbsp;in Egypt is dedicated to working in partnership with parents and students to provide a world-class teaching and learning environment to develop students as creative programmers ready for the present and future.<br><br>Our vision is to prepare&nbsp;<strong>professional young programmers&nbsp;</strong>up to the market level!<br>We cooperate with leading&nbsp;<code>software</code>&nbsp;and training companies to create simplified curriculum.<br><br>Our mission is to discover the abilities and potential of future generations, as well as erasing ignorance about programming.<br><br>HEMMX started mid 2017 and was able to successfully organize many programming programs.<br><br>The fruit of this was a large number of successful students, who had high hopes in their eyes for a bright future in which their ambitions would be realized.</p>', 'ef4147c0-a7b7-11ed-ac3c-83cfb07802e1.jpeg');
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `account`
 --
 
@@ -52,7 +33,7 @@ CREATE TABLE `account` (
   `password` mediumtext NOT NULL,
   `email` mediumtext NOT NULL,
   `name` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -66,7 +47,7 @@ CREATE TABLE `achievements` (
   `description` varchar(500) NOT NULL,
   `img` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`img`)),
   `type` char(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `achievements`
@@ -85,7 +66,7 @@ CREATE TABLE `branches` (
   `ID` tinyint(126) NOT NULL,
   `address` mediumtext NOT NULL,
   `phone_number` tinyint(126) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -104,7 +85,7 @@ CREATE TABLE `contact` (
   `instagram` mediumtext NOT NULL,
   `linkedin` mediumtext NOT NULL,
   `skype` mediumint(9) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -127,7 +108,7 @@ CREATE TABLE `courses` (
   `schedule` mediumtext DEFAULT NULL,
   `sessions` smallint(255) NOT NULL,
   `hours` smallint(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `courses`
@@ -156,7 +137,7 @@ DELIMITER ;
 CREATE TABLE `course_category` (
   `id` smallint(20) NOT NULL,
   `name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `course_category`
@@ -189,7 +170,7 @@ CREATE TABLE `instructors` (
   `image` mediumtext NOT NULL,
   `specialize` char(254) NOT NULL,
   `details` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `instructors`
@@ -212,7 +193,7 @@ CREATE TABLE `latest_news` (
   `description` mediumtext NOT NULL,
   `date` datetime NOT NULL,
   `expiration_date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `latest_news`
@@ -236,7 +217,7 @@ CREATE TABLE `message` (
   `message` varchar(200) NOT NULL,
   `date` date NOT NULL DEFAULT current_timestamp(),
   `approved` tinyint(5) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `message`
@@ -253,6 +234,27 @@ INSERT INTO `message` (`id`, `name`, `email`, `message`, `date`, `approved`) VAL
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `promo_code`
+--
+
+CREATE TABLE `promo_code` (
+  `id` smallint(10) NOT NULL,
+  `promo_code` varchar(20) NOT NULL,
+  `discount` smallint(10) NOT NULL,
+  `markter_id` smallint(10) NOT NULL,
+  `expiration_date` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `promo_code`
+--
+
+INSERT INTO `promo_code` (`id`, `promo_code`, `discount`, `markter_id`, `expiration_date`) VALUES
+(2, 'sjdlkskajk', 20, 2, '2023-02-28');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `request_registration`
 --
 
@@ -262,7 +264,7 @@ CREATE TABLE `request_registration` (
   `password` mediumtext NOT NULL,
   `email` mediumtext NOT NULL,
   `name` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `request_registration`
@@ -285,7 +287,7 @@ CREATE TABLE `students` (
   `degree` enum('excellent','very good','good','acceptable','bad') NOT NULL,
   `phone_number` int(11) NOT NULL,
   `branch` char(254) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `students`
@@ -313,7 +315,7 @@ CREATE TABLE `tracks` (
   `schedule` mediumtext NOT NULL,
   `price` smallint(255) NOT NULL,
   `duration` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks`
@@ -345,7 +347,7 @@ CREATE TABLE `tracks_courses_relations` (
   `id` int(11) NOT NULL,
   `course_id` int(11) NOT NULL,
   `track_id` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks_courses_relations`
@@ -357,12 +359,6 @@ INSERT INTO `tracks_courses_relations` (`id`, `course_id`, `track_id`) VALUES
 --
 -- Indexes for dumped tables
 --
-
---
--- Indexes for table `about_us`
---
-ALTER TABLE `about_us`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `account`
@@ -423,6 +419,12 @@ ALTER TABLE `message`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `promo_code`
+--
+ALTER TABLE `promo_code`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `request_registration`
 --
 ALTER TABLE `request_registration`
@@ -465,70 +467,10 @@ ALTER TABLE `courses`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=126;
 
 --
--- AUTO_INCREMENT for table `course_category`
+-- AUTO_INCREMENT for table `promo_code`
 --
-ALTER TABLE `course_category`
-  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT for table `instructors`
---
-ALTER TABLE `instructors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
-
---
--- AUTO_INCREMENT for table `latest_news`
---
-ALTER TABLE `latest_news`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
-
---
--- AUTO_INCREMENT for table `message`
---
-ALTER TABLE `message`
-  MODIFY `id` tinyint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
-
---
--- AUTO_INCREMENT for table `request_registration`
---
-ALTER TABLE `request_registration`
-  MODIFY `ID` tinyint(126) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
-
---
--- AUTO_INCREMENT for table `students`
---
-ALTER TABLE `students`
-  MODIFY `ID` tinyint(126) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `tracks`
---
-ALTER TABLE `tracks`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
-
---
--- AUTO_INCREMENT for table `tracks_courses_relations`
---
-ALTER TABLE `tracks_courses_relations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
-
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `courses`
---
-ALTER TABLE `courses`
-  ADD CONSTRAINT `category_fk` FOREIGN KEY (`category_id`) REFERENCES `course_category` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `instructor_fk` FOREIGN KEY (`instructor_id`) REFERENCES `instructors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `tracks_courses_relations`
---
-ALTER TABLE `tracks_courses_relations`
-  ADD CONSTRAINT `course_fk` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`),
-  ADD CONSTRAINT `track_fk` FOREIGN KEY (`track_id`) REFERENCES `tracks` (`ID`);
+ALTER TABLE `promo_code`
+  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
