@@ -27,7 +27,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <td>${results.results[i].hours}</td>
 
         <td>${results.results[i].description}</td>
-        <td><img style="width:150px; object-fit:cover; height: 100px" src="../../../assets/img/courses/${results.results[i].image}"/></td>
+        <td><img style="width:150px; height: 100px" src="../../../assets/img/courses/${results.results[i].image}"/></td>
         <td>${stringDate(results.results[i].date)}</td>
         <td>${results.results[i].category_name}</td>
         <td>

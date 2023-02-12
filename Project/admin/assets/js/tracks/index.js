@@ -68,10 +68,8 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
     </tr>
     `
     callcourse(tracks.results[i].ID);
-    
-    
+}
 
-    }
     $(document).ready(function() {
         var table = $('#example2').DataTable( {
             lengthChange: false,
@@ -139,17 +137,16 @@ function getCourse(id){
   })
 } 
 
-function callcourse(T_ID)
-{   
+function callcourse(T_ID) {   
     let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+T_ID;
     // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
     fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
         let namesString = "";
         let td = document.getElementById(`track_${T_ID}`)
         Track_courses.results.forEach((elem,i)=>{
-            if(i) namesString += ` ,${elem.course_name}`
+            if(i) namesString += `, ${elem.course_name}`
             else namesString += elem.course_name
         });
         td.innerHTML = namesString
     });
-}//tracks.results[i].C_name
+}

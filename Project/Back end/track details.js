@@ -42,7 +42,7 @@ fetch(getSelectedTrackUrl).then((selectedTrack)=>{return selectedTrack.json();})
     track_Trainer.innerHTML = selectedTrack.results[0].instructor ; 
 
     // prepare tabs
-    prepareTabs(selectedTrack.results[0].C_ID);
+    prepareTabs(track_ID);
 });
 
 // ========================== function responsible for building tabs ===================================================================================================
@@ -52,7 +52,7 @@ function prepareTabs (C_ID)
     let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+C_ID;
     // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
     fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
-  
+        console.log(Track_courses)
         // ===== prepare tab selector ====================================
         for(var tsloop = 0 ; tsloop<Track_courses.results.length ; tsloop++ )
         {

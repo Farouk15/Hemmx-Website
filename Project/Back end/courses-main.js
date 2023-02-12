@@ -51,7 +51,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
 
 // ========================== Connect to local server and get data of the Tracks =======================================================================================
 // 1.Preparing the Url
-let getTracksUrl = 'http://localhost:2005/Tracks?';
+let getTracksUrl = 'http://localhost:2005/Tracks';
 // 2. Doing the fetch the takes the Url and return the data from Database ( object name : tracks , Array name : results , main loop variable : tloop , included courses loop variable : icloop)
 fetch(getTracksUrl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
     // 3.looping on all array indexes
@@ -63,8 +63,7 @@ fetch(getTracksUrl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
             <div class='course-item'>
               <img src='assets/img/${tracks.results[tloop].image}' class='img-fluid' style="display: block;" alt='Track photo'>
               <div class='course-content'>
-                <div class='d-flex'>
-                  <h4 class="trackTopic" style="display: flex; margin-left: 63%; margin-top: -51%; margin-bottom: 50%;"> ${tracks.results[tloop].topic} </h4>
+                <div class='d-flex justify-content-end'>
                   <p class='price' style="display: flex; margin-left: 10%; margin-top: -51%; margin-bottom: 50%;">${tracks.results[tloop].price} EGP</p>
                 </div>
                 <div class="included-courses">
@@ -96,27 +95,18 @@ fetch(getTracksUrl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
             </div>
           </div>
         `                        
+        callcourse(tracks.results[tloop].ID)
     }
 });
-fetch(getTracksUrl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
-    // 3.looping on all array indexes
-    
-    for (var tloop=0; tloop<tracks.results.length ; tloop++)
-    {
-        let included_courses = document.getElementById("included-courses-"+tracks.results[tloop].ID);        // Get the ID of included courses section
-        console.log(tracks.results[tloop].C_name)
-        let narr = tracks.results[tloop].C_name.split(",");
-        // console.log(narr.length);
-        for(var icloop=0 ; icloop<narr.length ; icloop++)
-        {
-            // console.log(tracks.results[tloop].C_name.length)
-            included_courses.innerHTML +=
-            `
-            <li><i class="bi bi-check-circle"></i>${narr[icloop]}</li>
-            `
-        }
-    }
-});
-
-// 
-// ALTER TABLE `ggg` CHANGE `email` `email` SET('1','2','3','4','5') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL;
+function callcourse(T_ID) {   
+  let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+T_ID;
+  // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
+  fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
+      let namesString = "";
+      let included_courses = document.getElementById("included-courses-"+T_ID);        // Get the ID of included courses section
+      Track_courses.results.forEach((elem,i)=>{
+          namesString += `<li><i class="bi bi-check-circle"></i>${elem.course_name}</li>`
+      });
+      included_courses.innerHTML = namesString
+  });
+}

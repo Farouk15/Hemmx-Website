@@ -54,7 +54,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
     let td = document.getElementById(`td_${results.results[i].id}`)
     for(var x=0; x<results.results[i].img.data.length; x++) {
         td.innerHTML += `
-        <img style="width:50px; object-fit: cover; height: 50px" src="../../../assets/img/achievements/${results.results[i].img.data[x]}"/>
+        <img style="width:50px; height: 50px" src="../../../assets/img/achievements/${results.results[i].img.data[x]}"/>
         `
     }
         

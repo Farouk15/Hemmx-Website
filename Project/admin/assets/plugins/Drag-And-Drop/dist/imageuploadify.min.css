@@ -1,7 +1,7 @@
 .imageuploadify {
 	border: 2px dashed #d2d2d2;
 	position: relative;
-	min-height: 50px;
+	min-height: 350px;
 	min-width: 250px;
 	max-width: 1000px;
 	margin: auto;
@@ -39,16 +39,16 @@
 }
 .imageuploadify .imageuploadify-images-list i {
 	display: block;
-	font-size: 3em;
+	font-size: 7em;
 	text-align: center;
-	/* margin-top: .5em; */
-	/* padding-bottom: 12px */
+	margin-top: .5em;
+	padding-bottom: 12px
 }
 .imageuploadify .imageuploadify-images-list span.imageuploadify-message {
-	font-size: 1em;
-	/* border-top: 1px solid #007bff; */
-	/* border-bottom: 1px solid #007bff; */
-	/* padding: 10px; */
+	font-size: 24px;
+	border-top: 1px solid #007bff;
+	border-bottom: 1px solid #007bff;
+	padding: 10px;
 	display: inline-block
 }
 .imageuploadify .imageuploadify-images-list button.btn-default {
@@ -56,8 +56,8 @@
 	color: #007bff;
 	border-color: #007bff;
 	border-radius: 1em;
-	margin: 10px auto;
-	width: auto;
+	margin: 25px auto;
+	width: 100%;
 	max-width: 500px
 }
 .imageuploadify .imageuploadify-images-list .imageuploadify-container {

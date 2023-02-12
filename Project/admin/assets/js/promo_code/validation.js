@@ -5,7 +5,8 @@ $(document).ready(function () {
                 required : true, 
             },
             discount:{
-                required : true, 
+                required : true,
+                number: true
             },
             markter_id:{
                 required : true,
@@ -17,10 +18,11 @@ $(document).ready(function () {
 
         messages:{
             promo_code:{
-                required:"Please enter a valid name",
+                required:"Please enter a valid name for promo code",
             },
             discount:{
-                required : "Please enter a valid price",
+                required : "Please enter a valid discount",
+                number: "Please enter a valid number"
             },
             markter_id:{
                 required :"Please enter a valid description",
@@ -37,7 +39,8 @@ $(document).ready(function () {
                 required : true, 
             },
             discount:{
-                required : true, 
+                required : true,
+                number: true
             },
             markter_id:{
                 required : true,
@@ -49,10 +52,11 @@ $(document).ready(function () {
 
         messages:{
             promo_code:{
-                required:"Please enter a valid name",
+                required:"Please enter a valid name for promo code",
             },
             discount:{
-                required : "Please enter a valid price",
+                required : "Please enter a valid discount",
+                number: "Please enter a valid number"
             },
             markter_id:{
                 required :"Please enter a valid description",

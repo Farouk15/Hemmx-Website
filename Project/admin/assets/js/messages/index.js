@@ -64,7 +64,6 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
 
 
 function updateMessage(checkbox) {
-    console.log(checkbox.value)
     if (checkbox.checked==true) {
         Toastify({
             text: "Changes saved successfully",

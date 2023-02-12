@@ -9,8 +9,6 @@ let image = document.getElementById('image');
 
 let geturl = 'http://localhost:2005/latest_news';
 
-///////////
-
 fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
     for (var i=0; i<results.results.length ; i++)
     {
@@ -20,7 +18,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
         <td>${i+1}</td>
         <td>${results.results[i].title}</td>
         <td>${results.results[i].description}</td>
-        <td><img style="width:150px; object-fit:cover; height: 100px" src="../../../assets/img/news/${results.results[i].image}"/></td>
+        <td><img style="width:150px; height: 100px" src="../../../assets/img/news/${results.results[i].image}"/></td>
         <td>${stringDate(results.results[i].date)}</td>
         <td>${stringDate(results.results[i].expiration_date)}</td>
 
@@ -37,11 +35,11 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
             <div class="modal-dialog">
                 <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Delete news</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">Delete News</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Do You Want To Delete This news ?
+                    Do You Want To Delete This New ?
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

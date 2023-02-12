@@ -77,14 +77,11 @@ const upload_aboutUs = multer({storage: Us_storage});
 const upload_tracks = multer({storage: T_storage});
 // // // // // // // MySql database connect // // // // // // // // // // // // 
 
-
-
 //==================== URL encoding ==========================================
 app.use(express.json());
-
+app.use('/', express.static('../'));
 app.use(express.urlencoded({extended:true}));
 
-<<<<<<< HEAD
 // //==================== Allow Access ==========================================
 // app.use((req, res, next)=>{
 //     res.setHeader("Access-Control-Allow-Origin",
@@ -105,8 +102,6 @@ app.use(express.urlencoded({extended:true}));
 //         Authorization.authorize(req, res, next);
 // });
 
-=======
->>>>>>> 72bfc4339a60df08158dd9492255728f9189de1b
 //==================== require Mysql =========================================
 const mysql = require ('mysql');
 
@@ -596,7 +591,7 @@ app.get('/Tracks/show',(req,res)=>{
 
 //==================== Get selected track courses from database ==============
 app.get('/Tracks/courses/show',(req,res)=>{
-    const getCourseQuery = `SELECT tracks_courses_relations.course_id , courses.course_name FROM tracks_courses_relations INNER JOIN courses ON tracks_courses_relations.course_id = courses.id WHERE tracks_courses_relations.track_id = ${req.query.ID}`
+    const getCourseQuery = `SELECT tracks_courses_relations.course_id , courses.course_name, courses.image, courses.description FROM tracks_courses_relations INNER JOIN courses ON tracks_courses_relations.course_id = courses.id WHERE tracks_courses_relations.track_id = ${req.query.ID}`
     connection.query(getCourseQuery,(err,data)=>{
         if(!err){
             res.send({'results':data})
@@ -800,7 +795,7 @@ app.get('/achievements/count',(req,res)=>{
 })
 
 app.get('/categories/chart', (req, res)=>{
-    const getCategories = "SELECT COUNT(courses.category_id) AS course_count, course_category.name FROM courses INNER JOIN course_category ON courses.category_id = course_category.id GROUP by category_id";
+    const getCategories = "SELECT COUNT(courses.category_id) AS course_count, course_category.name FROM courses RIGHT JOIN course_category ON courses.category_id = course_category.id GROUP by category_id";
     connection.query(getCategories, (err, data)=>{
         if(err) {
             console.log(err);

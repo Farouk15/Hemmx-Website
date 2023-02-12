@@ -1548,7 +1548,7 @@ section {
 }
 
 ::-webkit-scrollbar{
-  width: 1em;
+  width: 0.7em;
 }
 
 ::-webkit-scrollbar-track{
@@ -1557,8 +1557,6 @@ section {
 
 ::-webkit-scrollbar-thumb{
   background-color: rgba(201, 219, 43, 60%); 
-  border-bottom-left-radius: 30px; 
-  border-top-left-radius: 30px;
 }
 
 ::-webkit-scrollbar-thumb:hover{
