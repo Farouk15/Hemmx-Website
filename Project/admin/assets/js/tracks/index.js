@@ -73,6 +73,7 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
     $(document).ready(function() {
         var table = $('#example2').DataTable( {
             lengthChange: false,
+            responsive: true,
             buttons: [ 'copy', 'excel', 'pdf', 'print']
         } );
         

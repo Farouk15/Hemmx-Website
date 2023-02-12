@@ -49,6 +49,7 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
     $(document).ready(function() {
         var table = $('#example2').DataTable( {
             lengthChange: false,
+            responsive: true,
             buttons: [ 'copy', 'excel', 'pdf', 'print']
         } );
         
