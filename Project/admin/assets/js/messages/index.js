@@ -1,4 +1,5 @@
 let tbody = document.getElementById('tbody');
+let modals = document.getElementById('modals');
 let geturl = 'http://localhost:2005/message' 
 
 fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
@@ -26,28 +27,31 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
           Delete
         </button>
         </div>
-        <div class="modal fade" id="deleteModal${results.results[i].id}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Delete Course</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    Do You Want To Delete This Course ?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <a type="submit" class="btn btn-danger" href="http://localhost:2005/message/destroy?id=${results.results[i].id}">Delete</a>
-                </div>
-                </div>
-            </div>
-            </div>
+        
 
             
         </td>
 
     </tr>
+    `
+    modals.innerHTML += `
+    <div class="modal fade" id="deleteModal${results.results[i].id}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Delete Message</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Do You Want To Delete This Message ?
+            </div>
+            <div class="modal-footer">
+                <a type="submit" class="btn btn-danger" href="http://localhost:2005/message/destroy?id=${results.results[i].id}">Delete</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+            </div>
+        </div>
+    </div>
     `
     }
     $(document).ready(function() {

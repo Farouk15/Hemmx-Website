@@ -1566,3 +1566,8 @@ section {
 ::-webkit-scrollbar-corner{
   background-color: #cadb2b;
 }
+
+.error {
+	color: red;
+	margin-top:0.5rem;
+}

@@ -9,10 +9,6 @@ $(document).ready(function () {
                 required : true,
                 email: true,
             },
-            subject:{
-                required : true, 
-                minlength : 5
-            },
             message:{
                 required : true, 
                 minlength : 30
@@ -27,12 +23,8 @@ $(document).ready(function () {
                 required : "Please enter a valid email",
                 email: "Please enter a valid email"
             },
-            subject:{
-                required :"Please enter a valid message",
-                minlength: "Subject must be a least 5 character"
-            },
             message:{
-                required : "Please enter a valid Category",
+                required : "Please enter a valid message",
                 minlength: "Message must be a least 30 character"
             }
         }

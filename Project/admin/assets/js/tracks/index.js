@@ -12,7 +12,7 @@ let track_id = document.getElementById('track_id');                             
 let instructor_names = document.getElementById('instructor_names');                     // Get the ID of topic text box in modal
 let courses_checkbox = document.getElementById('courses_checkbox');                     // Get the ID of courses checkbox section in modal
 let included_courses = document.getElementById('included_courses');                     // Get the ID of included courses section in modal
-
+let modals = document.getElementById('modals');
 
 // ========================== Connect to local server and get data of the courses ======================================================================================
 // 1. Preparing the Url
@@ -43,8 +43,13 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
         <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal${tracks.results[i].ID}">
           Delete
         </button>
+    
+        </td>
 
-        <div class="modal fade" id="deleteModal${tracks.results[i].ID}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    </tr>
+    `
+    modals.innerHTML += `
+    <div class="modal fade" id="deleteModal${tracks.results[i].ID}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                 <div class="modal-header">
@@ -55,17 +60,12 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
                     Do You Want To Delete This Track ?
                 </div>
                 <div class="modal-footer">
+                    <a type="submit" class="btn btn-danger" href="http://localhost:2005/tracks/destroy?id=${tracks.results[i].ID}">Delete</a>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <a type="submit" class="btn btn-danger" href="http://localhost:2005/Tracks/destroy?id=${tracks.results[i].ID}">Delete</a>
                 </div>
                 </div>
             </div>
-            </div>
-
-            
-        </td>
-
-    </tr>
+        </div>
     `
     callcourse(tracks.results[i].ID);
 }
@@ -102,7 +102,7 @@ fetch(getCoursesUrl).then((courses)=>{return courses.json();}).then((courses)=>{
 
 
 function getCourse(id){
-    fetch("http://localhost:2005/Tracks/show?ID="+id).then((selectedTrack)=>{return selectedTrack.json()}).then((selectedTrack)=>{
+    fetch("http://localhost:2005/tracks/show?ID="+id).then((selectedTrack)=>{return selectedTrack.json()}).then((selectedTrack)=>{
         // included courses list and whats messing
         track_id.value = selectedTrack.results[0].ID;
         trackName.value = selectedTrack.results[0].name;
@@ -139,7 +139,7 @@ function getCourse(id){
 } 
 
 function callcourse(T_ID) {   
-    let getSelectedTrackCoursesUrl = 'http://localhost:2005/Tracks/courses/show?ID='+T_ID;
+    let getSelectedTrackCoursesUrl = 'http://localhost:2005/tracks/courses/show?ID='+T_ID;
     // 2.Doing the fetch the takes the Url and return the data from Database ( object name : Track_courses , Array name : results , tab selector loop variable : tsloop , tabs body variable : tbloop )
     fetch(getSelectedTrackCoursesUrl).then((Track_courses)=>{return Track_courses.json();}).then((Track_courses)=>{
         let namesString = "";
