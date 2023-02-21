@@ -16,7 +16,7 @@ class MessageController {
 
     static store(req, res) {
         Message.create(req.body).then(data=>{
-            res.status(200).send({"results":'done'});
+            res.redirect('/index.html');
         });
     }
 
