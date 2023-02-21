@@ -91,7 +91,7 @@ fetch(GETNewCoursesUrl).then((courses)=>{return courses.json();}).then((courses)
             <div class='course-content'>
             <div class='d-flex justify-content-between align-items-center mb-3'>
             <h4>${courses.results[card_array[i]].category_name}</h4>
-            <p class='price'> ${courses.results[card_array[i]].price}$</p>
+            <p class='price'> ${courses.results[card_array[i]].price} EGP</p>
             </div>
         
             <h3><a href='course-details.html'>${courses.results[card_array[i]].course_name}</a></h3>

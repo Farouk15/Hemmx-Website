@@ -3,7 +3,7 @@ $(document).ready(function () {
         rules:{
             name :{
                 required : true, 
-                minlength : 10
+                minlength : 5
             },
             email:{
                 required : true,
@@ -11,13 +11,13 @@ $(document).ready(function () {
             },
             message:{
                 required : true, 
-                minlength : 30
+                minlength : 10
             }
         },
         messages:{
             name:{
                 required:"Please enter a valid name",
-                minlength: "Name must be a least 10 character"
+                minlength: "Name must be a least 5 character"
             },
             email:{
                 required : "Please enter a valid email",
@@ -25,7 +25,7 @@ $(document).ready(function () {
             },
             message:{
                 required : "Please enter a valid message",
-                minlength: "Message must be a least 30 character"
+                minlength: "Message must be a least 10 character"
             }
         }
 

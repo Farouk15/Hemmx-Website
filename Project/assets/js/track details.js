@@ -39,7 +39,7 @@ fetch(getSelectedTrackUrl).then((selectedTrack)=>{return selectedTrack.json();})
     track_image.src = 'assets/img/'+selectedTrack.results[0].image ; 
 
     // insert the trainer name of the track
-    track_Trainer.innerHTML = selectedTrack.results[0].instructor ; 
+    // track_Trainer.innerHTML = selectedTrack.results[0].instructor ; 
 
     // prepare tabs
     prepareTabs(track_ID);

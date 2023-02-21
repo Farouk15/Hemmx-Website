@@ -28,10 +28,10 @@ fetch(geturl).then((tracks)=>{return tracks.json();}).then((tracks)=>{
         <tr>
         <td>${i+1}</td>
         <td>${tracks.results[i].name}</td>
-        <td>${tracks.results[i].instructor_name}</td>
-        <td>${tracks.results[i].price}</td>
-        <td>${tracks.results[i].description}</td>
         <td id="track_${tracks.results[i].ID}"></td>
+        <td>${tracks.results[i].price}</td>
+        <td>${tracks.results[i].instructor_name}</td>
+        <td>${tracks.results[i].description}</td>
         <td><img style="width:150px; height: 100px" src="../../../assets/img/tracks/${tracks.results[i].image}"/></td>
         <td>${tracks.results[i].schedule}</td>
         <td>${tracks.results[i].duration}</td>

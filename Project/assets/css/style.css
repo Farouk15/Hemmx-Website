@@ -1124,11 +1124,13 @@ section {
   transition: all 0.3s ease-in-out;
 }
 .contact .info h4 {
-  padding: 0 0 0 60px;
   font-size: 22px;
   font-weight: 600;
   margin-bottom: 5px;
   color: #37423b;
+}
+.contact-info{
+  padding: 0 0 0 60px;
 }
 .contact .info p {
   padding: 0 0 0 60px;
