@@ -4,8 +4,8 @@ let title = document.getElementById('title');
 let description = document.getElementById('description');
 let date = document.getElementById('date');
 let expiration_date = document.getElementById('expiration_date');
-
 let image = document.getElementById('image');
+let modals = document.getElementById('modals');
 
 let geturl = 'http://localhost:2005/latest_news';
 
@@ -29,41 +29,41 @@ fetch(geturl).then((results)=>{return results.json();}).then((results)=>{
 
         <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal${results.results[i].id}">
           Delete
-        </button>
-
-        <div class="modal fade" id="deleteModal${results.results[i].id}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Delete News</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    Do You Want To Delete This New ?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <a type="submit" class="btn btn-danger" href="http://localhost:2005/latest_news/destroy?id=${results.results[i].id}">Delete</a>
-                </div>
-                </div>
-            </div>
-            </div>
-
-            
+        </button>    
         </td>
 
     </tr>
+    `
+    modals.innerHTML += `
+    <div class="modal fade" id="deleteModal${results.results[i].id}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Delete News</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Do You Want To Delete This New ?
+            </div>
+            <div class="modal-footer">
+                <a type="submit" class="btn btn-danger" href="http://localhost:2005/latest_news/destroy?id=${results.results[i].id}">Delete</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+            </div>
+        </div>
+    </div>
     `
     }
     $(document).ready(function() {
         var table = $('#example2').DataTable( {
             lengthChange: false,
+            responsive: true,
             buttons: [ 'copy', 'excel', 'pdf', 'print']
         } );
         
         table.buttons().container()
             .appendTo( '#example2_wrapper .col-md-6:eq(0)' );
-    });
+    } );
 })
 
 function getnews(id){

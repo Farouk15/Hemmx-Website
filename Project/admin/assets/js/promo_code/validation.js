@@ -8,9 +8,9 @@ $(document).ready(function () {
                 required : true,
                 number: true
             },
-            markter_id:{
-                required : true,
-            },
+            // markter_id:{
+            //     required : true,
+            // },
             expiration_date:{
                 required : true, 
             }
@@ -24,9 +24,9 @@ $(document).ready(function () {
                 required : "Please enter a valid discount",
                 number: "Please enter a valid number"
             },
-            markter_id:{
-                required :"Please enter a valid description",
-            },
+            // markter_id:{
+            //     required :"Please enter a valid markter",
+            // },
             expiration_date:{
                 required : "Please enter a valid date",
             }
@@ -42,9 +42,9 @@ $(document).ready(function () {
                 required : true,
                 number: true
             },
-            markter_id:{
-                required : true,
-            },
+            // markter_id:{
+            //     required : true,
+            // },
             expiration_date:{
                 required : true, 
             }
@@ -58,9 +58,9 @@ $(document).ready(function () {
                 required : "Please enter a valid discount",
                 number: "Please enter a valid number"
             },
-            markter_id:{
-                required :"Please enter a valid description",
-            },
+            // markter_id:{
+            //     required :"Please enter a valid markter",
+            // },
             expiration_date:{
                 required : "Please enter a valid date",
             }

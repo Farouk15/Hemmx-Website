@@ -4,22 +4,22 @@ var instructors_count1 = document.getElementById("instructors_count");
 var achievements_count1 = document.getElementById("achievements_count");
 
 fetch("http://localhost:2005/courses/count").then((results)=>{return results.json();}).then((results)=>{
-courses_count1.innerHTML = results.results[0].courses_count;
+courses_count1.innerHTML = results.results;
 })
 
 fetch("http://localhost:2005/tracks/count").then((results)=>{return results.json();}).then((results)=>{
-tracks_count1.innerHTML = results.results[0].tracks_count;
+tracks_count1.innerHTML = results.results;
 })
 
-fetch("http://localhost:2005/instructors/count").then((results)=>{return results.json();}).then((results)=>{
-instructors_count1.innerHTML = results.results[0].instructors_count;
+fetch("http://localhost:2005/instructor/count").then((results)=>{return results.json();}).then((results)=>{
+instructors_count1.innerHTML = results.results;
 })
 
 fetch("http://localhost:2005/achievements/count").then((results)=>{return results.json();}).then((results)=>{
-  achievements_count1.innerHTML = results.results[0].achievements_count;
+  achievements_count1.innerHTML = results.results;
 })
 
-fetch("http://localhost:2005/categories/chart").then((results)=>{return results.json();}).then((results)=>{
+fetch("http://localhost:2005/category/chart").then((results)=>{return results.json();}).then((results)=>{
 var ctx = document.getElementById("chart6").getContext('2d');
    
 var gradientStroke3 = ctx.createLinearGradient(0, 0, 0, 300);

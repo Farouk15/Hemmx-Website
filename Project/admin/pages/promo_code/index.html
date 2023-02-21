@@ -12,6 +12,7 @@
   <link href="../../assets/images/icons/HEMMX-14.png" rel="icon">
 	<link href="../../assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
 	<link href="../../assets/plugins/datatable/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+	<link href="../../assets/plugins/datatable/css/dataTables-responsive.min.css" rel="stylesheet" />
 	<link href="../../assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
 	<link href="../../assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
 	<!-- loader-->
@@ -202,6 +203,9 @@
 					</div>
 				</div>
 			</div>
+			<div id="modals">
+
+			</div>
 		</div>
 		<!--start overlay-->
 		<div class="overlay toggle-icon"></div>
@@ -222,7 +226,7 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<form id="update_form" action="http://localhost:2005/promo_code/update" method="POST" enctype="multipart/form-data">
+				<form id="update_form" action="http://localhost:2005/promo_code/update" method="POST">
 
 					<input name="id" type="hidden" id="promo_id">
 					<div class="mb-3">
