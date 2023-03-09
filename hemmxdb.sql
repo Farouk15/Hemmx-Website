@@ -48,10 +48,10 @@ INSERT INTO `about_us` (`id`, `description`, `image`) VALUES
 
 CREATE TABLE `account` (
   `ID` tinyint(126) NOT NULL,
-  `username` mediumtext NOT NULL,
-  `password` mediumtext NOT NULL,
-  `email` mediumtext NOT NULL,
-  `name` mediumtext NOT NULL
+  `username` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -109,27 +109,8 @@ INSERT INTO `admin` (`username`) VALUES
 
 CREATE TABLE `branches` (
   `ID` tinyint(126) NOT NULL,
-  `address` mediumtext NOT NULL,
+  `address` varchar(255) NOT NULL,
   `phone_number` tinyint(126) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `contact`
---
-
-CREATE TABLE `contact` (
-  `country` mediumtext NOT NULL,
-  `city` mediumtext NOT NULL,
-  `address` mediumtext NOT NULL,
-  `phone_number` tinyint(126) NOT NULL,
-  `email` mediumtext NOT NULL,
-  `facebook` mediumtext NOT NULL,
-  `twitter` mediumtext NOT NULL,
-  `instagram` mediumtext NOT NULL,
-  `linkedin` mediumtext NOT NULL,
-  `skype` mediumint(9) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -140,17 +121,17 @@ CREATE TABLE `contact` (
 
 CREATE TABLE `courses` (
   `id` int(11) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `category_id` smallint(20) NOT NULL,
   `price` smallint(255) NOT NULL,
   `course_name` char(254) NOT NULL,
-  `description` mediumtext NOT NULL,
+  `description` varchar(255) NOT NULL,
   `date` date NOT NULL DEFAULT current_timestamp(),
   `instructor_id` int(11) NOT NULL,
   `users` smallint(255) DEFAULT NULL,
   `likes` smallint(255) DEFAULT NULL,
   `available_seats` smallint(255) DEFAULT NULL,
-  `schedule` mediumtext DEFAULT NULL,
+  `schedule` varchar(255) DEFAULT NULL,
   `sessions` int(11) NOT NULL,
   `hours` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -211,9 +192,9 @@ INSERT INTO `course_category` (`id`, `name`) VALUES
 CREATE TABLE `instructors` (
   `id` int(11) NOT NULL,
   `name` char(254) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `specialize` char(254) NOT NULL,
-  `details` mediumtext NOT NULL
+  `details` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -232,9 +213,9 @@ INSERT INTO `instructors` (`id`, `name`, `image`, `specialize`, `details`) VALUE
 
 CREATE TABLE `latest_news` (
   `id` int(20) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `title` char(254) NOT NULL,
-  `description` mediumtext NOT NULL,
+  `description` varchar(255) NOT NULL,
   `date` datetime NOT NULL,
   `expiration_date` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -323,10 +304,10 @@ INSERT INTO `promo_code` (`id`, `promo_code`, `discount`, `markter_id`, `expirat
 
 CREATE TABLE `request_registration` (
   `ID` tinyint(126) NOT NULL,
-  `username` mediumtext NOT NULL,
-  `password` mediumtext NOT NULL,
-  `email` mediumtext NOT NULL,
-  `name` mediumtext NOT NULL
+  `username` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -345,7 +326,7 @@ INSERT INTO `request_registration` (`ID`, `username`, `password`, `email`, `name
 CREATE TABLE `students` (
   `ID` tinyint(126) NOT NULL,
   `name` char(254) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `perfect_role` char(254) NOT NULL,
   `degree` enum('excellent','very good','good','acceptable','bad') NOT NULL,
   `phone_number` int(11) NOT NULL,
@@ -371,13 +352,13 @@ INSERT INTO `students` (`ID`, `name`, `image`, `perfect_role`, `degree`, `phone_
 CREATE TABLE `tracks` (
   `ID` int(11) NOT NULL,
   `name` char(254) NOT NULL,
-  `image` mediumtext NOT NULL,
-  `description` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
+  `description` varchar(255) NOT NULL,
   `instructor_id` int(11) NOT NULL,
   `available_seats` smallint(255) NOT NULL,
-  `schedule` mediumtext NOT NULL,
+  `schedule` varchar(255) NOT NULL,
   `price` smallint(255) NOT NULL,
-  `duration` mediumtext NOT NULL
+  `duration` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -484,13 +465,6 @@ ALTER TABLE `admin`
 --
 ALTER TABLE `branches`
   ADD UNIQUE KEY `ID` (`ID`);
-
---
--- Indexes for table `contact`
---
-ALTER TABLE `contact`
-  ADD UNIQUE KEY `skype` (`skype`),
-  ADD UNIQUE KEY `phone_number` (`phone_number`,`email`,`facebook`,`twitter`,`instagram`,`linkedin`) USING HASH;
 
 --
 -- Indexes for table `courses`

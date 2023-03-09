@@ -1,0 +1,215 @@
+<%- include('layouts/header'); %>
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex justify-content-center align-items-center">
+    <div class="container position-relative" data-aos="zoom-in" data-aos-delay="100">
+      <h1>An Eye<br>To The Future</h1>
+      <h2 class="typewriter">We are team of talented Developers here to make you PERFECT</h2>
+      <a href="courses.html" class="btn-get-started">Our Course</a>
+    </div>
+  </section><!-- End Hero -->
+
+  <main id="main">
+
+  <!-- ======= About Section ======= -->
+      <section id="about" class="about">
+        <div class="container" data-aos="fade-up">
+
+          <div class="row">
+            <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-delay="100">
+              <img src="" class="img-fluid" alt="" style="height: 34em;" id="image">
+            </div>
+            <div class="col-lg-6 pt-4 pt-lg-0 order-2 order-lg-1 content" id="aboutus">
+  
+            </div>
+          </div>
+
+        </div>
+      </section>    <!-- End About Section -->
+
+
+
+      <!-- ======= New Courses Section ======= -->
+      <div id="NCS-disable-div">
+        <section id="popular-courses" class="courses">
+          <div class="container" data-aos="fade-up">
+    
+            <div class="section-title">
+              <h2>Courses</h2>
+              <p>New Courses</p>
+            </div>
+    
+            <div class="row" data-aos="zoom-in" data-aos-delay="100" id="new-course-section">
+    
+              <!-- <script src="main/New-courses.js"></script> -->
+    
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ======= Blog Section ======= -->
+      <div id="blog" class="blog-area">
+        <div class="blog-inner area-padding">
+          <div class="blog-overly"></div>
+            <div class="container " data-aos="fade-up">
+              <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                  <div class="section-headline text-center">
+                    <h2>Latest News</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row" id="latest-news" data-aos="zoom-in" data-aos-delay="100">
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- End Blog Section -->
+
+
+      <!-- ======= Instructors Section ======= -->
+      
+      <div >
+        <section id="instractors" class="courses">
+          <div class="container" data-aos="fade-up">
+    
+            <div class="section-title">
+              <h2>Our</h2>
+              <p>Instructors</p>
+            </div>
+    
+            <div class="row" data-aos="zoom-in" data-aos-delay="100" id="new-instractor-section">
+    
+              <!-- <script src="main/New-courses.js"></script> -->
+    
+            </div>
+          </div>
+        </section>
+      </div>
+            <!-- End static part -->
+            <!-- Dynamic part -->
+            <!-- <div id="dynamic-instructors"> -->
+
+              <!-- Eng Ahmed Morsi -->
+              
+      <!-- End instructors Section -->
+      
+      <!-- ======= Best Students Section ======= -->
+      <div id="BSS-disable-div">
+        <section id="trainers" class="trainers">
+          <div class="container" data-aos="fade-up">
+            <div class="section-title">
+              <h2>Some of our</h2>
+              <p>Best Students</p>
+            </div>
+            <div class="row" data-aos="zoom-in" data-aos-delay="100" id="best-students-section">
+              <!-- <script src="main/Best-students.js"></script> -->
+            </div>
+          </div>
+        </section><!-- End Best Students Section -->
+      </div>
+
+<!-- ======= Review Section ======= -->
+      <div>
+        <section class="trainers">
+          <div class="container" data-aos="fade-up">
+            <div class="section-title">
+              <h2>Some</h2>
+              <p>Reviews</p>
+            </div>
+              <div class="row" id="reviewDiv">  
+
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact">
+
+      <div class="container" data-aos="fade-up">
+        <div class="section-headline text-center">
+          <h2>Contact US</h2>
+        </div>
+
+        <div class="row mt-5">
+
+          <div class="col-lg-4">
+            <div class="info">
+
+                <div class='address'>
+                  <i class='bi bi-geo-alt'></i>
+                  <div class="contact-info">
+                    <h4>Location:</h4>
+                    <a href="https://www.google.com/maps/place/HEMMX+Academy/@29.9831644,31.3197036,19.04z/data=!4m5!3m4!1s0x145841982bb42265:0xdfbae6e8512d3c6f!8m2!3d29.9833575!4d31.3200966" target="_blanck"> Maadi Badr towers, Cairo, 11511</a>
+                  </div>
+                 </div>
+              
+                 <div class='email'>
+                   <i class='bi bi-envelope'></i>
+                  <div class="contact-info">
+                    <h4>Email:</h4>
+                    <a href="mailto:hemmx.egypt@gmail.com">hemmx.egypt@gmail.com</a>
+                  </div>
+                 </div>
+              
+                 <div class='phone'>
+                  <i class='bi bi-phone'></i>
+                  <div class="contact-info">
+                    <h4>Call:</h4>
+                    <a href="tel:+20 101 140 3302">+20 101 140 3302</a>
+                  </div>
+                </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-lg-8 mt-5 mt-lg-0">
+
+            <form class="row g-3" id="form" action="http://localhost:2005/dashboard/message/store" method="POST">
+                              <div class="mb-3">
+                                  <label class="form-label">Name</label>
+                                  <input name="name" type="text" class="form-control">
+                              </div>
+                              <div class="mb-3">
+                                <label class="form-label">E-mail</label>
+                                <input name="email" type="text" class="form-control">
+                              </div>
+
+                            <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea rows="4" class="form-control" name="message"></textarea>
+                            </div>
+
+                            <div class="col-12">
+                              <button type="submit" class="btn btn-primary btn-callup px-5">Send Message</button>
+                          </div>
+                          </div>
+            </form>
+
+          </div>
+
+          <div data-aos="fade-up">
+            <iframe class="mainGPS" style="border:0; width: 100%; height: 350px;" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d863.9675125391221!2d31.3197036!3d29.9831644!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145841982bb42265%3A0xdfbae6e8512d3c6f!2sHEMMX%20Academy!5e0!3m2!1sar!2seg!4v1676997974220!5m2!1sar!2seg" frameborder="0" allowfullscreen></iframe>
+          </div>
+
+          <div class="col-lg-8 mt-5 mt-lg-0">
+
+
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+  <%- include('layouts/footer'); %>
+  <!--نصر ده الفايل اللي هتشوف مين اللي واخد آي دي وبدل ما تعمل فور هناك هتعملها هنا وفي الآخر أصلا شيل الربط بتاع الفايل ده -->
+  <script src="/public/user/assets/js/index.js"></script>
+  <script src="/public/user/assets/js/about.js"></script>
+</body>
+</html>
