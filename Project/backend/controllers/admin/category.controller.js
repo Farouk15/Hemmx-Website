@@ -5,7 +5,7 @@ class CategoryController {
 
     static index(req, res) {
         Category.all().then(data=>{
-            res.send({'results': data})
+            res.render('admin/pages/category', {records: data});
         });
     }
 
@@ -15,23 +15,28 @@ class CategoryController {
         });
     }
 
+    static create(req, res) {
+        res.render('admin/pages/category/create');
+    }
+
     static store(req, res) {
         Category.create(req.body).then(data=>{
-            res.redirect('/admin/pages/category/index.html');
+            res.redirect('http://localhost:2005/dashboard/category');
         });
     }
 
     static destroy(req, res) {
         Course.destroyCategory(req.query.id).then(data=>{
             Category.destroy(req.query.id).then(data=>{
-                res.redirect('/admin/pages/category/index.html');
+                res.redirect('http://localhost:2005/dashboard/category');
+
             });
         });
     }
 
     static update(req, res) {
         Category.update(req.body).then(data=>{
-            res.redirect('/admin/pages/category/index.html');
+            res.redirect('http://localhost:2005/dashboard/category');
         });
     }
 
