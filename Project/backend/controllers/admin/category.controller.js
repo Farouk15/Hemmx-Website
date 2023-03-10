@@ -2,7 +2,7 @@ const Category = require('../../models/category.model');
 const Course = require('../../models/course.model');
 
 class CategoryController {
- 
+
     static index(req, res) {
         Category.all().then(data=>{
             res.render('admin/pages/category', {records: data});
@@ -29,6 +29,7 @@ class CategoryController {
         Course.destroyCategory(req.query.id).then(data=>{
             Category.destroy(req.query.id).then(data=>{
                 res.redirect('http://localhost:2005/dashboard/category');
+
             });
         });
     }

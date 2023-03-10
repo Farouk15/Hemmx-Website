@@ -3,7 +3,7 @@ const db = require('../database/db');
 class Category {
 
     static all() {
-        return new Promise((resolve, reject) => {  
+        return new Promise((resolve, reject) => { 
             db.table('course_category')
             .getAll().then(course_category =>{
                 resolve(course_category);
