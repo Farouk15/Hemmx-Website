@@ -1,0 +1,88 @@
+<%- include('../../layouts/header'); %>
+
+    <div class="page-wrapper">
+			<div class="page-content">
+                <div class="row">
+					<div class="col-xl-8 mx-auto">
+						<h6 class="mb-0 text-uppercase">Add Course</h6>
+						<hr/>
+						<div class="card border-top border-0 border-4 border-primary">
+							<div class="card-body p-5">
+								<div class="card-title d-flex align-items-center">
+									<div><i class="bx bx-book-bookmark me-1 font-22 text-primary"></i>
+									</div>
+									<h5 class="mb-0 text-primary">Add Course</h5>
+								</div>
+								<hr>
+                                <form class="row g-3" id="form" action="http://localhost:2005/dashboard/courses/store" method="POST" enctype="multipart/form-data">
+                                    <div class="mb-3">
+                                        <label class="form-label">Course Name</label>
+                                        <input name="course_name" type="text" class="form-control">
+                                    </div>
+									
+									<div class="mb-3">
+										<label class="form-label">Course Instructor</label>
+										<select class="form-control" name="instructor_id" id="instructor_names">
+											<% instructors.forEach(instructor =>{ %>
+												<option value="<%= instructor.id %>"><%= instructor.name %></option>
+											<% }); %>
+										</select>
+									</div>
+            
+                                    <div class="mb-3">
+                                        <label class="form-label">Price</label>
+                                        <input name="price" type="number" class="form-control">
+                                    </div>
+            
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea name="description" class="form-control"></textarea>
+                                    </div>
+            
+                                    <div class="mb-3">
+                                        <label class="form-label">Sessions</label>
+                                        <input name="sessions" type="number" min="1" class="form-control">
+                                    </div>
+
+									<div class="mb-3">
+                                        <label class="form-label">Hours</label>
+                                        <input name="hours" type="number" min="1" class="form-control">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Date</label>
+                                        <input name="date" class="form-control" type="date"/>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-control" name="category_id" id="category_names">
+											<% categories.forEach(category =>{ %>
+												<option value="<%= category.id %>"><%= category.name %></option>
+											<% }); %>
+										</select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="inputProductDescription" class="form-label">Image</label>
+                                        <input id="inputImage1" name="image" class="form-control" type="file">
+                                        <img id="previewImage1" class="d-none">
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-5">Add Course</button>
+                                    </div>
+                                    </div>
+								</form>
+							</div>
+						</div>
+                    </div>
+            </div>
+			</div>
+		</div>
+		
+	</div>
+	<!--end wrapper-->
+	<%- include('../../layouts/footer'); %>	
+	<script src="/public/admin/assets/js/courses/validation.js"></script>
+</body>
+</html>

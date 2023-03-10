@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 12, 2023 at 03:59 AM
+-- Generation Time: Feb 21, 2023 at 06:23 PM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 8.1.6
 
@@ -48,10 +48,10 @@ INSERT INTO `about_us` (`id`, `description`, `image`) VALUES
 
 CREATE TABLE `account` (
   `ID` tinyint(126) NOT NULL,
-  `username` mediumtext NOT NULL,
-  `password` mediumtext NOT NULL,
-  `email` mediumtext NOT NULL,
-  `name` mediumtext NOT NULL
+  `username` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -73,16 +73,16 @@ CREATE TABLE `achievements` (
 --
 
 INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
-(1, 'TAJAN - GREAT DAY', '......................................................................................................', '{\"data\":[\"2f0215d0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f023ce0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f023ce1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f0263f0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f0263f1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f02b210-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f02b211-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f02d920-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f030030-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f032740-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
-(2, 'ALGHAD ELMOSHREK - AWESOME DAY', '..............................................................................................', '{\"data\":[\"4f96d830-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f96d831-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f96ff40-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f972650-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f974d60-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f974d61-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f974d62-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f977470-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f979b80-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f979b81-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
-(3, 'ALKASHAFA - FANTASTIC DAY', '.........................................................................................................', '{\"data\":[\"67c3f640-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c3f641-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c3f642-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c41d50-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c41d51-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c44460-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c46b70-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c46b71-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c49280-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c4b990-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
-(4, 'MAADI LIBRARY - AMAZING DAY', '...............................................................................................................', '{\"data\":[\"84cd20e0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f2-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f3-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f4-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd9610-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd9611-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd9612-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
-(5, 'MERSAL - LOVELY DAY', '.................................................................................', '{\"data\":[\"abe229f0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe229f1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe25100-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe27810-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe27811-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe29f20-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe29f21-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe29f23-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
-(6, 'MOKAOLLLN - EXCITING DAY', '.................................................................................', '{\"data\":[\"c1479c81-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c147eaa0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c147eaa1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14811b0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14811b1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14838c0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14838c1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14838c2-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c1485fd0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c1485fd1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c1485fd2-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14886e0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14886e1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14886e2-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
+(1, 'TAJAN - GREAT DAY', '', '{\"data\":[\"2f0215d0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f023ce0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f023ce1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f0263f0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f0263f1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f02b210-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f02b211-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f02d920-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f030030-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"2f032740-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
+(2, 'ALGHAD ELMOSHREK - AWESOME DAY', '', '{\"data\":[\"4f96d830-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f96d831-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f96ff40-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f972650-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f974d60-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f974d61-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f974d62-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f977470-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f979b80-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"4f979b81-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
+(3, 'ALKASHAFA - FANTASTIC DAY', '', '{\"data\":[\"67c3f640-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c3f641-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c3f642-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c41d50-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c41d51-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c44460-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c46b70-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c46b71-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c49280-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"67c4b990-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
+(4, 'MAADI LIBRARY - AMAZING DAY', '', '{\"data\":[\"84cd20e0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f2-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f3-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd47f4-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd9610-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd9611-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"84cd9612-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
+(5, 'MERSAL - LOVELY DAY', '', '{\"data\":[\"abe229f0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe229f1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe25100-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe27810-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe27811-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe29f20-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe29f21-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"abe29f23-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
+(6, 'MOKAOLLLN - EXCITING DAY', '', '{\"data\":[\"c1479c81-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c147eaa0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c147eaa1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14811b0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14811b1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14838c0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14838c1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14838c2-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c1485fd0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c1485fd1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c1485fd2-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14886e0-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14886e1-a6e9-11ed-87bb-01d7cb13c62b.webp\",\"c14886e2-a6e9-11ed-87bb-01d7cb13c62b.webp\"]}', 'event'),
 (7, 'ORCE', 'The tournament includes four competitions for robot programming and design, which are:\r\n1- Sumo Sumo\r\n2- Trace a line Trace a line\r\n3- Collect the balls the balls\r\n4- Open Open Competition\r\nThe Egyptian Open Robot Championship qualifies the participating teams to participate in the annual Arab Open Robot Championship, which is held every year in one of the Arab countries.', '{\"data\":[\"ed194670-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed194671-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed196d80-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed199490-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed19bba0-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed1b6950-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed1b6951-a6ed-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
 (8, 'FIRST LEGO LEAGUE', 'FIRST LEGO League guides youth through STEM learning and exploration at an early age. From Discover, to Explore, and then to Challenge, students will understand the basics of STEM and apply their skills in an exciting competition while building habits of learning, confidence, and teamwork skills along the way.', '{\"data\":[\"120e55b0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120e7cc0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120e7cc1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ea3d0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ecae0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ecae1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
 (9, 'MINESWEEPER', 'Minesweepers is an international robotic competition on humanitarian demining that aims at motivating researchers and developers to work on innovative solutions for this serious problem.\r\n', '{\"data\":[\"1faf1ab0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf41c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf41c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf68d0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf68d1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf8fe0-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
-(10, 'VEX', 'All students are natural scientists and engineers. They love to question, tinker, experiment and play. VEX competitions foster these skills and capitalize on the motivational effects of competitions and robotics to help all students create an identity as a STEM learner. VEX competitions are also a great way to expose students to valuable soft skills like communication, collaboration and time-management in a fun and authentic way. The VEX Robotics competition prepares students to become future in', '{\"data\":[\"2f4bafb0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c2-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'event');
+(10, 'VEX', 'All students are natural scientists and engineers. They love to question, tinker, experiment and play. VEX competitions foster these skills and capitalize on the motivational effects of competitions and robotics to help all students create an identity as a STEM learner. VEX competitions are also a great way to expose students to valuable soft skills like communication, collaboration and time-management in a fun and authentic way. The VEX Robotics competition prepares students to become future in', '{\"data\":[\"2f4bafb0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c2-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition');
 
 -- --------------------------------------------------------
 
@@ -109,27 +109,8 @@ INSERT INTO `admin` (`username`) VALUES
 
 CREATE TABLE `branches` (
   `ID` tinyint(126) NOT NULL,
-  `address` mediumtext NOT NULL,
+  `address` varchar(255) NOT NULL,
   `phone_number` tinyint(126) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `contact`
---
-
-CREATE TABLE `contact` (
-  `country` mediumtext NOT NULL,
-  `city` mediumtext NOT NULL,
-  `address` mediumtext NOT NULL,
-  `phone_number` tinyint(126) NOT NULL,
-  `email` mediumtext NOT NULL,
-  `facebook` mediumtext NOT NULL,
-  `twitter` mediumtext NOT NULL,
-  `instagram` mediumtext NOT NULL,
-  `linkedin` mediumtext NOT NULL,
-  `skype` mediumint(9) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
@@ -140,17 +121,17 @@ CREATE TABLE `contact` (
 
 CREATE TABLE `courses` (
   `id` int(11) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `category_id` smallint(20) NOT NULL,
   `price` smallint(255) NOT NULL,
   `course_name` char(254) NOT NULL,
-  `description` mediumtext NOT NULL,
+  `description` varchar(255) NOT NULL,
   `date` date NOT NULL DEFAULT current_timestamp(),
   `instructor_id` int(11) NOT NULL,
   `users` smallint(255) DEFAULT NULL,
   `likes` smallint(255) DEFAULT NULL,
   `available_seats` smallint(255) DEFAULT NULL,
-  `schedule` mediumtext DEFAULT NULL,
+  `schedule` varchar(255) DEFAULT NULL,
   `sessions` int(11) NOT NULL,
   `hours` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -168,7 +149,8 @@ INSERT INTO `courses` (`id`, `image`, `category_id`, `price`, `course_name`, `de
 (122, '0270d6a0-aa6d-11ed-ab3a-f5787c2392c2.webp', 4, 100, 'App Inventor', 'App Inventor lets you develop applications for Android phones using a web browser and either a connected phone or emulator.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 12, 2),
 (123, '40f68b90-aa6d-11ed-ab3a-f5787c2392c2.webp', 4, 100, 'Arduino', 'Arduino is an open hardware development board that can be used by tinkerers, hobbyists, and makers to design and build devices that interact with the real world.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 12, 2),
 (124, '8e302dc0-aa6e-11ed-ab3a-f5787c2392c2.webp', 7, 200, 'Robotics', ' Make your robot, Learn sensors and motion mechanics, Ready for competitions and Perform 6 robot missions.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 6, 2),
-(125, 'cec45ae0-aa6f-11ed-ab3a-f5787c2392c2.webp', 7, 300, 'IOT', 'Construct your model, Install Sensors and motors, Laser cutting, Bluetooth interface, Perform 6 workshops.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 6, 2);
+(125, 'cec45ae0-aa6f-11ed-ab3a-f5787c2392c2.webp', 7, 300, 'IOT', 'Construct your model, Install Sensors and motors, Laser cutting, Bluetooth interface, Perform 6 workshops.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 6, 2),
+(126, '4ba0b920-b1fd-11ed-86de-252650a83d78.jpg', 8, 100, 'Flutter', 'Flutter is Google\'s portable UI toolkit for crafting beautiful, natively compiled applications for mobile, web, and desktop from a single codebase. Flutter works with existing code, is used by developers and organizations around the world, and is free and open source.', '2023-02-21', 2, NULL, NULL, NULL, NULL, 16, 2);
 
 --
 -- Triggers `courses`
@@ -198,7 +180,8 @@ INSERT INTO `course_category` (`id`, `name`) VALUES
 (2, 'App'),
 (3, 'Machine Learning'),
 (4, 'Basic'),
-(7, 'Electronics');
+(7, 'Electronics'),
+(8, 'Mobile Development');
 
 -- --------------------------------------------------------
 
@@ -209,9 +192,9 @@ INSERT INTO `course_category` (`id`, `name`) VALUES
 CREATE TABLE `instructors` (
   `id` int(11) NOT NULL,
   `name` char(254) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `specialize` char(254) NOT NULL,
-  `details` mediumtext NOT NULL
+  `details` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -230,9 +213,9 @@ INSERT INTO `instructors` (`id`, `name`, `image`, `specialize`, `details`) VALUE
 
 CREATE TABLE `latest_news` (
   `id` int(20) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `title` char(254) NOT NULL,
-  `description` mediumtext NOT NULL,
+  `description` varchar(255) NOT NULL,
   `date` datetime NOT NULL,
   `expiration_date` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -269,7 +252,8 @@ INSERT INTO `message` (`id`, `name`, `email`, `message`, `date`, `approved`) VAL
 (3, 'test', 'test@example.com', 'test', '2022-03-28', 0),
 (4, 'sender', 'test@example.com', 'Message body', '2022-03-28', 0),
 (5, 'Tester one', 'test@example.com', 'this message will appear in the message body section', '2022-03-28', 0),
-(6, 'Mohamed Nasr', 'test@example.com', 'fffgfgfgfgfgf', '2022-09-17', 1);
+(6, 'Mohamed Nasr', 'test@example.com', 'fffgfgfgfgfgf', '2022-09-17', 1),
+(30, 'Ahmed Morsy', 'ahmedmorsi3634@gmail.com', 'Hi gyugyugyugyuguguuyuyyuyuuyuyyuyuyuyuyuyuyuyu', '2023-02-19', 0);
 
 -- --------------------------------------------------------
 
@@ -320,10 +304,10 @@ INSERT INTO `promo_code` (`id`, `promo_code`, `discount`, `markter_id`, `expirat
 
 CREATE TABLE `request_registration` (
   `ID` tinyint(126) NOT NULL,
-  `username` mediumtext NOT NULL,
-  `password` mediumtext NOT NULL,
-  `email` mediumtext NOT NULL,
-  `name` mediumtext NOT NULL
+  `username` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -342,7 +326,7 @@ INSERT INTO `request_registration` (`ID`, `username`, `password`, `email`, `name
 CREATE TABLE `students` (
   `ID` tinyint(126) NOT NULL,
   `name` char(254) NOT NULL,
-  `image` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
   `perfect_role` char(254) NOT NULL,
   `degree` enum('excellent','very good','good','acceptable','bad') NOT NULL,
   `phone_number` int(11) NOT NULL,
@@ -368,13 +352,13 @@ INSERT INTO `students` (`ID`, `name`, `image`, `perfect_role`, `degree`, `phone_
 CREATE TABLE `tracks` (
   `ID` int(11) NOT NULL,
   `name` char(254) NOT NULL,
-  `image` mediumtext NOT NULL,
-  `description` mediumtext NOT NULL,
+  `image` varchar(255) NOT NULL,
+  `description` varchar(255) NOT NULL,
   `instructor_id` int(11) NOT NULL,
   `available_seats` smallint(255) NOT NULL,
-  `schedule` mediumtext NOT NULL,
+  `schedule` varchar(255) NOT NULL,
   `price` smallint(255) NOT NULL,
-  `duration` mediumtext NOT NULL
+  `duration` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -483,13 +467,6 @@ ALTER TABLE `branches`
   ADD UNIQUE KEY `ID` (`ID`);
 
 --
--- Indexes for table `contact`
---
-ALTER TABLE `contact`
-  ADD UNIQUE KEY `skype` (`skype`),
-  ADD UNIQUE KEY `phone_number` (`phone_number`,`email`,`facebook`,`twitter`,`instagram`,`linkedin`) USING HASH;
-
---
 -- Indexes for table `courses`
 --
 ALTER TABLE `courses`
@@ -575,13 +552,13 @@ ALTER TABLE `achievements`
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=126;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=127;
 
 --
 -- AUTO_INCREMENT for table `course_category`
 --
 ALTER TABLE `course_category`
-  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `instructors`
@@ -599,7 +576,7 @@ ALTER TABLE `latest_news`
 -- AUTO_INCREMENT for table `message`
 --
 ALTER TABLE `message`
-  MODIFY `id` tinyint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `id` tinyint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `promo_code`
