@@ -8,8 +8,12 @@ class AchievementsController {
             data.forEach(elem=>{
                 elem.img = JSON.parse(elem.img)
             })
-            res.send({'results': data})
+            res.render('admin/pages/achievements',{records: data})
         });
+    }
+
+    static create(req, res) {
+        res.render('admin/pages/achievements/create');
     }
 
     static show(req, res) {
@@ -26,7 +30,7 @@ class AchievementsController {
         })
         req.body.img = JSON.stringify({'data':image});
         Achievement.create(req.body).then(data=>{
-            res.redirect('/admin/pages/achievements/index.html');
+            res.redirect('http://localhost:2005/dashboard/achievements');
         });
     }
 
@@ -34,16 +38,16 @@ class AchievementsController {
         Achievement.find(req.query.id).then(data=>{
             data[0].img = JSON.parse(data[0].img)
             data[0].img.data.forEach((elem)=>{
-                fs.unlink("../assets/img/achievements/"+elem, (err)=>{console.log(err)});
+                fs.unlink("../public/uploads/achievements/"+elem, (err)=>{console.log(err)});
             })
             Achievement.destroy(req.query.id).then(data=>{
-                res.redirect('/admin/pages/achievements/index.html');
+                res.redirect('http://localhost:2005/dashboard/achievements');
             });
         });
     }
 
     static destroyImage(req, res) {
-        fs.unlink("../assets/img/achievements/"+req.query.img, (err)=>{console.log(err)});
+        fs.unlink("../public/uploads/achievements/"+req.query.img, (err)=>{console.log(err)});
         Achievement.find(req.query.id).then(data=>{
             data[0].img = JSON.parse(data[0].img)
             data[0].img.data.splice(data[0].img.data.indexOf(req.query.img), 1)
@@ -63,7 +67,7 @@ class AchievementsController {
             }
             req.body.img = JSON.stringify(data[0].img)
             Achievement.update(req.body).then(data=>{
-                res.redirect('/admin/pages/achievements/index.html');
+                res.redirect('http://localhost:2005/dashboard/achievements');
             });
         })
     }

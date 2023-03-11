@@ -1,0 +1,93 @@
+<%- include('../../layouts/header'); %>
+    <div class="page-wrapper">
+			<div class="page-content">
+                <div class="row">
+					<div class="col-xl-8 mx-auto">
+						<h6 class="mb-0 text-uppercase">Add Promo Code</h6>
+						<hr/>
+						<div class="card border-top border-0 border-4 border-primary">
+							<div class="card-body p-5">
+								<div class="card-title d-flex align-items-center">
+									<div><i class="bx bxs-discount me-1 font-22 text-primary"></i>
+									</div>
+									<h5 class="mb-0 text-primary">Add Promo Code</h5>
+								</div>
+								<hr>
+                                <form class="row g-3" id="form" action="http://localhost:2005/dashboard/promo_code/store" method="POST">
+                                    <div class="mb-3">
+										<label class="form-label">Promo Code</label>
+										<input name="promo_code" id="promo_code" type="text" class="form-control">
+									</div>
+				
+									<div class="mb-3">
+										<label class="form-label">Discount</label>
+										<input name="discount" id="discount" type="number" class="form-control">
+									</div>
+									
+									<div class="mb-3">
+										<label class="form-label">Markter Name</label>
+										<select class="form-control" name="markter_id" id="markter_id">
+											<% markters.forEach(markter => { %>
+												<option value="<%= markter.id %>"><%= markter.username %></option>
+											<% }); %>
+										</select>
+									</div>
+									
+									<div class="mb-3">
+										<label class="form-label">Expiration Date</label>
+										<input name="expiration_date" id="expiration_date" type="date" class="form-control">
+									</div>
+										<div class="modal-footer">
+											<button type="submit" class="btn btn-primary">Add Promo Code</button>
+										</div>
+                                    </div>
+								</form>
+							</div>
+						</div>
+                    </div>
+            </div>
+			</div>
+		</div>
+		<!--start overlay-->
+		<div class="overlay toggle-icon"></div>
+		<!--end overlay-->
+		<!--Start Back To Top Button--> <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+		<!--End Back To Top Button-->
+		<footer class="page-footer">
+			<p class="mb-0">Copyright © 2023. All right reserved.</p>
+		</footer>
+	</div>
+	<!--end wrapper-->
+	<!--start switcher-->
+	<div class="switcher-wrapper">
+		<div class="switcher-btn"> <i class='bx bx-cog bx-spin'></i>
+		</div>
+		<div class="switcher-body">
+			<div class="d-flex align-items-center">
+				<h5 class="mb-0 text-uppercase">Theme Customizer</h5>
+				<button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
+			</div>
+			<hr/>
+			<h6 class="mb-0">Theme Styles</h6>
+			<hr/>
+			<div class="d-flex align-items-center justify-content-between">
+				<div class="form-check">
+					<input class="form-check-input" type="radio" name="flexRadioDefault" id="lightmode" checked>
+					<label class="form-check-label" for="lightmode">Light</label>
+				</div>
+				<div class="form-check">
+					<input class="form-check-input" type="radio" name="flexRadioDefault" id="darkmode">
+					<label class="form-check-label" for="darkmode">Dark</label>
+				</div>
+				<div class="form-check">
+					<input class="form-check-input" type="radio" name="flexRadioDefault" id="semidark">
+					<label class="form-check-label" for="semidark">Semi Dark</label>
+				</div>
+			</div>
+		</div>
+	</div>
+	<%- include('../../layouts/footer'); %>	
+	<script src="../../assets/js/promo_code/validation.js"></script>
+	<script src="../../assets/js/promo_code/create.js"></script>
+</body>
+</html>

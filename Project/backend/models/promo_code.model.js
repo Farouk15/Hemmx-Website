@@ -4,7 +4,11 @@ class PromoCode {
 
     static all() {
         return new Promise((resolve, reject) => { 
-            db.table('promo_code')
+            db.table('promo_code').join([{
+                table: 'users',
+                on: 'promo_code.markter_id = users.id'
+            }])
+            .withFields(['promo_code.*', 'users.username'])
             .getAll().then(promo_code =>{
                 resolve(promo_code);
             }).catch(err => {
