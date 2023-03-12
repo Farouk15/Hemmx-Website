@@ -23,7 +23,7 @@ class AchievementsController {
         });
     }
 
-    static store(req, res) {        
+    static store(req, res) {     
         let image =[];
         req.files.forEach((elem)=>{
             image.push(elem.filename)

@@ -33,20 +33,15 @@
 										<td><%= record.message %></td>
 										<td><%= record.date %></td>
 										<td>
-								
 										<div class="form-check form-switch">
-										<input <%- record.approved==1? "checked": ""%> class="form-check-input" onchange="updateMessage(this)" type="checkbox" name="checkbox" id="$<%= record.id %>" value='<%= record.approved %>'>
+										<input <%- record.approved==1? "checked": ""%> class="form-check-input" onchange="updateMessage(this)" type="checkbox" name="checkbox" id="<%= record.id %>" value='<%= record.approved %>'>
 										</td>
 										<td>
-										<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<%= record.id %>">
-										  Delete
-										</button>
+											<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<%= record.id %>">
+												Delete
+											</button>
 										</div>
-										
-								
-											
 										</td>
-								
 									</tr>
 									<div class="modal fade" id="deleteModal<%= record.id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
 										<div class="modal-dialog">
@@ -77,40 +72,6 @@
 	</div>
 <%- include('../../layouts/footer'); %>	
 <script type="text/javascript" src="/public/admin/assets/plugins/toastify/toastify.min.js"></script>
-<script>
-	function updateMessage(checkbox) {
-    if (checkbox.checked==true) {
-        Toastify({
-            text: "Changes saved successfully",
-            duration: 1000,
-            newWindow: true,
-            close: true,
-            gravity: "top",
-            position: "center",
-            stopOnFocus: true,
-            style: {
-                background: "#008CFF",
-            },
-          }).showToast();
-        fetch("http://localhost:2005/dashboard/message/update?id="+checkbox.id+"&checked=1").then((results)=>{return results.json()}).then((results)=>{
-        })
-    } else {
-        Toastify({
-            text: "Changes saved successfully",
-            duration: 1000,
-            newWindow: true,
-            close: true,
-            gravity: "top",
-            position: "center",
-            stopOnFocus: true,
-            style: {
-              background: "#008CFF",
-            },
-          }).showToast();
-        fetch("http://localhost:2005/dashboard/message/update?id="+checkbox.id+"&checked=0").then((results)=>{return results.json()}).then((results)=>{
-        })
-    }
-}
-</script>
+<script src="/public/admin/assets/js/messages/index.js"></script>
 </body>
 </html>
