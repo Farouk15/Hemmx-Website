@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 21, 2023 at 06:23 PM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Mar 12, 2023 at 08:47 AM
+-- Server version: 10.4.27-MariaDB
+-- PHP Version: 8.1.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -31,14 +31,14 @@ CREATE TABLE `about_us` (
   `id` tinyint(1) NOT NULL,
   `description` varchar(1000) NOT NULL,
   `image` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `about_us`
 --
 
 INSERT INTO `about_us` (`id`, `description`, `image`) VALUES
-(1, '<p><strong>HEMMX Programming Academy</strong>&nbsp;in Egypt is dedicated to working in partnership with parents and students to provide a world-class teaching and learning environment to develop students as creative programmers ready for the present and future.<br><br>Our vision is to prepare&nbsp;<strong>professional young programmers&nbsp;</strong>up to the market level!<br>We cooperate with leading&nbsp;<code>software</code>&nbsp;and training companies to create simplified curriculum.<br><br>Our mission is to discover the abilities and potential of future generations, as well as erasing ignorance about programming.<br><br>HEMMX started mid 2017 and was able to successfully organize many programming programs.<br><br>The fruit of this was a large number of successful students, who had high hopes in their eyes for a bright future in which their ambitions would be realized.</p>', '1914ece0-aa2f-11ed-9952-2767c4a619e5.jpeg');
+(1, '<p><strong>HEMMX Programming Academy</strong>&nbsp;in Egypt is dedicated to working in partnership with parents and students to provide a world-class teaching and learning environment to develop students as creative programmers ready for the present and future.<br><br>Our vision is to prepare&nbsp;<strong>professional young programmers&nbsp;</strong>up to the market level!<br>We cooperate with leading&nbsp;<code>software</code>&nbsp;and training companies to create simplified curriculum.<br><br>Our mission is to discover the abilities and potential of future generations, as well as erasing ignorance about programming.<br><br>HEMMX started mid 2017 and was able to successfully organize many programming programs.<br><br>The fruit of this was a large number of successful students, who had high hopes in their eyes for a bright future in which their ambitions would be realized.</p>', 'f0820bc0-bf8a-11ed-90b4-052d5fc57a8e.jpeg');
 
 -- --------------------------------------------------------
 
@@ -52,7 +52,7 @@ CREATE TABLE `account` (
   `password` varchar(255) NOT NULL,
   `email` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -66,7 +66,7 @@ CREATE TABLE `achievements` (
   `description` varchar(500) NOT NULL,
   `img` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`img`)),
   `type` char(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `achievements`
@@ -82,7 +82,12 @@ INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
 (7, 'ORCE', 'The tournament includes four competitions for robot programming and design, which are:\r\n1- Sumo Sumo\r\n2- Trace a line Trace a line\r\n3- Collect the balls the balls\r\n4- Open Open Competition\r\nThe Egyptian Open Robot Championship qualifies the participating teams to participate in the annual Arab Open Robot Championship, which is held every year in one of the Arab countries.', '{\"data\":[\"ed194670-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed194671-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed196d80-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed199490-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed19bba0-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed1b6950-a6ed-11ed-8440-d78fd8ab0fbd.webp\",\"ed1b6951-a6ed-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
 (8, 'FIRST LEGO LEAGUE', 'FIRST LEGO League guides youth through STEM learning and exploration at an early age. From Discover, to Explore, and then to Challenge, students will understand the basics of STEM and apply their skills in an exciting competition while building habits of learning, confidence, and teamwork skills along the way.', '{\"data\":[\"120e55b0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120e7cc0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120e7cc1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ea3d0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ecae0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ecae1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
 (9, 'MINESWEEPER', 'Minesweepers is an international robotic competition on humanitarian demining that aims at motivating researchers and developers to work on innovative solutions for this serious problem.\r\n', '{\"data\":[\"1faf1ab0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf41c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf41c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf68d0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf68d1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf8fe0-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
-(10, 'VEX', 'All students are natural scientists and engineers. They love to question, tinker, experiment and play. VEX competitions foster these skills and capitalize on the motivational effects of competitions and robotics to help all students create an identity as a STEM learner. VEX competitions are also a great way to expose students to valuable soft skills like communication, collaboration and time-management in a fun and authentic way. The VEX Robotics competition prepares students to become future in', '{\"data\":[\"2f4bafb0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c2-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition');
+(10, 'VEX', 'All students are natural scientists and engineers. They love to question, tinker, experiment and play. VEX competitions foster these skills and capitalize on the motivational effects of competitions and robotics to help all students create an identity as a STEM learner. VEX competitions are also a great way to expose students to valuable soft skills like communication, collaboration and time-management in a fun and authentic way. The VEX Robotics competition prepares students to become future in', '{\"data\":[\"2f4bafb0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c2-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
+(11, 'hi', 'saaaaaaaaaaaaaaaaa', '{\"data\":[]}', 'event'),
+(12, 'hi', 'saaaaaaaaaaaaaaaaa', '{\"data\":[]}', 'event'),
+(13, 'asa', 'assas', '{\"data\":[\"800fb0e0-bff8-11ed-8caa-d7b409b69bda.jpeg\",\"800fff00-bff8-11ed-8caa-d7b409b69bda.jpeg\"]}', 'event'),
+(14, 'asa', 'assas', '{\"data\":[\"80f1fa90-bff8-11ed-8caa-d7b409b69bda.jpeg\",\"80f221a0-bff8-11ed-8caa-d7b409b69bda.jpeg\"]}', 'event'),
+(15, 'asa', 'assas', '{\"data\":[\"814041a0-bff8-11ed-8caa-d7b409b69bda.jpeg\",\"814041a1-bff8-11ed-8caa-d7b409b69bda.jpeg\"]}', 'event');
 
 -- --------------------------------------------------------
 
@@ -92,7 +97,7 @@ INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
 
 CREATE TABLE `admin` (
   `username` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `admin`
@@ -111,7 +116,7 @@ CREATE TABLE `branches` (
   `ID` tinyint(126) NOT NULL,
   `address` varchar(255) NOT NULL,
   `phone_number` tinyint(126) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -134,23 +139,16 @@ CREATE TABLE `courses` (
   `schedule` varchar(255) DEFAULT NULL,
   `sessions` int(11) NOT NULL,
   `hours` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `courses`
 --
 
 INSERT INTO `courses` (`id`, `image`, `category_id`, `price`, `course_name`, `description`, `date`, `instructor_id`, `users`, `likes`, `available_seats`, `schedule`, `sessions`, `hours`) VALUES
-(1, '772910d0-a747-11ed-a3e2-af95595eaee7.webp', 1, 100, 'CSS', 'CSS is the language we use to style an HTML document. CSS describes how HTML elements should be displayed.', '2023-02-09', 1, NULL, NULL, 30, '0', 12, 2),
-(2, '3a787490-a748-11ed-87ec-c554edb1227e.webp', 1, 150, 'JavaScript', 'JavaScript is the world\'s most popular programming language. JavaScript is the programming language of the Web. JavaScript is easy to learn.', '2023-02-08', 1, NULL, NULL, 30, '0', 12, 2),
-(3, '97675950-a748-11ed-87ec-c554edb1227e.webp', 1, 200, 'Node JS', 'Node. js is an open-source, cross-platform JavaScript runtime environment and library for running web applications outside the client\'s browser.', '2023-02-17', 2, NULL, NULL, 10, '0', 20, 2),
-(120, 'e3d58c90-aa67-11ed-ab3a-f5787c2392c2.webp', 1, 600, 'MySQL', 'MySQL is a relational database management system (RDBMS) developed by Oracle that is based on structured query language (SQL). A database is a structured collection of data. It may be anything from a simple shopping list to a picture gallery or a place to hold the vast amounts of information in a corporate network.', '2023-02-12', 2, NULL, NULL, NULL, NULL, 6, 2),
-(121, '08875470-aa6c-11ed-ab3a-f5787c2392c2.webp', 4, 100, 'Scratch 1&2', 'Scratch is a visual programming language that allows students to create their own interactive stories, games and animations. As students design Scratch projects, they learn to think creatively, reason systematically, and work collaboratively.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 12, 2),
-(122, '0270d6a0-aa6d-11ed-ab3a-f5787c2392c2.webp', 4, 100, 'App Inventor', 'App Inventor lets you develop applications for Android phones using a web browser and either a connected phone or emulator.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 12, 2),
-(123, '40f68b90-aa6d-11ed-ab3a-f5787c2392c2.webp', 4, 100, 'Arduino', 'Arduino is an open hardware development board that can be used by tinkerers, hobbyists, and makers to design and build devices that interact with the real world.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 12, 2),
 (124, '8e302dc0-aa6e-11ed-ab3a-f5787c2392c2.webp', 7, 200, 'Robotics', ' Make your robot, Learn sensors and motion mechanics, Ready for competitions and Perform 6 robot missions.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 6, 2),
 (125, 'cec45ae0-aa6f-11ed-ab3a-f5787c2392c2.webp', 7, 300, 'IOT', 'Construct your model, Install Sensors and motors, Laser cutting, Bluetooth interface, Perform 6 workshops.', '2023-02-12', 1, NULL, NULL, NULL, NULL, 6, 2),
-(126, '4ba0b920-b1fd-11ed-86de-252650a83d78.jpg', 8, 100, 'Flutter', 'Flutter is Google\'s portable UI toolkit for crafting beautiful, natively compiled applications for mobile, web, and desktop from a single codebase. Flutter works with existing code, is used by developers and organizations around the world, and is free and open source.', '2023-02-21', 2, NULL, NULL, NULL, NULL, 16, 2);
+(126, '4ba0b920-b1fd-11ed-86de-252650a83d78.jpg', 8, 100, 'Flutter', 'Flutter is Google\'s portable UI toolkit for crafting beautiful, natively compiled applications for mobile, web, and desktop from a single codebase. Flutter works with existing code, is used by developers and organizations around the world, and is free and', '2023-02-21', 2, NULL, NULL, NULL, NULL, 16, 2);
 
 --
 -- Triggers `courses`
@@ -169,19 +167,18 @@ DELIMITER ;
 CREATE TABLE `course_category` (
   `id` smallint(20) NOT NULL,
   `name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `course_category`
 --
 
 INSERT INTO `course_category` (`id`, `name`) VALUES
-(1, 'Web'),
 (2, 'App'),
 (3, 'Machine Learning'),
-(4, 'Basic'),
 (7, 'Electronics'),
-(8, 'Mobile Development');
+(8, 'Mobile Development'),
+(10, 'Web');
 
 -- --------------------------------------------------------
 
@@ -195,7 +192,7 @@ CREATE TABLE `instructors` (
   `image` varchar(255) NOT NULL,
   `specialize` char(254) NOT NULL,
   `details` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `instructors`
@@ -218,7 +215,7 @@ CREATE TABLE `latest_news` (
   `description` varchar(255) NOT NULL,
   `date` datetime NOT NULL,
   `expiration_date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `latest_news`
@@ -240,7 +237,7 @@ CREATE TABLE `message` (
   `message` varchar(200) NOT NULL,
   `date` date NOT NULL DEFAULT current_timestamp(),
   `approved` tinyint(5) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `message`
@@ -248,8 +245,6 @@ CREATE TABLE `message` (
 
 INSERT INTO `message` (`id`, `name`, `email`, `message`, `date`, `approved`) VALUES
 (1, 'test', 'test@example.com', 'test', '2022-03-28', 1),
-(2, 'test', 'test@example.com', 'test', '2022-03-28', 0),
-(3, 'test', 'test@example.com', 'test', '2022-03-28', 0),
 (4, 'sender', 'test@example.com', 'Message body', '2022-03-28', 0),
 (5, 'Tester one', 'test@example.com', 'this message will appear in the message body section', '2022-03-28', 0),
 (6, 'Mohamed Nasr', 'test@example.com', 'fffgfgfgfgfgf', '2022-09-17', 1),
@@ -265,7 +260,7 @@ CREATE TABLE `permission` (
   `role` varchar(40) NOT NULL,
   `url` varchar(40) NOT NULL,
   `method` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `permission`
@@ -287,14 +282,15 @@ CREATE TABLE `promo_code` (
   `discount` smallint(10) NOT NULL,
   `markter_id` smallint(10) NOT NULL,
   `expiration_date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `promo_code`
 --
 
 INSERT INTO `promo_code` (`id`, `promo_code`, `discount`, `markter_id`, `expiration_date`) VALUES
-(2, 'sjdlkskajk', 20, 2, '2023-02-28');
+(5, 'hisad', 34, 0, '2023-03-14'),
+(6, 'omar', 90, 2, '2023-03-16');
 
 -- --------------------------------------------------------
 
@@ -308,7 +304,7 @@ CREATE TABLE `request_registration` (
   `password` varchar(255) NOT NULL,
   `email` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `request_registration`
@@ -331,7 +327,7 @@ CREATE TABLE `students` (
   `degree` enum('excellent','very good','good','acceptable','bad') NOT NULL,
   `phone_number` int(11) NOT NULL,
   `branch` char(254) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `students`
@@ -359,16 +355,16 @@ CREATE TABLE `tracks` (
   `schedule` varchar(255) NOT NULL,
   `price` smallint(255) NOT NULL,
   `duration` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks`
 --
 
 INSERT INTO `tracks` (`ID`, `name`, `image`, `description`, `instructor_id`, `available_seats`, `schedule`, `price`, `duration`) VALUES
-(1, 'EMPOWER', 'Blank-Photo.jpg', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps, make circuits and enjoy animation.', 1, 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(2, 'OMEGA', 'Blank-Photo.jpg', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Students will explore the world of Internet of Things (IOT), construct models, and monitor/control through mobile.', 1, 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
-(5, 'GOLDEN', 'Blank-Photo.jpg', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and learn how to manipulate. Finally, student will learn how to create webserver, send/receive requests, and connect webpage to the database. By the end of this track, student can build a complete website, Frontend and Backend. Student can start exploring freelancing world, start real life, and promote his/her work.', 1, 30, '5.00 pm - 7.00 pm', 2000, '15 weeks'),
+(1, 'EMPOWER', 'Blank-Photo.jpg', 'One of the most amazing and attractive tracks that all ages should explore.\r\n                  It is the gate to the technology and programming world.\r\n                  In this journey, student will travel between many applications, create different apps', 1, 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(2, 'OMEGA', 'Blank-Photo.jpg', 'All people are looking for this course. they are curious to learn robots and internet of things. We feel astonished when we see robots move, talk and interact. In this journey, student will assemble the robots, learn sensors, and perform missions. Student', 1, 30, '5.00 pm - 7.00 pm', 999, '15 weeks'),
+(5, 'GOLDEN', 'Blank-Photo.jpg', 'In this journey, student will travel through a complete, professional, and simplified track Student will learn how to construct and style websites. Then how to make it dynamic and interactive using JavaScript. Student will develop project database and lea', 1, 30, '5.00 pm - 7.00 pm', 2000, '15 weeks'),
 (6, 'MEGA', 'Blank-Photo.jpg', 'In this journey, student will develop mobile application using Flutter. Then how to integrate the application with the website and database. Finally, student will develop Mega project that cover all aspects.', 1, 30, '5.00 pm - 7.00 pm', 999, '15 weeks');
 
 --
@@ -389,20 +385,13 @@ CREATE TABLE `tracks_courses_relations` (
   `id` int(11) NOT NULL,
   `course_id` int(11) NOT NULL,
   `track_id` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks_courses_relations`
 --
 
 INSERT INTO `tracks_courses_relations` (`id`, `course_id`, `track_id`) VALUES
-(25, 121, 1),
-(26, 122, 1),
-(27, 123, 1),
-(28, 1, 5),
-(29, 2, 5),
-(30, 3, 5),
-(31, 120, 5),
 (32, 124, 2),
 (33, 125, 2);
 
@@ -413,23 +402,24 @@ INSERT INTO `tracks_courses_relations` (`id`, `course_id`, `track_id`) VALUES
 --
 
 CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
   `username` varchar(40) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `isAdmin` int(5) NOT NULL,
+  `type` int(5) NOT NULL,
   `isViewer` int(5) NOT NULL,
   `status` varchar(10) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`username`, `email`, `password`, `isAdmin`, `isViewer`, `status`) VALUES
-('final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', 0, 1, 'active'),
-('gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', 0, 1, 'active'),
-('hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', 1, 1, 'active'),
-('o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', 0, 1, 'active');
+INSERT INTO `users` (`id`, `username`, `email`, `password`, `type`, `isViewer`, `status`) VALUES
+(1, 'final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', 0, 1, 'active'),
+(2, 'gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', 3, 1, 'active'),
+(3, 'hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', 1, 1, 'active'),
+(4, 'o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', 3, 1, 'active');
 
 --
 -- Indexes for dumped tables
@@ -535,7 +525,7 @@ ALTER TABLE `tracks_courses_relations`
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
-  ADD PRIMARY KEY (`username`),
+  ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
 
 --
@@ -546,7 +536,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `achievements`
 --
 ALTER TABLE `achievements`
-  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `courses`
@@ -558,7 +548,7 @@ ALTER TABLE `courses`
 -- AUTO_INCREMENT for table `course_category`
 --
 ALTER TABLE `course_category`
-  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` smallint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `instructors`
@@ -582,7 +572,7 @@ ALTER TABLE `message`
 -- AUTO_INCREMENT for table `promo_code`
 --
 ALTER TABLE `promo_code`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `request_registration`
@@ -607,6 +597,12 @@ ALTER TABLE `tracks`
 --
 ALTER TABLE `tracks_courses_relations`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables

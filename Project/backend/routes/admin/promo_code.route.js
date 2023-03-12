@@ -6,6 +6,10 @@ router.get('/',(req,res)=>{
     PromoCodeController.index(req, res);
 })
 
+router.get('/create',(req,res)=>{
+    PromoCodeController.create(req, res);
+})
+
 router.get('/show',(req,res)=>{
     PromoCodeController.show(req, res);
 })

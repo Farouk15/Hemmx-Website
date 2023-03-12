@@ -7,7 +7,7 @@ const AchievementsController = require('../../controllers/admin/achievements.con
 
 const A_storage = multer.diskStorage({
     destination: (req,file,destStorage)=>{
-        destStorage(null,'../assets/img/achievements');
+        destStorage(null,'../public/uploads/achievements');
     },
     filename: (req,file,fileName)=>{
         let name = uuid.v1();
@@ -19,6 +19,10 @@ const upload_achievement = multer({storage: A_storage});
 
 router.get('/',(req,res)=>{
     AchievementsController.index(req, res);
+})
+
+router.get('/create',(req,res)=>{
+    AchievementsController.create(req, res);
 })
 
 router.get('/show',(req,res)=>{

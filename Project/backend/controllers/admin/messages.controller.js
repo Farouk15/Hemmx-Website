@@ -4,7 +4,7 @@ class MessageController {
 
     static index(req, res) {
         Message.all().then(data=>{
-            res.send({'results': data})
+            res.render('admin/pages/messages',{records: data})
         });
     }
 
@@ -22,13 +22,13 @@ class MessageController {
 
     static destroy(req, res) {
         Message.destroy(req.query.id).then(data=>{
-            res.redirect('/admin/pages/messages/index.html');
+            res.redirect('http://localhost:2005/dashboard/message');
         });
     }
 
     static update(req, res) {
         Message.update(req.query).then(data=>{
-            res.redirect('/admin/pages/messages/index.html');
+            res.redirect('http://localhost:2005/dashboard/message');
         });
     }
 
