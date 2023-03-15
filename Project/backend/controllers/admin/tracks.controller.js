@@ -1,12 +1,29 @@
 const Track = require('../../models/tracks.model');
+const Course = require('../../models/course.model');
+const Instructor = require('../../models/instructors.model');
 const fs = require('fs');
 
 class TracksController {
 
     static index(req, res) {
         Track.all().then(data=>{
-            res.send({'results': data})
+            Course.all().then(courses=>{
+                Instructor.all().then(instructors=>{
+            res.render('admin/pages/tracks', {records: data, courses: courses, instructors: instructors});
+                })
+            })
         });
+    }
+
+    static create(req, res) {
+        Track.all().then(results=>{
+            Course.all().then(courses=>{
+                Instructor.all().then(instructors=>{
+                    console.log(courses)
+                    res.render('admin/pages/tracks/create', {courses: courses, instructors: instructors});
+                })
+            })
+        })
     }
 
     static show(req, res) {
@@ -35,15 +52,15 @@ class TracksController {
             courses_id.map((elem)=>{
                 Track.create_track_course(data.insertId, parseInt(elem));
             })
-            res.redirect('/admin/pages/tracks/index.html');
+            res.redirect('http://localhost:2005/dashboard/tracks');
         });
     }
 
     static destroy(req, res) {
         Track.find(req.query.id).then(data=>{
-            fs.unlink("../assets/img/tracks/"+data[0].image, (err)=>{console.log(err)});
+            fs.unlink("../public/uploads/tracks/"+data[0].image, (err)=>{console.log(err)});
             Track.destroy(req.query.id).then(data=>{
-                res.redirect('/admin/pages/tracks/index.html');
+                res.redirect('http://localhost:2005/dashboard/tracks');
             });
         });
     }
@@ -60,7 +77,7 @@ class TracksController {
         delete req.body.C_ID
         Track.find(req.body.ID).then(data=>{
             if(req.file){
-                fs.unlink("../assets/img/tracks/"+data[0].image, (err)=>{console.log(err)});
+                fs.unlink("../public/uploads/tracks/"+data[0].image, (err)=>{console.log(err)});
                 req.body.image = req.file.filename;
             } else{
                 delete req.body.image
@@ -90,7 +107,7 @@ class TracksController {
                             })
                         }
                     })
-                    res.redirect('/admin/pages/tracks/index.html');
+                    res.redirect('http://localhost:2005/dashboard/tracks');
                 })
             })
         })
