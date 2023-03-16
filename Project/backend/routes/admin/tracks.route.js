@@ -7,7 +7,7 @@ const TracksController = require('../../controllers/admin/tracks.controller');
 
 const T_storage = multer.diskStorage({
     destination: (req,file,destStorage)=>{
-        destStorage(null,'../assets/img/tracks');
+        destStorage(null,'../public/uploads/tracks');
     },
     filename: (req,file,fileName)=>{
         let name = uuid.v1();
@@ -19,6 +19,10 @@ const upload_tracks = multer({storage: T_storage});
 
 router.get('/',(req,res)=>{
     TracksController.index(req, res);
+});
+
+router.get('/create',(req,res)=>{
+    TracksController.create(req, res);
 });
 
 router.get('/show',(req,res)=>{

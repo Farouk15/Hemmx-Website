@@ -7,7 +7,7 @@ const InstructorController = require('../../controllers/admin/instructors.contro
 
 const I_storage = multer.diskStorage({
     destination: (req,file,destStorage)=>{
-        destStorage(null,'../assets/img/instructors');
+        destStorage(null,'../public/uploads/instructors/');
     },
     filename: (req,file,fileName)=>{
         let name = uuid.v1();
@@ -19,6 +19,10 @@ const upload_instructor = multer({storage: I_storage});
 
 router.get('/',(req,res)=>{
     InstructorController.index(req, res);
+})
+
+router.get('/create',(req,res)=>{
+    InstructorController.create(req, res);
 })
 
 router.get('/show',(req,res)=>{
