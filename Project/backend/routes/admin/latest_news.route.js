@@ -7,7 +7,7 @@ const NewsController = require('../../controllers/admin/latest_news.controller')
 
 const N_storage = multer.diskStorage({
     destination: (req,file,destStorage)=>{
-        destStorage(null,'../assets/img/news');
+        destStorage(null,'../public/uploads/news');
     },
     filename: (req,file,fileName)=>{
         let name = uuid.v1();
@@ -19,6 +19,10 @@ const upload_news = multer({storage: N_storage});
 
 router.get('/',(req,res)=>{
     NewsController.index(req, res)
+})
+
+router.get('/create',(req,res)=>{
+    NewsController.create(req, res)
 })
 
 router.get('/show',(req,res)=>{
