@@ -40,6 +40,8 @@ const studentRouter = require('./routes/admin/students.route');
 const permissionRouter = require('./routes/admin/permission.route');
 const tracksRouter = require('./routes/admin/tracks.route');
 const promocodesRouter = require('./routes/admin/promo_code.route');
+const indexCoursesRouter = require('./routes/user/courses.route');
+const indexTracksRouter = require('./routes/user/tracks.route');
 
 // Define User Routes
 const homeRouter = require('./routes/user/home.route');
@@ -60,3 +62,5 @@ app.use('/dashboard/tracks', tracksRouter);
 app.use('/dashboard/promo_code', promocodesRouter);
 
 app.use('/', homeRouter);
+app.use('/courses', indexCoursesRouter);
+app.use('/tracks', indexTracksRouter);
