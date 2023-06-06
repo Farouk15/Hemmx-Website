@@ -48,7 +48,7 @@ class CategoryController {
                 category_names.push(data[i].name);
                 course_count.push(data[i].course_count)
             }
-            res.send({"names": category_names, "count": course_count});
+            res.render({"names": category_names, "count": course_count});
         });
     }
 }

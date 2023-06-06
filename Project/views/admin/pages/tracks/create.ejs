@@ -1,0 +1,102 @@
+<%- include('../../layouts/header'); %>
+    <div class="page-wrapper">
+			<div class="page-content">
+                <div class="row">
+					<div class="col-xl-8 mx-auto">
+						<h6 class="mb-0 text-uppercase">Add Track</h6>
+						<hr/>
+						<div class="card border-top border-0 border-4 border-primary">
+							<div class="card-body p-5">
+								<div class="card-title d-flex align-items-center">
+									<div><i class="bx bx-book-bookmark me-1 font-22 text-primary"></i>
+									</div>
+									<h5 class="mb-0 text-primary">Add Track</h5>
+								</div>
+								<hr>
+                                <form class="row g-3" id="form" action="http://localhost:2005/dashboard/tracks/store" method="POST" enctype="multipart/form-data">
+                                    <div class="mb-3">
+                                        <label class="form-label">Track Name</label>
+                                        <input name="name" type="text" class="form-control">
+                                    </div>
+									
+									<div class="mb-3">
+										<label class="form-label">Track Instructor</label>
+										<select class="form-control" name="instructor_id" id="instructor_names">
+											<% instructors.forEach(instructor =>{ %>
+												<option value="<%= instructor.id %>"><%= instructor.name %></option>
+											<% }); %>
+										</select>
+									</div>
+            
+                                    <div class="mb-3">
+                                        <label class="form-label">Price</label>
+                                        <input name="price" type="number" class="form-control">
+                                    </div>
+            
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea name="description" class="form-control"></textarea>
+                                    </div>
+                                    
+                                    <div id="courses_checkbox" name="courses_checkbox" class="courses_checkbox">
+                                        <% courses.forEach(course =>{ %>
+                                        <div class="form-check form-check-inline" style="padding-right: 1.5em;">
+                                            <input class="form-check-input require-two" name="C_ID" type="checkbox" id="course_<%= course.id %>" value="<%= course.id %>">
+                                            <label class="form-check-label" for="course_<%= course.id %>"><%= course.course_name %></label>
+                                        </div>
+                                        <% }); %>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Available seats</label>
+                                        <input name="available_seats" id="Available-seats" class="form-control"/>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">schedule</label>
+                                        <input name="schedule" id="schedule" class="form-control"/>
+                                    </div>
+            
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Duration</label>
+                                        <input name="duration" class="form-control" />
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="inputProductDescription" class="form-label">Image</label>
+                                        <input id="inputImage1" name="image" class="form-control" type="file">
+                                        <img id="previewImage1" class="d-none">
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-5">Add Track</button>
+                                    </div>
+                                    </div>
+								</form>
+							</div>
+						</div>
+                    </div>
+            </div>
+	</div>
+	<%- include('../../layouts/footer'); %>
+	<script src="/public/admin/assets/js/tracks/validation.js"></script>
+	<script>
+        function previewImage(event, img_container) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const element = img_container;
+                element.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        const input1 = document.querySelector('#inputImage1');
+
+        const img_container1 = document.querySelector('#image');
+        input1.addEventListener('change', (event) => {
+            previewImage(event, img_container1);
+            img_container1.classList.remove('d-none');
+        });
+    </script>
+</body>
+</html>

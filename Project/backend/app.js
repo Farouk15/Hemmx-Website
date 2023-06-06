@@ -26,6 +26,7 @@ app.use((req, res, next)=>{
 });
 
 // Define Admin Routes
+const indexRoutes = require('./routes/admin/index.route');
 const coursesRoutes = require('./routes/admin/courses.route');
 const instructorsRoutes = require('./routes/admin/instructors.route');
 const messagesRoutes = require('./routes/admin/messages.route');
@@ -43,6 +44,7 @@ const promocodesRouter = require('./routes/admin/promo_code.route');
 // Define User Routes
 const homeRouter = require('./routes/user/home.route');
 
+app.use('/dashboard', indexRoutes);
 app.use('/dashboard/courses', coursesRoutes);
 app.use('/dashboard/instructor', instructorsRoutes);
 app.use('/dashboard/message', messagesRoutes);
