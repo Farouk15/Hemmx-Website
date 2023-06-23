@@ -16,6 +16,9 @@ app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
 
+
+app.get('*', Authorization.checkUser);
+
 app.get('/test',(req,res)=>{res.send('connection is working')});
 
 app.use((req, res, next)=>{
@@ -43,6 +46,7 @@ const promocodesRouter = require('./routes/admin/promo_code.route');
 
 // Define User Routes
 const homeRouter = require('./routes/user/home.route');
+const usersRouter = require('./routes/user/user.route');
 
 app.use('/dashboard', indexRoutes);
 app.use('/dashboard/courses', coursesRoutes);
@@ -60,3 +64,4 @@ app.use('/dashboard/tracks', tracksRouter);
 app.use('/dashboard/promo_code', promocodesRouter);
 
 app.use('/', homeRouter);
+app.use('/user', usersRouter);

@@ -1,0 +1,51 @@
+class userController {
+
+    static log(req, res) {
+        res.render('user/login');
+    }
+    static reg(req, res) {
+        res.render('user/register');
+    }
+    static register(req, res) {
+        
+    }
+    async login(req, res) {
+        let email = req.body.email;
+        let password = req.body.password;
+        let loginData = await users.getLoginData(email);
+        console.log(loginData)
+        if (!loginData || !loginData[0] || !loginData[0][0]) {
+            res.status(200).json({
+                success: false,
+                msg: "Invalid login data.",
+                error: "Login data not found or in incorrect format."
+            });
+            return;
+        }
+    
+        let hashedPass = loginData[0][0].password;
+    
+        hashText.CreateEncryptText(password)
+            .then(hashedPas => {
+                console.log(hashedPas);
+            });
+    
+        console.log("================================");
+    
+        hashText.compareDecryptWithEncrypt(password, hashedPass)
+            .then(correct => {
+                let token = this.createToken(email);
+                res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
+                res.status(200).json({ user: email });
+    
+            }).catch(incorrect => {
+                res.status(200).json({
+                    success: false,
+                    msg: "Username or password is incorrect.",
+                    error: incorrect
+                });
+            });
+    }
+}
+
+module.exports = userController;
