@@ -1,9 +1,24 @@
-// نصر ضيف كل الموديلز اللي انت محتاجها في صفحة الهوم بتاعة اليوزر هنل
+const AboutUs = require("../../models/aboutus.model");
+const Course = require("../../models/course.model");
+const Instructor = require("../../models/instructors.model");
+const New = require("../../models/latest_news.model");
+const Message = require("../../models/messages.model");
+const Student = require("../../models/students.model");
 class HomeController {
 
     static index(req, res) {
-        // هنا هتعمل فصلة وتبعت الداتا اللي هتروح للفايل بتاع اليوزر وهتروح الإنديكس بتاع اليوزر وتطبع فيه الداتا
-        res.render('user/index');
+        AboutUs.find(1).then(aboutus=>{
+            Course.all().then(courses=>{
+                New.all().then(news=>{
+                    Instructor.all().then(instructors=>{
+                        Message.show().then(messages=>{
+                            console.log(news)
+                            res.render('user/index', {aboutus: aboutus, courses: courses, news: news, instructors: instructors, messages: messages});
+                        })
+                    })
+                })
+            })
+        })
     }
 }
 

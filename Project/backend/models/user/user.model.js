@@ -1,4 +1,4 @@
-const db = require('../db/db');
+const db = require('../../database/db');
 
 class Users{
     constructor(name, email, password, regD	, dob, pMob, sMob, address,	exp	,hSibling, type){
@@ -14,19 +14,37 @@ class Users{
         this.hSibling = hSibling;
         this.type = type;
     }
-    async find(email){
-        const query = "SELECT * FROM `users` WHERE `email`=?"
-        return db.runquery(query,[email]);
+    static find(email){
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({email: [email]}).getAll().then(user=>{
+                resolve(user);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+        // const query = "SELECT * FROM `users` WHERE `email`=?"
+        // return db.runquery(query,[email]);
     }
-    async getLoginData(email){
-        const query = "SELECT `password` FROM `users` WHERE `email`=? ";
-        return db.runquery(query,[email]);
+    static getLoginData(email){
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({email: [email]}).getAll().then(user=>{
+                resolve(user);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+        // const query = "SELECT `password` FROM `users` WHERE `email`=? ";
+        // return db.runquery(query,[email]);
     }
-    async add(user){
-        const query = "INSERT INTO `users` (`name`, `email`, `password`, `regD`	, `dob`, `pMob`, `sMob`, `address`,	`exp`, `hSibling`, `type`)"
-                    +" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);"
-        return db.runquery(query,user);
+    static add(user){
+        return new Promise((resolve, reject) => {
+            db.table('users').insert(user).then(result=>{
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
 }
 
-module.exports = new Users;
+module.exports = Users;

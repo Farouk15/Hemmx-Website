@@ -17,8 +17,8 @@ class Student {
         return new Promise((resolve, reject) => { 
             db.table('students')
             .filter({degree: 'excellent'})
-            .getAll().then(course_category =>{
-                resolve(course_category);
+            .getAll().then(students =>{
+                resolve(students);
             }).catch(err => {
                 reject(err);
             })

@@ -7,31 +7,6 @@ let BSS_disable = document.getElementById('BSS-disable-div');                   
 let goToTop = document.getElementById('goToTop');                                           // Scroll to top button
 let reviewDiv = document.getElementById('reviewDiv');
 let newinstractorsection = document.getElementById('new-instractor-section');
-let latest_news = document.getElementById('latest-news');               // Get the ID of the Best-students Section 
-
-
-/////////////////////////////////////////////////////
-let GETNewinstractorUrl = 'http://localhost:2005/dashboard/instructor';
-
-
-fetch('http://localhost:2005/dashboard/instructor').then((results)=>{return results.json();}).then((results)=>{
-    for (var i=0; i<results.results.length ; i++)
-    {  
-        newinstractorsection.innerHTML += 
-        `
-          
-        <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
-        <div class='member'>
-          <img style="width:100%; height:400px" src='/public/uploads/instructors/${results.results[i].image}' class='img-fluid' alt=''>
-          <div class='container py-3 member-content'>
-            <h4 style="text-align: center"><strong>${results.results[i].name}</strong></h4>
-            <p class="text-center">${results.results[i].specialize}</p>
-            <span>${results.results[i].details}</span>
-          </div>
-        </div>
-      </div>
-        `
-    }})
 
 // ========================== Connect to local server and get data of New courses ======================================================================================
 // 1. Preparing the Url
@@ -201,60 +176,3 @@ goToTop.onclick = () => {
     // put transition time and reset the id
 
 };
-
-
-
-fetch('http://localhost:2005/dashboard/message/show').then((results)=>{return results.json();}).then((results)=>{
-    for (var i=0; i<results.results.length ; i++)
-    {  
-        reviewDiv.innerHTML += 
-        `
-          
-        <div class="col-sm-12 col-md-4">     
-            <div class="card">                   
-              <div class="card-info">
-                <div class="name">
-                  <p>${results.results[i].name}</p> 
-                </div>               
-                <hr>
-                <div class="content">
-                  <p>
-                    <b>Review:</b> 
-                    ${results.results[i].message}
-                  </p>
-                </div>
-              </div>
-            </div>    
-          </div>
-
-        
-        `
-    }})
-
-let GetalllatsetNews = "http://localhost:2005/dashboard/latest_news";
-
-fetch(GetalllatsetNews).then((results)=>{return results.json();}).then((results)=>{
-    for (var i=0; i<results.results.length ; i++)
-    {  
-        var nowDate = new Date(results.results[i].date); 
-        var date =  nowDate.getDate(results.results[i].date)+'/'+(nowDate.getMonth(results.results[i].date)+1)+'/'+nowDate.getFullYear(results.results[i].date); 
-        latest_news.innerHTML += 
-        `
-        <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
-        <div class='member'>
-          <img src='/public/uploads/news/${results.results[i].image}' class='img-fluid' alt=''>
-          <div class='member-content'>
-            <div style="padding-bottom:20px;" class="container">
-            <h4 class="news_style"><strong>${results.results[i].title}</strong></h4> 
-
-            <p class="disc_style">${results.results[i].description}</p>
-            <span class="date">${date}</span>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-        
-        `
-    }})

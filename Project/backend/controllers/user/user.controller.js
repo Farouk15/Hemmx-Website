@@ -2,12 +2,15 @@ const { request } = require('express');
 const users  = require('../../models/user/user.model');
 const { email } = require('../../models/user.model');
 const maxAge = 3 * 24 * 60 * 60;
+const hashText = require('../../middleware/hashText');
+const jwt = require('jsonwebtoken');
+const HomeController = require('./home.controller');
 class userController {
     
     static createToken(email){
-    return jwt.sign({ email }, 'hemmx secret token', {
-        expiresIn: maxAge
-    });
+        return jwt.sign({ email }, 'hemmx secret token', {
+            expiresIn: maxAge
+        });
     };
     static log(req, res) {
         res.render('user/login');
@@ -24,19 +27,19 @@ class userController {
                 email: req.body.email,
                 password: hashedPass,
                 regD: d,
-                dob: request.body.dob,
-                pMob: req.body.pMob,
-                sMob: req.body.sMob,
+                dob: req.body.dob,
+                pMob: req.body.parentMobile,
+                sMob: req.body.studentMobile,
                 address: req.body.address,
-                exp: req.body.exp,
-                hSibling: req.body.hSibling,
+                exp: req.body.experience,
+                hSibling: req.body.hasSibling,
                 type: 1,
               };
               
             //Validation
             users.add(user)
                 .then(result=>{
-                    const token = createToken(user.email);
+                    const token = userController.createToken(user.email);
                     res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
                     res.status(201).json({ user: user.email });
                 })
@@ -53,42 +56,41 @@ class userController {
                 error: err.message });
         });
     }
-    async login(req, res) {
+    static login(req, res) {
         let email = req.body.email;
         let password = req.body.password;
-        let loginData = await users.getLoginData(email);
-        console.log(loginData)
-        if (!loginData || !loginData[0] || !loginData[0][0]) {
+        let loginData = users.getLoginData(email);
+        loginData.then(data=>{
+            let hashedPass = data[0].password;
+        
+            hashText.compareDecryptWithEncrypt(password, hashedPass)
+                .then(correct => {
+                    if (correct) {
+                        let token = this.createToken(email);
+                        res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
+                        res.redirect('http://localhost:2005')
+                    } else {
+                        res.status(200).json({
+                            success: false,
+                            msg: "Username or password is incorrect.",
+                        });    
+                    }
+                }).catch(incorrect => {
+                    res.status(200).json({
+                        success: false,
+                        msg: "Username or password is incorrect.",
+                        error: incorrect
+                    });
+                });
+
+        }).catch(err=>{
             res.status(200).json({
                 success: false,
                 msg: "Invalid login data.",
                 error: "Login data not found or in incorrect format."
             });
-            return;
-        }
+        })
     
-        let hashedPass = loginData[0][0].password;
-    
-        hashText.CreateEncryptText(password)
-            .then(hashedPas => {
-                console.log(hashedPas);
-            });
-    
-        console.log("================================");
-    
-        hashText.compareDecryptWithEncrypt(password, hashedPass)
-            .then(correct => {
-                let token = this.createToken(email);
-                res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
-                res.status(200).json({ user: email });
-    
-            }).catch(incorrect => {
-                res.status(200).json({
-                    success: false,
-                    msg: "Username or password is incorrect.",
-                    error: incorrect
-                });
-            });
     }
 }
 

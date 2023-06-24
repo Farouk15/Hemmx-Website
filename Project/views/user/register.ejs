@@ -176,7 +176,7 @@
   <script src="/public/user/assets/js/main.js"></script>
 
   <!-- NodeJS Files -->
-  <script src="/public/user/assets/js/register.js"></script>
+  <!-- <script src="/public/user/assets/js/register.js"></script> -->
 
 </body>
 <script>
@@ -208,7 +208,7 @@
     };
 
     try {
-      const res = await fetch('/register', { 
+      const res = await fetch('/user/register', { 
         method: 'POST', 
         body: JSON.stringify({ name, email, password, dob, parentMobile, studentMobile, address, experience, hasSibling }),
         headers: {'Content-Type': 'application/json'}

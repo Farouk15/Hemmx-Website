@@ -65,7 +65,7 @@
                     <p class="text-center small">Enter your Email & password to login</p>
                   </div>
 
-                  <form class="row g-3 needs-validation">
+                  <form class="row g-3 needs-validation" method="post" action="http://localhost:2005/user/login">
 
                     <div class="col-12">
                       <label for="yourUsername" class="form-label">Email</label>
@@ -77,7 +77,7 @@
 
                     <div class="col-12">
                       <label for="yourPassword" class="form-label">Password</label>
-                      <input type="password" name="passwword" class="form-control" id="passowrd" required>
+                      <input type="password" name="password" class="form-control" id="passowrd" required>
                       <div class="invalid-feedback">Please enter your password!</div>
                     </div>
 
@@ -91,7 +91,7 @@
                       <button class="btn btn-primary w-100" type="submit" id="btn">Login</button>
                     </div>
                     <div class="col-12">
-                      <p class="small mb-0">Don't have account? <a href="register.html">Create an account</a></p>
+                      <p class="small mb-0">Don't have account? <a href="http://localhost:2005/user/register">Create an account</a></p>
                     </div>
                   </form>
 
@@ -99,10 +99,6 @@
               </div>
 
               <div class="credits">
-                <!-- All the links in the footer should remain intact. -->
-                <!-- You can delete the links only if you purchased the pro version. -->
-                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
                 <div class="copyright">
                   &copy; Copyright <strong><span>HEMMX Academy</span></strong>. All Rights Reserved
                 </div>
@@ -134,34 +130,6 @@
   <script src="/public/user/assets/vendor/swiper/swiper-bundle.min.js"></script>
   <!-- Template Main JS File -->
   <script src="/public/user/assets/js/main.js"></script>
-  <script src="/public/user/assets/js/login.js"></script>
 
 </body>
-  <script>
-    const form = document.querySelector('form');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const email = form.email.value;
-      const password = form.password.value;
-
-      try {
-        const res = await fetch('/login', { 
-          method: 'POST', 
-          body: JSON.stringify({ email, password }),
-          headers: {'Content-Type': 'application/json'}
-        });
-        const data = await res.json();
-        console.log(data);
-        if (data.user) {
-          location.assign('/');
-        }
-
-      }
-      catch (err) {
-        console.log(err);
-      }
-    });
-  </script>
 </html>
