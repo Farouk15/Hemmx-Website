@@ -15,8 +15,6 @@ app.use(cors());
 app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
-
-
 // app.get('*', Authorization.checkUser);
 
 app.get('/test',(req,res)=>{res.send('connection is working')});
@@ -43,6 +41,8 @@ const studentRouter = require('./routes/admin/students.route');
 const permissionRouter = require('./routes/admin/permission.route');
 const tracksRouter = require('./routes/admin/tracks.route');
 const promocodesRouter = require('./routes/admin/promo_code.route');
+const applicationsRouter = require('./routes/admin/applications.route');
+
 
 // Define User Routes
 const userViewsRouter = require('./routes/user/userViews.route');
@@ -62,6 +62,8 @@ app.use('/dashboard/students', studentRouter);
 app.use('/dashboard/permissions', permissionRouter);
 app.use('/dashboard/tracks', tracksRouter);
 app.use('/dashboard/promo_code', promocodesRouter);
+app.use('/dashboard/applications', applicationsRouter);
+
 
 app.use('/', userViewsRouter);
 app.use('/user', usersRouter);

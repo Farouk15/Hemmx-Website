@@ -8,7 +8,6 @@ const Student = require("../../models/students.model");
 const Achievement = require("../../models/achievement.model");
 
 class UserViewsController {
-
     static index(req, res) {
         AboutUs.find(1).then(aboutus=>{
             Course.all().then(courses=>{
