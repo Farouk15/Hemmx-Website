@@ -4,7 +4,6 @@ const { email } = require('../../models/user.model');
 const maxAge = 3 * 24 * 60 * 60;
 const hashText = require('../../middleware/hashText');
 const jwt = require('jsonwebtoken');
-const HomeController = require('./home.controller');
 class userController {
     
     static createToken(email){
@@ -12,12 +11,7 @@ class userController {
             expiresIn: maxAge
         });
     };
-    static log(req, res) {
-        res.render('user/login');
-    }
-    static reg(req, res) {
-        res.render('user/register');
-    }
+    
     static register(req, res) {
         let d = new Date
         hashText.CreateEncryptText(req.body.password)
@@ -41,7 +35,7 @@ class userController {
                 .then(result=>{
                     const token = userController.createToken(user.email);
                     res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
-                    res.status(201).json({ user: user.email });
+                    res.redirect('http://localhost:2005')
                 })
                 .catch(err=>{
                     res.status(400).json({success:false,

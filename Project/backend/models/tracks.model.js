@@ -96,21 +96,28 @@ class Track {
         })
     }
 
-    static tracks_courses(id) {
-        return new Promise((resolve, reject) => { 
-            db.table('tracks_courses_relations').
-            join([{
-                table: 'courses',
-                on: 'tracks_courses_relations.course_id = courses.id'
-            },])
-            .withFields(['tracks_courses_relations.course_id', 'courses.course_name', 'courses.image', 'courses.description'])
-            .filter({'tracks_courses_relations.track_id': id})
-            .getAll().then(tracks =>{
-                resolve(tracks);
-            }).catch(err => {
-                reject(err);
-            })
-        })
+    static tracks_courses() {
+        return new Promise((resolve, reject) => {
+            db.table('tracks_courses_relations')
+                .join([
+                    {
+                        table: 'tracks',
+                        on: 'tracks_courses_relations.track_id = tracks.id'
+                    },
+                    {
+                        table: 'courses',
+                        on: 'tracks_courses_relations.course_id = courses.id'
+                    }
+                ])
+                .withFields(['tracks_courses_relations.course_id', 'courses.course_name', 'courses.image', 'courses.description'])
+                .getAll()
+                .then(tracks => {
+                    resolve(tracks);
+                })
+                .catch(err => {
+                    reject(err);
+                });
+        });
     }
 }
 

@@ -1,43 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>HEMMX Academy</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="/public/user/assets/icon/HEMMX-14.png" rel="icon">                                   <!-- ====== Title icon ====== -->
-  <link href="/public/user/assets/img/apple-touch-icon.png" rel="apple-touch-icon">                <!-- ====== DKN icon ======-->
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="/public/user/assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="/public/user/assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="/public/user/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/public/user/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/public/user/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="/public/user/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="/public/user/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS Files -->
-  <link rel="stylesheet" href="/public/user/assets/css/style2.css">
-  <link href="/public/user/assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="/public/user/assets/css/main.css">
-  
-
-
-
-
-
-</head>
-
-<body>
+<%- include('layouts/header'); %>
 
   <main>
     <div class="container">
@@ -65,7 +26,7 @@
                     <p class="text-center small">Enter your personal details to create account</p>
                   </div>
 
-                  <form class="row g-3 needs-validation" novalidate>
+                  <form class="row g-3 needs-validation" method="post" action="http://localhost:2005/user/register" novalidate>
                     <div class="col-12">
                         <label for="RegisterName" class="form-label">Your Name</label>
                         <input type="text" name="name" class="form-control" id="RegisterName" required>
@@ -130,7 +91,7 @@
                     </div>
                 
                     <div class="col-12">
-                        <button class="btn btn-primary w-100" type="button" id="RegisterButton">Create Account</button>
+                        <button class="btn btn-primary w-100" type="submit">Create Account</button>
                     </div>
                 </form>
                 
@@ -139,10 +100,6 @@
               </div>
 
               <div class="credits">
-                <!-- All the links in the footer should remain intact. -->
-                <!-- You can delete the links only if you purchased the pro version. -->
-                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
                 <div class="copyright">
                   &copy; Copyright <strong><span>HEMMX Academy</span></strong>. All Rights Reserved
                 </div>
@@ -162,68 +119,5 @@
   </main><!-- End #main -->
 
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="/public/user/assets/js/jquery.min.js"></script>
-	<script src="/public/user/assets/js/jquery.validate.min.js"></script>
-	<script src="/public/user/assets/js/additional-methods.min.js"></script>
-  <script src="/public/user/assets/js/validation.js"></script>
-  <script src="/public/user/assets/vendor/aos/aos.js"></script>
-  <script src="/public/user/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="/public/user/assets/vendor/purecounter/purecounter.js"></script>
-  <script src="/public/user/assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <!-- Template Main JS File -->
-  <script src="/public/user/assets/js/main.js"></script>
-
-  <!-- NodeJS Files -->
-  <!-- <script src="/public/user/assets/js/register.js"></script> -->
-
-</body>
-<script>
-  let btn = document.getElementById("RegisterButton")
-  btn.addEventListener("click", async (e) => {
-    e.preventDefault()
-    
-    let name = document.getElementById("RegisterName").value;
-    let email = document.getElementById("RegisterEmail").value;
-    let password = document.getElementById("RegisterPassword").value;
-    let dob = document.getElementById("DateOfBirth").value;
-    let parentMobile = document.getElementById("ParentMobile").value;
-    let studentMobile = document.getElementById("StudentMobile").value;
-    let address = document.getElementById("Address").value;
-    let experience = document.getElementById("Experience").value;
-    let hasSibling = document.querySelector('input[name="hasSibling"]:checked').value;
-
-    
-    var data = {
-        name: name,
-        email: email,
-        password: password,
-        dob: dob,
-        parentMobile: parentMobile,
-        studentMobile: studentMobile,
-        address: address,
-        experience: experience,
-        hasSibling: hasSibling
-    };
-
-    try {
-      const res = await fetch('/user/register', { 
-        method: 'POST', 
-        body: JSON.stringify({ name, email, password, dob, parentMobile, studentMobile, address, experience, hasSibling }),
-        headers: {'Content-Type': 'application/json'}
-      });
-      const data = await res.json();
-      console.log(data);
-      if (data.user) {
-        location.assign('/');
-      }
-
-    }
-    catch (err) {
-      console.log(err);
-    }
-
-  })
-</script>
+  <%- include('layouts/footer'); %>
 </html>

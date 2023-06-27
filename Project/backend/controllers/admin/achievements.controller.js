@@ -92,7 +92,7 @@ class AchievementsController {
             data.forEach(elem=>{
                 elem.img = JSON.parse(elem.img)
             })
-            res.send({'results': data})
+            res.send(data)
         });
     }
 }

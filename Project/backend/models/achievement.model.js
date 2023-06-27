@@ -80,8 +80,8 @@ class Achievement {
     static event() {
         return new Promise((resolve, reject) => { 
             db.table('achievements').filter({type: 'event'})
-            .getAll().then(achievements =>{
-                resolve(achievements);
+            .getAll().then(events =>{
+                resolve(events);
             }).catch(err => {
                 reject(err);
             })

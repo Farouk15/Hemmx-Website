@@ -45,7 +45,7 @@ const tracksRouter = require('./routes/admin/tracks.route');
 const promocodesRouter = require('./routes/admin/promo_code.route');
 
 // Define User Routes
-const homeRouter = require('./routes/user/home.route');
+const userViewsRouter = require('./routes/user/userViews.route');
 const usersRouter = require('./routes/user/user.route');
 
 app.use('/dashboard', indexRoutes);
@@ -63,5 +63,5 @@ app.use('/dashboard/permissions', permissionRouter);
 app.use('/dashboard/tracks', tracksRouter);
 app.use('/dashboard/promo_code', promocodesRouter);
 
-app.use('/', homeRouter);
+app.use('/', userViewsRouter);
 app.use('/user', usersRouter);
