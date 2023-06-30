@@ -18,6 +18,10 @@ router.get('/courses', (req,res)=>{
     UserViewsController.courses(req, res);
 })
 
+router.get('/tracks/:id', (req,res)=>{
+    UserViewsController.track_details(req, res);
+})
+
 router.get('/events', (req,res)=>{
     UserViewsController.events(req, res);
 })

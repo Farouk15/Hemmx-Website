@@ -27,15 +27,19 @@
                   </div>
                   <div class="included-courses">
                     <ul>
-                      <h4>Included courses :</h3>
-                      <div id="included-courses-${tracks.results[tloop].ID}">
+                      <h4>Included courses :</h4>
+                        
+                      <div>
+                        <% track.track_courses.forEach(track_course => { %>
+                          <li><i class="bi bi-check-circle"></i><%= track_course.course_name %></li>
+                        <% }); %>
                       </div>
                     </ul>
                   </div>
                 </div>
 
                 <div class="course-content" style="display: block;margin-top: -3%;">
-                  <h3 ><a href='Track details.html?${tracks.results[tloop].ID}'> <%= track.name %> </a></h3>
+                  <h3 ><a href='http://localhost:2005/tracks/<%= track.ID %>'> <%= track.name %> </a></h3>
                   <p class="dis-Overflow"><%= track.description %></p>
                   <div class='d-flex justify-content-between align-items-center trainer trainer2 bottom-section'>
                     <div class='trainer-profile d-flex align-items-center'>

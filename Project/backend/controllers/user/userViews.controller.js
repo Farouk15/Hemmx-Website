@@ -66,9 +66,18 @@ class UserViewsController {
 
     static courses(req, res) {
         Course.all().then(courses=>{
-            Track.tracks_courses().then(tracks=>{
-                console.log(tracks);
-                res.render('user/courses', {courses: courses, tracks: tracks, currentPage: 'courses'});
+            Track.all().then(tracks=>{
+                Track.tracks_courses(tracks).then(track_courses=>{
+                    res.render('user/courses', {courses: courses, tracks: track_courses, currentPage: 'courses'});
+                })
+            })
+        })
+    }
+
+    static track_details(req, res) {
+        Track.find(req.params.id).then(track=>{
+            Track.tracks_courses(track).then(track_courses=>{
+                res.render('user/track_details', {track: track_courses, currentPage: 'track_details'});
             })
         })
     }

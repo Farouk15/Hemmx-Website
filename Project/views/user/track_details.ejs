@@ -1,0 +1,89 @@
+<%- include('layouts/header'); %>
+
+  <main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <div class="breadcrumbs" data-aos="fade-in">
+      <div class="container">
+        <h2>Track Details</h2>
+      </div>
+    </div><!-- End Breadcrumbs -->
+
+    <!-- ======= Cource Details Section ======= -->
+    <section id="course-details" class="course-details">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row">
+          <div class="col-lg-8">
+            <img src="/public/uploads/tracks/<%= track[0].image %>" class="img-fluid">
+            <h3><%= track[0].name %> Track</h3>
+            <p><%= track[0].description %></p>
+          </div>
+          <div class="col-lg-4">
+            <div class="course-info d-flex justify-content-between align-items-center">
+              <h5>Course Fee</h5>
+              <p><%= track[0].price %> EGP</p>
+            </div>
+
+            <div class="course-info d-flex justify-content-between align-items-center">
+              <h5>Available Seats</h5>
+              <p><%= track[0].available_seats %></p>
+            </div>
+
+            <div class="course-info d-flex justify-content-between align-items-center">
+              <h5>Schedule</h5>
+              <p><%= track[0].schedule %></p>
+            </div>
+
+            <div class="course-info d-flex justify-content-between align-items-center">
+              <h5>Duration</h5>
+              <p><%= track[0].duration %></p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Cource Details Section -->
+
+    <!-- ======= Cource Details Tabs Section ======= -->
+    <section id="cource-details-tabs" class="cource-details-tabs">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row">
+          <div class="col-lg-3">
+            <ul class="nav nav-tabs flex-column tabs" id="tab">
+              <% track[0].track_courses.forEach((track_course, j) => { %>
+                <li class="nav-item">
+                  <a class="nav-link <%= j === 0 ? 'active' : '' %>" data-bs-toggle="tab" data-bs-target="#<%= track_course.course_name.replace(/&/g, '').replace(/\s+/g, '-').toLowerCase() %>"><%= track_course.course_name %></a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+          <div class="col-lg-9 mt-4 mt-lg-0">
+            <div class="tab-content" id="tab-content">       
+              <% track[0].track_courses.forEach((track_course, j) => { %>
+                <div class="tab-pane <%= j === 0 ? 'active' : '' %>" id="<%= track_course.course_name.replace(/&/g, '').replace(/\s+/g, '-').toLowerCase() %>">
+                  <div class="row">
+                   <div class="col-lg-8 details order-2 order-lg-1">
+                     <h3><%= track_course.course_name %></h3>
+                     <p><%= track_course.description %></p>
+                   </div>
+                   <div class="col-lg-4 text-center order-1 order-lg-2">
+                     <img src="/public/uploads/courses/<%= track_course.image %>" class="img-fluid">
+                   </div>
+                  </div>
+                </div>
+              <% }) %>       
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Cource Details Tabs Section -->
+
+  </main><!-- End #main -->
+  <%- include('layouts/footer'); %>
+</body>
+
+</html>
