@@ -1,6 +1,5 @@
 const db = require('../database/db');
-
-class Course {
+class AboutUs {
 
     static find(id) {
         return new Promise((resolve, reject) => {
@@ -24,4 +23,4 @@ class Course {
     }
 }
 
-module.exports = Course;
+module.exports = AboutUs;

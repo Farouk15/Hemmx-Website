@@ -1,0 +1,85 @@
+<%- include('../../layouts/header'); %>
+    <div class="page-wrapper">
+      <div class="page-content">       
+        <div class="d-flex justify-content-between align-items-center">
+          <h6 class="mb-0 text-uppercase">applications</h6>
+         
+        </div>
+        <div class="row">
+          <div class="col-xl-12 mx-auto">
+				<hr/>
+				<div class="card">
+					<div class="card-body">
+						<div class="table-responsive">
+							<table id="example2" class="table table-striped table-bordered">
+								<thead>
+									<tr>
+										<th>#</th>
+										<th>Name</th>
+										<th>Email</th>
+										<th>Age</th>
+										<th>Number</th>
+										<th>CV</th>
+										<th>Status</th>
+										<th>Action</th>
+										
+
+									</tr>
+								</thead>
+								<tbody id="tbody">
+									<% let i = 1; %>
+									<% records.forEach(record => { %>
+									<tr>
+										<td><%= i++ %></td>
+										<td><%= record.name %></td>
+										<td><%= record.email %></td>
+										<td><%= record.age %></td>
+										<td><%= record.number %></td>
+										<td>	
+											<a href="" download><%= record.cv %></a>
+										</td>
+										<td><%= record.status %></td>
+
+										<td>
+										<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#updateModal<%= record.id %>">
+											<a href="http://localhost:2005/dashboard/applications/accept?email=<%= record.email %>">Accept</a>
+										</button>
+								
+										<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<%= record.id %>">
+											<a href="http://localhost:2005/dashboard/applications/reject?email=<%= record.email %>">Reject</a>
+										</button>    
+										</td>
+								
+									</tr>
+									<% }); %>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+						</div>
+					</div>
+				</div>
+	</div>
+	<%- include('../../layouts/footer'); %>
+	<script src="/public/admin/assets/js/instructors/validation.js"></script>
+	<script>
+        function previewImage(event, img_container) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const element = img_container;
+                element.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        const input1 = document.querySelector('#inputImage1');
+
+        const img_container1 = document.querySelector('#image');
+        input1.addEventListener('change', (event) => {
+            previewImage(event, img_container1);
+            img_container1.classList.remove('d-none');
+        });
+    </script>
+</body>
+</html>

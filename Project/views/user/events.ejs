@@ -1,0 +1,53 @@
+<%- include('layouts/header'); %>
+
+  <main id="main">
+    <!-- ======= Breadcrumbs ======= -->
+    <div class="breadcrumbs" data-aos="fade-in">
+      <div class="container">
+        <h2>Events</h2>
+        <p>One of our special activities is the robotics workshop events that established in schools & clubs.
+          We believe that “learn by doing” is the most effective way to achieve our learning objectives!
+          We create a special package in 3~4 hours that includes teaching programming & robotics basics then jumping to apply in an exciting competitions!! (Each individual will participate in all activities)</p>
+      </div>
+    </div><!-- End Breadcrumbs -->
+
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+      <div class="container" data-aos="fade-up">
+        <div id="event">
+          <% events.forEach(event => { %>
+            <h1 class="event-header" style="text-align: center;"><%= event.title %></h1>
+            <h4 style="text-align: center;"><%= event.description %></h4>
+            <div id="myCarousel<%= event.id %>" class="carousel slide" style="margin-bottom: 5rem" data-bs-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <% event.img.data.forEach((event_img, j) => { %>
+                        <li data-bs-target="#myCarousel<%= event.id %>" data-bs-slide-to="<%= j %>" class="<%= j === 0 ? 'active' : '' %>"></li>
+                    <% }); %>
+                </ol>
+                <div class="carousel-inner">
+                    <% event.img.data.forEach((event_img, j) => { %>
+                        <div class="carousel-item <%= j === 0 ? 'active' : '' %>">
+                            <img class="w-100" src="/public/uploads/achievements/<%= event_img %>">
+                        </div>
+                    <% }); %>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel<%= event.id %>" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#myCarousel<%= event.id %>" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        <% }); %>
+        </div>
+      </div>
+    </section><!-- End About Section -->
+
+  </main><!-- End #main -->  
+  <%- include('layouts/footer'); %>
+</body>
+
+</html>

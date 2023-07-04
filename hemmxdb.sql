@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 12, 2023 at 07:02 PM
+-- Generation Time: Jun 24, 2023 at 03:49 AM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 8.1.6
 
@@ -433,23 +433,32 @@ INSERT INTO `tracks_courses_relations` (`id`, `course_id`, `track_id`) VALUES
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
-  `username` varchar(40) NOT NULL,
+  `name` varchar(255) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `type` int(5) NOT NULL,
-  `isViewer` int(5) NOT NULL,
-  `status` varchar(10) NOT NULL
+  `regD` varchar(255) NOT NULL,
+  `dob` varchar(255) NOT NULL,
+  `pMob` varchar(255) NOT NULL,
+  `sMob` varchar(255) NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `exp` varchar(255) NOT NULL,
+  `hSibling` varchar(255) NOT NULL,
+  `type` int(5) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `email`, `password`, `type`, `isViewer`, `status`) VALUES
-(1, 'final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', 3, 1, 'active'),
-(2, 'gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', 3, 1, 'active'),
-(3, 'hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', 1, 1, 'active'),
-(4, 'o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', 0, 1, 'active');
+INSERT INTO `users` (`id`, `name`, `email`, `password`, `regD`, `dob`, `pMob`, `sMob`, `address`, `exp`, `hSibling`, `type`) VALUES
+(1, 'final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', '', '', '', '', '', '', '', 3),
+(2, 'gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', '', '', '', '', '', '', '', 3),
+(3, 'hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', '', '', '', '', '', '', '', 1),
+(4, 'o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '', '', '', '', '', '', '', 0),
+(8, 'oo', 'oo@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '2018-5-5', '2008-5-5', '01111111', '0111115', 'home', 'very good', 'yes', 1),
+(9, 'omar', 'omar234@gmail.com', '$2b$10$WAai6g1iDaTruUYtsu/Bo.dvpZ5OynaW3YV6RSuVROrmxORBg1XBK', '2023-06-23 10:17:36.425000', '2004/8/4', '01142011650', '01111333332', 'helwan', 'very good', 'no', 1),
+(13, 'Ahmed Mohamed Abdel Hamied Morsy', 'ahmedmorsi3634@gmail.com', '$2b$10$bPNsa0IBu3Wadv9ohddOOOMFVw4M1VBnPVOhTAWtuTYMyQYRcyqZe', '2023-06-23 21:36:28.871', '2023-06-22', '+201017479880', '01005267279', 'Egypt, Cairo, Ain Helwan Salah El din towers', '3', 'Yes', 1),
+(14, 'Ahmed Mohamed Abdel Hamied Morsy', 'ahmedmorsy3634@gmail.com', '$2b$10$f0ZeKms/m.2Oh2c73UT5iOsT5kVFcfFvfKVxFCgvMEs4xvm4.1Evi', '2023-06-24 03:12:59.648', '2023-06-13', '+201017479880', '01005267279', 'Egypt, Cairo, Ain Helwan Salah El din towers', '4', 'Yes', 1);
 
 --
 -- Indexes for dumped tables
@@ -639,17 +648,11 @@ ALTER TABLE `tracks_courses_relations`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- Constraints for dumped tables
 --
-
---
--- Constraints for table `admin`
---
-ALTER TABLE `admin`
-  ADD CONSTRAINT `admin_user_fk` FOREIGN KEY (`username`) REFERENCES `users` (`username`);
 
 --
 -- Constraints for table `courses`
@@ -657,19 +660,6 @@ ALTER TABLE `admin`
 ALTER TABLE `courses`
   ADD CONSTRAINT `category_fk` FOREIGN KEY (`category_id`) REFERENCES `course_category` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `instructor_fk` FOREIGN KEY (`instructor_id`) REFERENCES `instructors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `tracks`
---
-ALTER TABLE `tracks`
-  ADD CONSTRAINT `instructor_foreign_key` FOREIGN KEY (`instructor_id`) REFERENCES `instructors` (`id`) ON UPDATE CASCADE;
-
---
--- Constraints for table `tracks_courses_relations`
---
-ALTER TABLE `tracks_courses_relations`
-  ADD CONSTRAINT `courses_foreign_course` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`) ON UPDATE CASCADE,
-  ADD CONSTRAINT `track_foreign_key` FOREIGN KEY (`track_id`) REFERENCES `tracks` (`ID`) ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

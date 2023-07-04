@@ -3,7 +3,7 @@ const app = express();
 const Hash = require('./Hash');
 const path = require('path');
 const cors = require('cors');
-const Authorization = require('./middleware/Authorization');
+// const Authorization = require('./middleware/Authorization');
 app.listen(2005);
 
 app.set('views', path.join(__dirname, '../views'));
@@ -15,6 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
+// app.get('*', Authorization.checkUser);
 
 app.get('/test',(req,res)=>{res.send('connection is working')});
 
@@ -40,11 +41,12 @@ const studentRouter = require('./routes/admin/students.route');
 const permissionRouter = require('./routes/admin/permission.route');
 const tracksRouter = require('./routes/admin/tracks.route');
 const promocodesRouter = require('./routes/admin/promo_code.route');
-const indexCoursesRouter = require('./routes/user/courses.route');
-const indexTracksRouter = require('./routes/user/tracks.route');
+const applicationsRouter = require('./routes/admin/applications.route');
+
 
 // Define User Routes
-const homeRouter = require('./routes/user/home.route');
+const userViewsRouter = require('./routes/user/userViews.route');
+const usersRouter = require('./routes/user/user.route');
 
 app.use('/dashboard', indexRoutes);
 app.use('/dashboard/courses', coursesRoutes);
@@ -60,7 +62,8 @@ app.use('/dashboard/students', studentRouter);
 app.use('/dashboard/permissions', permissionRouter);
 app.use('/dashboard/tracks', tracksRouter);
 app.use('/dashboard/promo_code', promocodesRouter);
+app.use('/dashboard/applications', applicationsRouter);
 
-app.use('/', homeRouter);
-app.use('/courses', indexCoursesRouter);
-app.use('/tracks', indexTracksRouter);
+
+app.use('/', userViewsRouter);
+app.use('/user', usersRouter);

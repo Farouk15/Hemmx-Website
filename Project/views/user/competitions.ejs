@@ -1,0 +1,54 @@
+<%- include('layouts/header'); %>
+
+  <main id="main">
+    <!-- ======= Breadcrumbs ======= -->
+    <div class="breadcrumbs" data-aos="fade-in">
+      <div class="container">
+        <h2>Competition</h2>
+        <p>We participated in many tournaments, giving our students the opportunity to compete, teach and learn from their peers at the level of the country and the world.
+          Competition is a great way for motivation and fast learning. Competitions build important interpersonal skills that prepare students for the workplace later in life. It also helps them succeed socially and academically in school.</p>
+      </div>
+    </div><!-- End Breadcrumbs -->
+
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+      <div class="container" data-aos="fade-up">
+        <div id="comp">
+          <% competitions.forEach(competition => { %>
+            <h1 class="competition-header" style="text-align: center;"><%= competition.title %></h1>
+            <h4 style="text-align: center;"><%= competition.description %></h4>
+            <div id="myCarousel<%= competition.id %>" class="carousel slide" style="margin-bottom: 5rem" data-bs-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <% competition.img.data.forEach((competition_img, j) => { %>
+                        <li data-bs-target="#myCarousel<%= competition.id %>" data-bs-slide-to="<%= j %>" class="<%= j === 0 ? 'active' : '' %>"></li>
+                    <% }); %>
+                </ol>
+                <div class="carousel-inner">
+                    <% competition.img.data.forEach((competition_img, j) => { %>
+                        <div class="carousel-item <%= j === 0 ? 'active' : '' %>">
+                            <img class="w-100" src="/public/uploads/achievements/<%= competition_img %>">
+                        </div>
+                    <% }); %>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel<%= competition.id %>" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#myCarousel<%= competition.id %>" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        <% }); %>
+          
+
+
+        </div>
+      </div>
+    </section><!-- End About Section -->
+  <%- include('layouts/footer'); %>
+  
+</body>
+
+</html>

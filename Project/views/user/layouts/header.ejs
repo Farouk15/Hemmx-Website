@@ -48,19 +48,18 @@
   <header id="header" class="fixed-top">
     <div class="container d-flex align-items-center">
 
-      <h1 class="logo me-auto"><a href="index.html" class="page-theme-1-1" style="color: rgb(0, 142, 211);"><img src="/public/user/assets/icon/HEMMX-14.png" alt="HEMMX icon"> HEMMX Academy</a></h1>
+      <h1 class="logo me-auto"><a href="http://localhost:2005" class="page-theme-1-1" style="color: rgb(0, 142, 211);"><img src="/public/user/assets/icon/HEMMX-14.png" alt="HEMMX icon"> HEMMX Academy</a></h1>
 
       <nav id="navbar" class="navbar order-last order-lg-0">
         <ul>
-          <li><a class="active" href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="http://localhost:2005/courses">Courses</a></li>
-          <li><a href="trainers.html">Instructors</a></li>
-          <li><a href="event.html">Events</a></li>
-          <li><a href="competition.html">Competition</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <!-- <li><a href="login.html">login</a></li> -->
-        </ul>
+          <li><a class="<%= currentPage === 'home' ? 'active' : '' %>" href="http://localhost:2005">Home</a></li>
+          <li><a class="<%= currentPage === 'about' ? 'active' : '' %>" href="http://localhost:2005/about">About</a></li>
+          <li><a class="<%= currentPage === 'courses' ? 'active' : '' %>" href="http://localhost:2005/courses">Courses</a></li>
+          <li><a class="<%= currentPage === 'instructors' ? 'active' : '' %>" href="http://localhost:2005/instructors">Instructors</a></li>
+          <li><a class="<%= currentPage === 'events' ? 'active' : '' %>" href="http://localhost:2005/events">Events</a></li>
+          <li><a class="<%= currentPage === 'competitions' ? 'active' : '' %>" href="http://localhost:2005/competitions">Competition</a></li>
+          <li><a class="<%= currentPage === 'contact' ? 'active' : '' %>" href="http://localhost:2005/contact">Contact</a></li>
+      </ul>      
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
 

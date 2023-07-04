@@ -5,7 +5,7 @@
     <div class="container position-relative" data-aos="zoom-in" data-aos-delay="100">
       <h1>An Eye<br>To The Future</h1>
       <h2 class="typewriter">We are team of talented Developers here to make you PERFECT</h2>
-      <a href="courses.html" class="btn-get-started">Our Course</a>
+      <a href="http://localhost:2005/courses" class="btn-get-started">Our Course</a>
     </div>
   </section><!-- End Hero -->
 
@@ -17,10 +17,10 @@
 
           <div class="row">
             <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-delay="100">
-              <img src="" class="img-fluid" alt="" style="height: 34em;" id="image">
+              <img src="/public/uploads/about_us/<%= aboutus[0].image %>"  class="img-fluid" alt="" style="height: 34em;" id="image">
             </div>
             <div class="col-lg-6 pt-4 pt-lg-0 order-2 order-lg-1 content" id="aboutus">
-  
+              <%= aboutus[0].description %>
             </div>
           </div>
 
@@ -40,9 +40,36 @@
             </div>
     
             <div class="row" data-aos="zoom-in" data-aos-delay="100" id="new-course-section">
-    
-              <!-- <script src="main/New-courses.js"></script> -->
-    
+              <% courses.forEach(course => { %>
+                  <div class='col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0'>
+                      <div class='course-item'>
+                        <img style="width:100%; height:400px" src="/public/uploads/courses/<%= course.image %>" alt='...'>
+                        <div class='course-content'>
+                          <div class='d-flex justify-content-between align-items-center mb-3'>
+                          <h4><%= course.category_name %></h4>
+                          <p class='price'> <%= course.price %> EGP</p>
+                          </div>
+                      
+                          <h3><a href='course-details.html'><%= course.course_name %></a></h3>
+                          <p><%= course.description %></p>
+                          <div class="d-flex justify-content-between">
+                              <p class="fw-bold">Sessions: <%= course.sessions %></p>
+                              <p class="fw-bold">Hours: <%= course.hours %></p>
+                          </div>
+                          <div class='trainer d-flex justify-content-between align-items-center'>
+                          <div class='trainer-profile d-flex align-items-center'>
+                          <span><%= course.name %></span>
+                          </div>
+                          <div class='trainer-rank d-flex align-items-center'>
+                          <i class='bx bx-user'></i>&nbsp;<!--${courses.results[card_array[i]].users}-->
+                          &nbsp;&nbsp;
+                          <i class='bx bx-heart'></i>&nbsp;<!--${courses.results[card_array[i]].likes}--> 
+                          </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              <% }); %>
             </div>
           </div>
         </section>
@@ -60,14 +87,30 @@
                   </div>
                 </div>
               </div>
-              <div class="row" id="latest-news" data-aos="zoom-in" data-aos-delay="100">
-                
+              <div class="row" data-aos="zoom-in" data-aos-delay="100">
+                <% news.forEach(newsItem => { %>
+                  <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
+                    <div class='member'>
+                      <img src='/public/uploads/news/<%= newsItem.image %>' class='img-fluid' alt=''>
+                      <div class='member-content'>
+                        <div style="padding-bottom:20px;" class="container">
+                          <h4 class="news_style"><strong><%= newsItem.title %></strong></h4> 
+                          <p class="disc_style"><%= newsItem.description %></p>
+                          <% const date = newsItem.date; %>
+                          <% const year = date.getFullYear(); %>
+                          <% const month = date.getMonth() + 1; %>
+                          <% const day = date.getDate(); %>
+                          <span class="date"><%= `${year}/${month}/${day}` %></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% }); %>                                        
               </div>
             </div>
           </div>
         </div>
       </div><!-- End Blog Section -->
-
 
       <!-- ======= Instructors Section ======= -->
       
@@ -81,23 +124,26 @@
             </div>
     
             <div class="row" data-aos="zoom-in" data-aos-delay="100" id="new-instractor-section">
-    
-              <!-- <script src="main/New-courses.js"></script> -->
+              <% instructors.forEach(instructor => { %>
+                <div class='col-lg-4 col-md-6 d-flex align-items-stretch'>
+                  <div class='member'>
+                    <img style="width:100%; height:400px" src='/public/uploads/instructors/<%= instructor.image %>' class='img-fluid' alt=''>
+                    <div class='container py-3 member-content'>
+                      <h4 style="text-align: center"><strong><%= instructor.name %></strong></h4>
+                      <p class="text-center"><%= instructor.specialize %></p>
+                      <span><%= instructor.details %></span>
+                    </div>
+                  </div>
+                </div>
+                <% }); %>
     
             </div>
           </div>
         </section>
       </div>
-            <!-- End static part -->
-            <!-- Dynamic part -->
-            <!-- <div id="dynamic-instructors"> -->
 
-              <!-- Eng Ahmed Morsi -->
-              
-      <!-- End instructors Section -->
-      
       <!-- ======= Best Students Section ======= -->
-      <div id="BSS-disable-div">
+      <!-- <div id="BSS-disable-div">
         <section id="trainers" class="trainers">
           <div class="container" data-aos="fade-up">
             <div class="section-title">
@@ -105,11 +151,12 @@
               <p>Best Students</p>
             </div>
             <div class="row" data-aos="zoom-in" data-aos-delay="100" id="best-students-section">
-              <!-- <script src="main/Best-students.js"></script> -->
+              
+              
             </div>
           </div>
-        </section><!-- End Best Students Section -->
-      </div>
+        </section>
+      </div> -->
 
 <!-- ======= Review Section ======= -->
       <div>
@@ -119,7 +166,26 @@
               <h2>Some</h2>
               <p>Reviews</p>
             </div>
-              <div class="row" id="reviewDiv">  
+              <div class="row" id="reviewDiv">
+              <% messages.forEach(message => { %>
+
+                <div class="col-sm-12 col-md-4">     
+                  <div class="card">                   
+                    <div class="card-info">
+                      <div class="name">
+                        <p><%= message.name %></p> 
+                      </div>               
+                      <hr>
+                      <div class="content">
+                        <p>
+                          <b>Review:</b> 
+                          <%= message.message %>
+                        </p>
+                      </div>
+                    </div>
+                  </div>    
+                </div>
+                <% }); %>
 
               </div>
           </div>
@@ -170,26 +236,24 @@
           <div class="col-lg-8 mt-5 mt-lg-0">
 
             <form class="row g-3" id="form" action="http://localhost:2005/dashboard/message/store" method="POST">
-                              <div class="mb-3">
-                                  <label class="form-label">Name</label>
-                                  <input name="name" type="text" class="form-control">
-                              </div>
-                              <div class="mb-3">
-                                <label class="form-label">E-mail</label>
-                                <input name="email" type="text" class="form-control">
-                              </div>
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input name="name" type="text" class="form-control">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">E-mail</label>
+                  <input name="email" type="text" class="form-control">
+                </div>
 
-                            <div class="mb-3">
-                            <label class="form-label">Message</label>
-                            <textarea rows="4" class="form-control" name="message"></textarea>
-                            </div>
+                <div class="mb-3">
+                  <label class="form-label">Message</label>
+                  <textarea rows="4" class="form-control" name="message"></textarea>
+                </div>
 
-                            <div class="col-12">
-                              <button type="submit" class="btn btn-primary btn-callup px-5">Send Message</button>
-                          </div>
-                          </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-callup px-5">Send Message</button>
+                  </div>
             </form>
-
           </div>
 
           <div data-aos="fade-up">
@@ -208,8 +272,6 @@
 
   </main><!-- End #main -->
   <%- include('layouts/footer'); %>
-  <!--نصر ده الفايل اللي هتشوف مين اللي واخد آي دي وبدل ما تعمل فور هناك هتعملها هنا وفي الآخر أصلا شيل الربط بتاع الفايل ده -->
-  <script src="/public/user/assets/js/index.js"></script>
-  <script src="/public/user/assets/js/about.js"></script>
+  <!-- <script src="/public/user/assets/js/index.js"></script> -->
 </body>
 </html>

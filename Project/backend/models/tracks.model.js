@@ -1,4 +1,5 @@
 const db = require('../database/db');
+const Course = require('./course.model');
 
 class Track {
 
@@ -96,21 +97,41 @@ class Track {
         })
     }
 
-    static tracks_courses(id) {
-        return new Promise((resolve, reject) => { 
-            db.table('tracks_courses_relations').
-            join([{
-                table: 'courses',
-                on: 'tracks_courses_relations.course_id = courses.id'
-            },])
-            .withFields(['tracks_courses_relations.course_id', 'courses.course_name', 'courses.image', 'courses.description'])
-            .filter({'tracks_courses_relations.track_id': id})
-            .getAll().then(tracks =>{
-                resolve(tracks);
-            }).catch(err => {
-                reject(err);
-            })
-        })
+    static tracks_courses(tracks) {
+        return new Promise((resolve, reject) => {
+            const promises = [];
+        
+            tracks.forEach(track => {
+                const trackPromise = db
+                    .table('tracks_courses_relations')
+                    .filter({ track_id: track.ID })
+                    .getAll()
+                    .then(courses => {
+                        const track_courses = [];
+        
+                        const coursePromises = courses.map(course => {
+                            return Course.find(course.course_id).then(results => {
+                                track_courses.push(results[0]);
+                            });
+                        });
+        
+                        return Promise.all(coursePromises)
+                            .then(() => {
+                                track.track_courses = track_courses;
+                            });
+                    });
+        
+                promises.push(trackPromise);
+            });
+        
+            Promise.all(promises)
+                .then(() => {
+                    resolve(tracks);
+                })
+                .catch(err => {
+                    reject(err);
+                });
+        });        
     }
 }
 
