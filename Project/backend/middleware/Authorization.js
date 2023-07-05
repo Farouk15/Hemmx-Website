@@ -45,23 +45,22 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/user/user.model');
 
 const requireAuth = (req, res, next) => {
-    const token = req.cookies.jwt;
-  
-    // check json web token exists & is verified
-    if (token) {
-      jwt.verify(token, 'hemmx secret token', (err, decodedToken) => {
-        if (err) {
-          console.log(err.message);
-          res.redirect('/login');
-        } else {
-          console.log(decodedToken);
-          next();
-        }
-      });
+  const token = req.cookies.jwt;
+
+  if (!token) {
+    return res.redirect('/login');
+  } else {
+  jwt.verify(token, 'hemmx secret token', (err, decodedToken) => {
+    if (decodedToken[0] == undefined) {
+      return res.redirect('/login');
     } else {
-      res.redirect('/login');
+      console.log("decoded token = "+decodedToken[0]);
+      next();
     }
-  };
+  });
+}
+};
+
   
   // check current user
   const checkUser = (req, res, next) => {
@@ -70,14 +69,25 @@ const requireAuth = (req, res, next) => {
       jwt.verify(token, 'hemmx secret token', async (err, decodedToken) => {
         if (err) {
           res.locals.user = null;
-          next();
+          return res.redirect('/login')
         } else {
           let user = await User.find(decodedToken.email);
-          res.locals.user = user;
-          next();
+          let type = await User.find(decodedToken.email);
+          console.log("user : "+user[0].id)
+          console.log("user : "+user[0].email)
+          console.log("type : "+type[0].type)
+          if(type[0].type == 2){
+            res.locals.user = user;
+            next();
+          }
+          else{
+            res.locals.user = null;
+            return res.redirect('/')
+          }
         }
       });
-    } else {
+    } else if (!token){
+      res.redirect('/login')
       res.locals.user = null;
       next();
     }

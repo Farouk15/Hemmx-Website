@@ -35,6 +35,7 @@ class userController {
                 .then(result=>{
                     const token = userController.createToken(user.email);
                     res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
+                    res.render('user/about', {data: email})
                     res.redirect('http://localhost:2005')
                 })
                 .catch(err=>{

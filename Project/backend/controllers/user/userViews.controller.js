@@ -6,6 +6,9 @@ const New = require("../../models/latest_news.model");
 const Message = require("../../models/messages.model");
 const Student = require("../../models/students.model");
 const Achievement = require("../../models/achievement.model");
+const users  = require('../../models/user/user.model');
+const jwt = require('jsonwebtoken');
+
 
 class UserViewsController {
     static index(req, res) {
@@ -23,17 +26,28 @@ class UserViewsController {
     }
 
     static login(req, res) {
-        res.render('user/login');
+        res.render('user/login', {currentPage: "login"});
     }
 
     static register(req, res) {
-        res.render('user/register');
+        res.render('user/register', {currentPage: "register"});
     }
 
     static about(req, res) {
-        AboutUs.find(1).then(aboutus=>{
-            res.render('user/about', {aboutus: aboutus, currentPage: 'about'});
-        })
+        const token = req.cookies.jwt;
+        jwt.verify(token, 'hemmx secret token', (err, decodedToken) => {
+            if (err) {
+              console.log(err.message);
+              return res.redirect('user/login');
+            } else {
+                AboutUs.find(1).then(aboutus=>{
+                    users.find(decodedToken.email).then(data=>{
+                        res.render('user/about', {aboutus: aboutus, currentPage: 'about', data: data});
+                    })
+                })
+            }
+        });
+        
     }
 
     static contact(req, res) {

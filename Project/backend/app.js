@@ -3,6 +3,8 @@ const app = express();
 const Hash = require('./Hash');
 const path = require('path');
 const cors = require('cors');
+const Authorization = require('./middleware/Authorization');
+const cookieParser = require('cookie-parser')
 // const Authorization = require('./middleware/Authorization');
 app.listen(2005);
 
@@ -15,7 +17,14 @@ app.use(cors());
 app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
-// app.get('*', Authorization.checkUser);
+
+app.use(cookieParser())
+
+app.get('/', Authorization.requireAuth);
+app.get('/dashboard', Authorization.requireAuth);
+
+app.get('/dashboard', Authorization.checkUser);
+app.get('/', Authorization.checkUser);
 
 app.get('/test',(req,res)=>{res.send('connection is working')});
 
