@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 24, 2023 at 03:49 AM
+-- Generation Time: Jul 07, 2023 at 09:51 PM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 8.1.6
 
@@ -83,23 +83,6 @@ INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
 (8, 'FIRST LEGO LEAGUE', 'FIRST LEGO League guides youth through STEM learning and exploration at an early age. From Discover, to Explore, and then to Challenge, students will understand the basics of STEM and apply their skills in an exciting competition while building habits of learning, confidence, and teamwork skills along the way.', '{\"data\":[\"120e55b0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120e7cc0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120e7cc1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ea3d0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ecae0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"120ecae1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
 (9, 'MINESWEEPER', 'Minesweepers is an international robotic competition on humanitarian demining that aims at motivating researchers and developers to work on innovative solutions for this serious problem.\r\n', '{\"data\":[\"1faf1ab0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf41c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf41c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf68d0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf68d1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"1faf8fe0-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition'),
 (10, 'VEX', 'All students are natural scientists and engineers. They love to question, tinker, experiment and play. VEX competitions foster these skills and capitalize on the motivational effects of competitions and robotics to help all students create an identity as a STEM learner. VEX competitions are also a great way to expose students to valuable soft skills like communication, collaboration and time-management in a fun and authentic way. The VEX Robotics competition prepares students to become future in', '{\"data\":[\"2f4bafb0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c1-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bd6c2-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd0-a6ee-11ed-8440-d78fd8ab0fbd.webp\",\"2f4bfdd1-a6ee-11ed-8440-d78fd8ab0fbd.webp\"]}', 'competition');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `admin`
---
-
-CREATE TABLE `admin` (
-  `username` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `admin`
---
-
-INSERT INTO `admin` (`username`) VALUES
-('hemmx');
 
 -- --------------------------------------------------------
 
@@ -420,7 +403,7 @@ INSERT INTO `tracks_courses_relations` (`id`, `course_id`, `track_id`) VALUES
 (27, 123, 1),
 (28, 1, 5),
 (29, 2, 5),
-(30, 3, 5),
+(30, 3, 6),
 (31, 120, 5),
 (32, 124, 2),
 (33, 125, 2);
@@ -442,7 +425,7 @@ CREATE TABLE `users` (
   `sMob` varchar(255) NOT NULL,
   `address` varchar(255) NOT NULL,
   `exp` varchar(255) NOT NULL,
-  `hSibling` varchar(255) NOT NULL,
+  `hSibling` tinyint(1) NOT NULL,
   `type` int(5) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -451,14 +434,14 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password`, `regD`, `dob`, `pMob`, `sMob`, `address`, `exp`, `hSibling`, `type`) VALUES
-(1, 'final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', '', '', '', '', '', '', '', 3),
-(2, 'gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', '', '', '', '', '', '', '', 3),
-(3, 'hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', '', '', '', '', '', '', '', 1),
-(4, 'o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '', '', '', '', '', '', '', 0),
-(8, 'oo', 'oo@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '2018-5-5', '2008-5-5', '01111111', '0111115', 'home', 'very good', 'yes', 1),
-(9, 'omar', 'omar234@gmail.com', '$2b$10$WAai6g1iDaTruUYtsu/Bo.dvpZ5OynaW3YV6RSuVROrmxORBg1XBK', '2023-06-23 10:17:36.425000', '2004/8/4', '01142011650', '01111333332', 'helwan', 'very good', 'no', 1),
-(13, 'Ahmed Mohamed Abdel Hamied Morsy', 'ahmedmorsi3634@gmail.com', '$2b$10$bPNsa0IBu3Wadv9ohddOOOMFVw4M1VBnPVOhTAWtuTYMyQYRcyqZe', '2023-06-23 21:36:28.871', '2023-06-22', '+201017479880', '01005267279', 'Egypt, Cairo, Ain Helwan Salah El din towers', '3', 'Yes', 1),
-(14, 'Ahmed Mohamed Abdel Hamied Morsy', 'ahmedmorsy3634@gmail.com', '$2b$10$f0ZeKms/m.2Oh2c73UT5iOsT5kVFcfFvfKVxFCgvMEs4xvm4.1Evi', '2023-06-24 03:12:59.648', '2023-06-13', '+201017479880', '01005267279', 'Egypt, Cairo, Ain Helwan Salah El din towers', '4', 'Yes', 1);
+(1, 'final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', '', '', '', '', '', '', 0, 3),
+(2, 'gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', '', '', '', '', '', '', 0, 3),
+(3, 'hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', '', '', '', '', '', '', 0, 1),
+(4, 'o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '', '', '', '', '', '', 0, 0),
+(8, 'oo', 'oo@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '2018-5-5', '2008-5-5', '01111111', '0111115', 'home', 'very good', 0, 1),
+(9, 'omar', 'omar234@gmail.com', '$2b$10$WAai6g1iDaTruUYtsu/Bo.dvpZ5OynaW3YV6RSuVROrmxORBg1XBK', '2023-06-23 10:17:36.425000', '2004/8/4', '01142011650', '01111333332', 'helwan', 'very good', 0, 1),
+(20, 'Mohamed', 'mohamed@gmail.com', '$2b$10$54waufd6tFPM2rfSPnF3C.tsRUvoeTvUfBTaomJxIvnuAh3vBQAGe', '2023-07-07 21:18:59.435', '2023-07-04', '01017479880', '01017479880', 'Salah El dien towers', 'no', 0, 1),
+(21, 'Ahmed Morsy', 'ahmedmorsy9875@gmail.com', '$2b$10$mHrJs/B4FOUP33VO4wft3uUwaGIi9or7D/uSZQzk/BrRi8ng.WlDm', '2023-07-07 21:48:50.642', '2023-06-29', '01017479880', '01005267279', 'Salah El dien towers', 'no', 0, 1);
 
 --
 -- Indexes for dumped tables
@@ -482,12 +465,6 @@ ALTER TABLE `account`
 --
 ALTER TABLE `achievements`
   ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `admin`
---
-ALTER TABLE `admin`
-  ADD UNIQUE KEY `username` (`username`);
 
 --
 -- Indexes for table `branches`
@@ -648,7 +625,7 @@ ALTER TABLE `tracks_courses_relations`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- Constraints for dumped tables

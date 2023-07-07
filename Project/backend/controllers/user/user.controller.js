@@ -4,6 +4,7 @@ const { email } = require('../../models/user.model');
 const maxAge = 3 * 24 * 60 * 60;
 const hashText = require('../../middleware/hashText');
 const jwt = require('jsonwebtoken');
+const Users = require('../../models/user/user.model');
 class userController {
     
     static createToken(email){
@@ -86,6 +87,35 @@ class userController {
             });
         })
     
+    }
+
+    static update(req, res) {
+        let d = new Date
+        hashText.CreateEncryptText(req.body.password)
+        .then(hashedPass=>{
+            let user = {
+                id: req.body.id,
+                name: req.body.name,
+                email: req.body.email,
+                password: hashedPass,
+                regD: d,
+                dob: req.body.dob,
+                pMob: req.body.parentMobile,
+                sMob: req.body.studentMobile,
+                address: req.body.address,
+                exp: req.body.experience,
+                hSibling: req.body.hasSibling,
+                type: 1,
+            };
+            Users.update(user).then(data=>{
+                res.redirect('http://localhost:2005');
+            });
+        })
+    }
+
+    static logout(req, res) {
+        res.clearCookie('jwt');
+        res.redirect('/login');
     }
 }
 

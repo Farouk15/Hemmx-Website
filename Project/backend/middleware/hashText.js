@@ -16,9 +16,6 @@ class textCrypt{
         return new Promise((resolve, reject)=>{
             bcrypt.compare(plainText,hashText)
                 .then(same=>{
-                    console.log(plainText);
-                    console.log(hashText);
-                    console.log(same);
                     if(same)
                         resolve(true);
                     else

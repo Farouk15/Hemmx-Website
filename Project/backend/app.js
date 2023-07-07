@@ -20,11 +20,8 @@ app.use(express.urlencoded({extended:true}));
 
 app.use(cookieParser())
 
-app.get('/', Authorization.requireAuth);
-app.get('/dashboard', Authorization.requireAuth);
-
-app.get('/dashboard', Authorization.checkUser);
-app.get('/', Authorization.checkUser);
+app.use('/', Authorization.isLoggedIn);
+app.use('/dashboard', Authorization.isLoggedIn);
 
 app.get('/test',(req,res)=>{res.send('connection is working')});
 

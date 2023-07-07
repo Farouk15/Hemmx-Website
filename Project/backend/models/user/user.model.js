@@ -22,8 +22,6 @@ class Users{
                 reject(err);
             })
         })
-        // const query = "SELECT * FROM `users` WHERE `email`=?"
-        // return db.runquery(query,[email]);
     }
     static getLoginData(email){
         return new Promise((resolve, reject) => {
@@ -33,12 +31,21 @@ class Users{
                 reject(err);
             })
         })
-        // const query = "SELECT `password` FROM `users` WHERE `email`=? ";
-        // return db.runquery(query,[email]);
     }
     static add(user){
         return new Promise((resolve, reject) => {
             db.table('users').insert(user).then(result=>{
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+    }
+
+    static update(data){
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({id: data.id}).update(data)
+            .then(result => {
                 resolve(result);
             }).catch(err => {
                 reject(err);

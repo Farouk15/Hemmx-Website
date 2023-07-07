@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
+  <link href="/public/user/assets/vendor/sweetalert/css/sweetalert2.min.css" rel="stylesheet">
   <link href="/public/user/assets/vendor/animate.css/animate.min.css" rel="stylesheet">
   <link href="/public/user/assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="/public/user/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -24,7 +25,7 @@
   <link href="/public/user/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
   <link href="/public/user/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
   <link href="/public/user/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
+	<script src="/public/user/assets/vendor/sweetalert/js/sweetalert2.all.min.js"></script>
   <!-- Main CSS Files -->
   <link rel="stylesheet" href="/public/user/assets/css/style2.css">
   <link href="/public/user/assets/css/style.css" rel="stylesheet">
@@ -59,6 +60,22 @@
           <li><a class="<%= currentPage === 'events' ? 'active' : '' %>" href="http://localhost:2005/events">Events</a></li>
           <li><a class="<%= currentPage === 'competitions' ? 'active' : '' %>" href="http://localhost:2005/competitions">Competition</a></li>
           <li><a class="<%= currentPage === 'contact' ? 'active' : '' %>" href="http://localhost:2005/contact">Contact</a></li>
+          <% if (!isLoggedIn) { %>
+            <li>
+              <a class="<%= currentPage === 'contact' ? 'active' : '' %> btn btn-primary py-2 px-1 ms-3 btn-rounded" href="http://localhost:2005/login">
+                Login <i class='bx bx-right-arrow-alt fs-4'></i>
+              </a>
+            </li>
+          <% } %>
+          <% if (isLoggedIn) { %>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Hi, <%= user[0].name %></a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="http://localhost:2005/profile">Your Profile</a></li>
+                <li><a class="dropdown-item" href="http://localhost:2005/user/logout">Logout</a></li>
+              </ul>
+            </li>
+          <% } %>
       </ul>      
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
