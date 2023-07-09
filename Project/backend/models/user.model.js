@@ -1,59 +1,68 @@
-const db = require('../db/db');
-const admin = require('./admin.model');
+const db = require('../../database/db');
 
 class Users{
-    constructor(username, password, email){
-        this.username = username;
-        this.password= password;
+    constructor(name, email, password, regD	, dob, pMob, sMob, address,	exp	,hSibling, type){
+        this.name = name;
         this.email = email;
+        this.password = password;
+        this.regD = regD;
+        this.dob = dob;
+        this.pMob = pMob;
+        this.sMob = sMob;
+        this.address = address;
+        this.exp = exp;
+        this.hSibling = hSibling;
+        this.type = type;
     }
-    isAdmin(admin){
-        if(admin==undefined)
-            return this.isAdmin;
-        else
-            this.isAdmin = admin;
+    static find(email){
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({email: [email]}).getAll().then(user=>{
+                resolve(user);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
-    isViewer(viewer){
-        if(viewer==undefined)
-            return this.isViewer;
-        else
-            this.isViewer = viewer;
+    static getLoginData(email){
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({email: [email], isConfirmed: 1}).getAll().then(user=>{
+                resolve(user);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
-    async getAllUsers(){
-        const query = "SELECT `username`,`email`,`isAdmin`,`isViewer`,`Status`  FROM `users`"
-        return db.runquery(query,[]);
+    static add(user){
+        return new Promise((resolve, reject) => {
+            db.table('users').insert(user).then(result=>{
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
-    async find(username){
-        const query = "SELECT  `username`, `email`,`isAdmin`,`isViewer`  FROM `users` WHERE `username`=?"
-        return db.runquery(query,[username]);
+
+    static update(data){
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({id: data.id}).update(data)
+            .then(result => {
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
-    async getLoginData(username){
-        const query = "SELECT `password`,`email`,`status` FROM `users` WHERE `username`=? ";
-        return db.runquery(query,[username]);
-    }
-    async add(user){
-        const query = "INSERT INTO `users` (`username`, `email`, `password`, `isAdmin`,`isViewer`, `status`)"
-                    +" VALUES (?, ?, ?, ?, ?, ?);"
-        return db.runquery(query,user);
-    }
-    async blockUser(username, status){
-        const query= "UPDATE `users` SET `status`=? WHERE `username`=?";
-        return db.runquery(query,[status,username]);
-    }
-    async updatePass(username, password){
-        const query= "UPDATE `users` SET `password`=? WHERE `username`=?";
-        return db.runquery(query,[password,username]);
-    }
-    async changeRoles(username, isAdmin, isStudent){
-        admin.roleChanged(username, isAdmin);
-        student.roleChanged(username, isStudent);
-        const query= "UPDATE `users` SET `isAdmin`=?, `isViewer`=? WHERE `username`=?";
-        return db.runquery(query,[isAdmin,isStudent, username]);
-    }
-    async deleteUser(username){
-        const query= "DELETE FROM `users` WHERE `username`=?";
-        return db.runquery(query,[username]);
+
+    static confirm(email) {
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({email: email}).update({ isConfirmed: 1 })
+            .then(result => {
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
 }
 
-module.exports = new Users;
+module.exports = Users;
