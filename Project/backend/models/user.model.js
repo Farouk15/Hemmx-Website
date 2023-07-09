@@ -1,4 +1,4 @@
-const db = require('../../database/db');
+const db = require('../database/db');
 
 class Users{
     constructor(name, email, password, regD	, dob, pMob, sMob, address,	exp	,hSibling, type){
