@@ -34,4 +34,12 @@ router.get('/count',(req,res)=>{
     applicationsController.count(req, res);
 });
 
+router.get('/accept',(req,res)=>{
+    applicationsController.accept(req, res);
+});
+
+router.get('/reject',(req,res)=>{
+    applicationsController.reject(req, res);
+});
+
 module.exports = router;

@@ -52,6 +52,17 @@ class Users{
             })
         })
     }
+
+    static confirm(email) {
+        return new Promise((resolve, reject) => {
+            db.table('users').filter({email: email}).update({ isConfirmed: 1 })
+            .then(result => {
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+    }
 }
 
 module.exports = Users;

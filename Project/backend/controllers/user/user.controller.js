@@ -1,4 +1,5 @@
 const { request } = require('express');
+const nodemailer = require('nodemailer');
 const users  = require('../../models/user/user.model');
 const { email } = require('../../models/user.model');
 const maxAge = 3 * 24 * 60 * 60;
@@ -36,8 +37,35 @@ class userController {
                 .then(result=>{
                     const token = userController.createToken(user.email);
                     res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
-                    res.render('user/about', {data: email})
-                    res.redirect('http://localhost:2005')
+                    // res.render('user/about', {data: email})
+                    res.redirect('http://localhost:2005/');
+                    const transport = nodemailer.createTransport({
+                        service:"Gmail",
+                        auth: {
+                            user:"omarabbas2005@gmail.com",
+                            pass:"mozcpsmisulmutui"
+                        },
+                        tls: {
+                            rejectUnauthorized: false
+                        }
+                    })
+            
+                    const message = {
+                        from:'omarabbas2005@gmail.com',
+                        to: req.body.email,
+                        subject: "Email Confirmation",
+                        html: `<h1>Please Confirm Your Email</h1>
+                        <a href="http://localhost:2005/user/confirm?token=${req.cookies.jwt}">Confirm Your Email</a>
+                        <p>This link will expire in 1 hour.</p>  `
+                    }
+            
+                    transport.sendMail(message, (err, data)=>{
+                        if (err) {
+                            console.log(err)
+                        } else {
+                                res.redirect('http://localhost:2005/');
+                        }
+                    })
                 })
                 .catch(err=>{
                     res.status(400).json({success:false,
@@ -116,6 +144,14 @@ class userController {
     static logout(req, res) {
         res.clearCookie('jwt');
         res.redirect('/login');
+    }
+
+    static confirm(req, res) {
+        const decodedToken = jwt.verify(req.query.token, 'hemmx secret token');
+        const email = decodedToken.email;
+        Users.confirm(email).then(data=>{
+            res.redirect('http://localhost:2005/');
+        });
     }
 }
 
