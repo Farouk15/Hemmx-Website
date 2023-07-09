@@ -25,7 +25,7 @@ class Users{
     }
     static getLoginData(email){
         return new Promise((resolve, reject) => {
-            db.table('users').filter({email: [email]}).getAll().then(user=>{
+            db.table('users').filter({email: [email], isConfirmed: 1}).getAll().then(user=>{
                 resolve(user);
             }).catch(err => {
                 reject(err);

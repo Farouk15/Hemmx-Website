@@ -36,9 +36,6 @@ class userController {
             users.add(user)
                 .then(result=>{
                     const token = userController.createToken(user.email);
-                    res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
-                    // res.render('user/about', {data: email})
-                    res.redirect('http://localhost:2005/');
                     const transport = nodemailer.createTransport({
                         service:"Gmail",
                         auth: {
@@ -55,7 +52,7 @@ class userController {
                         to: req.body.email,
                         subject: "Email Confirmation",
                         html: `<h1>Please Confirm Your Email</h1>
-                        <a href="http://localhost:2005/user/confirm?token=${req.cookies.jwt}">Confirm Your Email</a>
+                        <a href="http://localhost:2005/user/confirm?token=${token}">Confirm Your Email</a>
                         <p>This link will expire in 1 hour.</p>  `
                     }
             
@@ -63,7 +60,7 @@ class userController {
                         if (err) {
                             console.log(err)
                         } else {
-                                res.redirect('http://localhost:2005/');
+                                res.redirect('http://localhost:2005/login');
                         }
                     })
                 })
@@ -150,6 +147,7 @@ class userController {
         const decodedToken = jwt.verify(req.query.token, 'hemmx secret token');
         const email = decodedToken.email;
         Users.confirm(email).then(data=>{
+            res.cookie('jwt', req.query.token, { httpOnly: true, maxAge: maxAge * 1000 });
             res.redirect('http://localhost:2005/');
         });
     }
