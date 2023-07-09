@@ -1,6 +1,5 @@
 const express = require('express');
 const app = express();
-const Hash = require('./Hash');
 const path = require('path');
 const cors = require('cors');
 const Authorization = require('./middleware/Authorization');
