@@ -1,11 +1,8 @@
-const { request } = require('express');
 const nodemailer = require('nodemailer');
-const users  = require('../../models/user/user.model');
-const { email } = require('../../models/user.model');
 const maxAge = 3 * 24 * 60 * 60;
 const hashText = require('../../middleware/hashText');
 const jwt = require('jsonwebtoken');
-const Users = require('../../models/user/user.model');
+const User = require('../../models/user.model');
 class userController {
     
     static createToken(email){
@@ -33,7 +30,7 @@ class userController {
               };
               
             //Validation
-            users.add(user)
+            User.add(user)
                 .then(result=>{
                     const token = userController.createToken(user.email);
                     const transport = nodemailer.createTransport({
@@ -80,7 +77,7 @@ class userController {
     static login(req, res) {
         let email = req.body.email;
         let password = req.body.password;
-        let loginData = users.getLoginData(email);
+        let loginData = User.getLoginData(email);
         loginData.then(data=>{
             let hashedPass = data[0].password;
         
@@ -132,7 +129,7 @@ class userController {
                 hSibling: req.body.hasSibling,
                 type: 1,
             };
-            Users.update(user).then(data=>{
+            User.update(user).then(data=>{
                 res.redirect('http://localhost:2005');
             });
         })
@@ -146,7 +143,7 @@ class userController {
     static confirm(req, res) {
         const decodedToken = jwt.verify(req.query.token, 'hemmx secret token');
         const email = decodedToken.email;
-        Users.confirm(email).then(data=>{
+        User.confirm(email).then(data=>{
             res.cookie('jwt', req.query.token, { httpOnly: true, maxAge: maxAge * 1000 });
             res.redirect('http://localhost:2005/');
         });

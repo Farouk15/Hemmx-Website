@@ -6,7 +6,7 @@ const New = require("../../models/latest_news.model");
 const Message = require("../../models/messages.model");
 const Student = require("../../models/students.model");
 const Achievement = require("../../models/achievement.model");
-const users  = require('../../models/user/user.model');
+const users  = require('../../models/user.model');
 const jwt = require('jsonwebtoken');
 const Authorization = require("../../middleware/Authorization");
 
