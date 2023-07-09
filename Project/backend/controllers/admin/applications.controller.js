@@ -1,11 +1,11 @@
-    const applications = require('../../models/applications.model');
+const applications = require('../../models/applications.model');
 const fs = require('fs');
-    ///////======== صباح الفل عليك يا سيف - عمر  =======\\\\\\\
+const nodemailer = require('nodemailer');
+
 class applicationsController {
 
     static index(req, res) {
         applications.all().then(data=>{
-            
             res.render('admin/pages/application',{records: data})
         });
     }
@@ -44,6 +44,65 @@ class applicationsController {
             })
             res.send(data)
         });
+    }
+
+    static accept(req, res) {
+        
+        const transport = nodemailer.createTransport({
+            service:"Gmail",
+            auth: {
+                user:"omarabbas2005@gmail.com",
+                pass:"mozcpsmisulmutui"
+            },
+            tls: {
+                rejectUnauthorized: false
+            }
+        })
+
+        const message = {
+            from:'omarabbas2005@gmail.com',
+            to: req.query.email,
+            subject: "Email Confirmation",
+            html: `<h1>You Are Accepted</h1>`
+        }
+
+        transport.sendMail(message, (err, data)=>{
+            if (err) {
+                console.log(err)
+            } else {
+                applications.update(req.query).then(data=>{
+                    res.redirect('http://localhost:2005/dashboard/applications');
+                });
+            }
+        })
+    }
+
+    static reject(req, res) {
+        const transport = nodemailer.createTransport({
+            service:"Gmail",
+            auth: {
+                user:"omarabbas2005@gmail.com",
+                pass:"mozcpsmisulmutui"
+            },
+            tls: {
+                rejectUnauthorized: false
+            }
+        })
+
+        const message = {
+            from:'omarabbas2005@gmail.com',
+            to: req.query.email,
+            subject: "Email Confirmation",
+            html: `<h1>You Are Rejected</h1>`
+        }
+
+        transport.sendMail(message, (err, data)=>{
+            if (err) {
+                console.log(err)
+            } else {
+                res.redirect('http://localhost:2005/dashboard/applications');
+            }
+        })
     }
 }
 

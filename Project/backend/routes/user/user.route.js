@@ -14,5 +14,8 @@ router.get('/logout', (req,res)=>{
 router.post('/update', (req,res)=>{
     userController.update(req, res);
 })
+router.get('/confirm', (req,res)=>{
+    userController.confirm(req, res);
+})
 
 module.exports = router;
