@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const User = require('../models/user/user.model');
+const User = require('../models/user.model');
 class Authorization {
 
   static isLoggedIn = (req, res, next) => {

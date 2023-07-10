@@ -1,16 +1,60 @@
-const db = require('../db/db');
-class Admin{
-    constructor(username){
-        this.username = username;
+const db = require('../database/db');
+
+class admins {
+
+    static all() {
+        return new Promise((resolve, reject) => { 
+            db.table('admins')
+            .getAll().then(admins =>{
+                resolve(admins);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
-    async roleChanged(username, isAdmin){
-        const insertQuery = "INSERT INTO `admin` (`username`) VALUES (?);"
-        const deleteQuery = "DELETE FROM `admin` WHERE `username`=? ;"
-        if(isAdmin==1)
-            return db.runquery(insertQuery,[username]);
-        else
-            return db.runquery(deleteQuery,[username]);
+
+    static find(id) {
+        return new Promise((resolve, reject) => {
+            db.table('admins').filter({id: id}).getAll().then(admins=>{
+                resolve(admins);
+            }).catch(err => {
+                reject(err);
+            })
+        })
     }
+
+    static create(data) {
+        return new Promise((resolve, reject) => {
+            db.table('admins').insert(data).then(result=>{
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+    }
+
+
+    static update(data) {
+        return new Promise((resolve, reject) => {
+            db.table('admins').filter({id: data.id}).update(data)
+            .then(result => {
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+    }
+
+    static destroy(id) {
+        return new Promise((resolve, reject) => {
+            db.table('admins').filter({id: id}).remove()
+            .then(result => {
+                resolve(result);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+    }  
 }
 
-module.exports = new Admin;
+module.exports = admins;

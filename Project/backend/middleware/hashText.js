@@ -1,5 +1,4 @@
 const bcrypt = require('bcrypt');
-const config = require('../config/config');
 class textCrypt{
     static CreateEncryptText(plainText){
         return new Promise( (resolve, reject)=>{

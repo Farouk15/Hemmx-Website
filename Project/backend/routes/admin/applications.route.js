@@ -22,7 +22,6 @@ router.get('/',(req,res)=>{
 });
 
 router.get('/create',(req,res)=>{
-
     applicationsController.create(req, res);
 });
 
