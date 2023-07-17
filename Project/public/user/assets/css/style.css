@@ -120,6 +120,8 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 997;
   padding: 15px 0;
   box-shadow: 0px 0 18px rgba(55, 66, 59, 0.08);
+  display: flex;
+  align-items: center;
 }
 #header .logo {
   font-size: 30px;
@@ -407,7 +409,7 @@ h1, h2, h3, h4, h5, h6 {
   /* background:  rgb(0, 142, 211);;
   border: 2px solid  rgb(0, 142, 211);; */
   background: rgb(0, 142, 211);
-  border: rgb(0, 142, 211);
+  border: 2px solid rgb(0, 142, 211);
   /* background: rgb(78, 0, 0);
   border: 2px solid rgb(78, 0, 0); */
 }
@@ -656,6 +658,7 @@ section {
   border-radius: 10px;
   border: 1px solid #eef0ef;
   box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
 }
 .courses .course-content {
   padding: 15px;
@@ -1213,6 +1216,7 @@ section {
 }
 .contact .php-email-form button[type=submit]:hover {
   background: #cadb2b;
+  border-color: #cadb2b !important;
 }
 @-webkit-keyframes animate-loading {
   0% {
@@ -1572,4 +1576,27 @@ section {
 .error {
 	color: red;
 	margin-top:0.5rem;
+}
+.courses_card_content{
+  height: 250px;
+}
+.trainers .content{
+  height: 100px;
+}
+@media (min-width:991px) and (max-width:1200px) {
+  .logo_text{
+    font-size: 25px;
+  }
+}
+@media (min-width:580px) and (max-width: 786px){
+#hero {
+    height: 60vh;
+    margin-top: 50px;
+}
+}
+@media (max-width:580px) {
+  #hero {
+    height: 40vh;
+    margin-top: 50px;
+}
 }
