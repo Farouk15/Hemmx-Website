@@ -1,12 +1,23 @@
 const PromoCode = require('../../models/promo_code.model');
 const Markter = require('../../models/markters.model');
+const Authorization = require('../../middleware/Authorization');
 
 class PromoCodeController {
 
     static index(req, res) {
         Markter.all().then(markters=>{
             PromoCode.all().then(data=>{
-                res.render('admin/pages/promo_code', {records: data, markters: markters});
+                if(res.locals.isLoggedIn) {
+                    if(res.locals.type == "admin") {
+                        Authorization.checkAdmin(req, res).then(admin => {
+                            res.render('admin/pages/promo_code', {records: data, markters: markters, admin: admin});
+                        })
+                    } else {
+                        res.redirect('/login')
+                    }
+                } else {
+                    res.redirect('/dashboard/login')
+                }
             })
         });
     }
@@ -19,7 +30,17 @@ class PromoCodeController {
 
     static create(req, res) {
         Markter.all().then(markters=>{
-        res.render('admin/pages/promo_code/create', {markters: markters});
+            if(res.locals.isLoggedIn) {
+                if(res.locals.type == "admin") {
+                    Authorization.checkAdmin(req, res).then(admin => {
+                        res.render('admin/pages/promo_code/create', {markters: markters, admin: admin});
+                    })
+                } else {
+                    res.redirect('/login')
+                }
+            } else {
+                res.redirect('/dashboard/login')
+            }
         })
     }
 

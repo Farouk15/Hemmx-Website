@@ -1,11 +1,22 @@
 const aboutus = require('../../models/aboutus.model');
 const fs = require('fs'); 
+const Authorization = require('../../middleware/Authorization');
 
 class AboutusController {
 
     static index(req, res) {
         aboutus.find(1).then(data=>{
-            res.render('admin/pages/about_us/create', {records: data});
+            if(res.locals.isLoggedIn) {
+                if(res.locals.type == "admin") {
+                    Authorization.checkAdmin(req, res).then(admin => {
+                        res.render('admin/pages/about_us/create', {records: data, admin: admin});
+                    })
+                } else {
+                    res.redirect('/login')
+                }
+            } else {
+                res.redirect('/dashboard/login')
+            }
         });
     }
 

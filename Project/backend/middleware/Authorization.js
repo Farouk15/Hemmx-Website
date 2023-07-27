@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const Admin = require('../models/admin.model');
 const User = require('../models/user.model');
 class Authorization {
 
@@ -7,15 +8,30 @@ class Authorization {
     if (token) {
       try {
         const decodedToken = jwt.verify(token, 'hemmx secret token');
-        res.locals.isLoggedIn = true; // User is logged in
-        next(); // Continue to the next middleware or route handler
+        console.log(decodedToken)
+        if(decodedToken.email) {
+          res.locals.isLoggedIn = true;
+          if(decodedToken.type == "user") {
+            res.locals.type = "user";
+            next();
+          } else if(decodedToken.type == "admin") {
+            res.locals.type = "admin";
+            next();
+          }
+        } else {
+          res.locals.isLoggedIn = false;
+          res.locals.type = null;
+          next();
+        }
       } catch (error) {
-        res.locals.isLoggedIn = false; // Invalid token or expired token
-        next(); // Continue to the next middleware or route handler
+        res.locals.isLoggedIn = false;
+        res.locals.type = null;
+        next();
       }
     } else {
-      res.locals.isLoggedIn = false; // No token found
-      next(); // Continue to the next middleware or route handler
+      res.locals.isLoggedIn = false;
+      res.locals.type = null;
+      next();
     }
   };
   
@@ -43,23 +59,30 @@ class Authorization {
     });
   }  
 
+  static checkAdmin(req, res) {
+    return new Promise((resolve, reject) => {
+      const token = req.cookies.jwt;
+      if (token) {
+        jwt.verify(token, 'hemmx secret token', async (err, decodedToken) => {
+          if (err) {
+            res.redirect('/dashboard/login');
+            reject('Invalid token');
+          } else {
+            try {
+              const admin = await Admin.find(decodedToken.email);
+              resolve(admin)
+            } catch (error) {
+              reject(error);
+            }
+          }
+        });
+      } else {
+        res.redirect('/dashboard/login');
+        reject('Token not found');
+      }
+    });
+  }  
+
 }
 
-const isLoggedIn = (req, res, next) => {
-  const token = req.cookies.jwt;
-  if (token) {
-    try {
-      const decodedToken = jwt.verify(token, 'hemmx secret token');
-      res.locals.isLoggedIn = true;
-      next();
-    } catch (error) {
-      res.locals.isLoggedIn = false;
-      next();
-    }
-  } else {
-    res.locals.isLoggedIn = false; // No token found
-    next();
-  }
-};
-
-module.exports = Authorization, isLoggedIn;
+module.exports = Authorization;

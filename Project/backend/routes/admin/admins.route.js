@@ -26,4 +26,8 @@ router.get('/destroy',(req,res)=>{
     adminsController.destroy(req, res)
 })
 
+router.post('/login',(req,res)=>{
+    adminsController.login(req, res)
+})
+
 module.exports = router;
