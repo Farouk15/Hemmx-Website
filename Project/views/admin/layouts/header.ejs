@@ -64,6 +64,7 @@
 
 <body>
 	<!--wrapper-->
+	<% if (isLoggedIn && type == "admin") { %>
 	<div class="wrapper">
 		<!--sidebar wrapper -->
 		<div class="sidebar-wrapper" data-simplebar="true">
@@ -181,7 +182,6 @@
 							</li>
 						</ul>
 					</div>
-					<% if (isLoggedIn && type == "admin") { %>
 					<div class="user-box dropdown">
 						<a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 							<img src="/public/admin/assets/images/icons/HEMMX-14.png" class="user-img" alt="user avatar">
@@ -201,7 +201,7 @@
 							</li>
 						</ul>
 					</div>
-					<% } %>
 				</nav>
 			</div>
 		</header>
+		<% } %>
