@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 07, 2023 at 09:51 PM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Jul 09, 2023 at 10:56 AM
+-- Server version: 10.4.27-MariaDB
+-- PHP Version: 8.0.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -31,7 +31,7 @@ CREATE TABLE `about_us` (
   `id` tinyint(1) NOT NULL,
   `description` varchar(1000) NOT NULL,
   `image` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `about_us`
@@ -52,7 +52,7 @@ CREATE TABLE `account` (
   `password` mediumtext NOT NULL,
   `email` mediumtext NOT NULL,
   `name` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -66,7 +66,7 @@ CREATE TABLE `achievements` (
   `description` varchar(500) NOT NULL,
   `img` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`img`)),
   `type` char(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `achievements`
@@ -87,6 +87,34 @@ INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `applications`
+--
+
+CREATE TABLE `applications` (
+  `id` int(11) NOT NULL,
+  `name` varchar(40) NOT NULL,
+  `email` varchar(60) NOT NULL,
+  `age` int(11) NOT NULL,
+  `number` int(20) NOT NULL,
+  `cv` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `applications`
+--
+
+INSERT INTO `applications` (`id`, `name`, `email`, `age`, `number`, `cv`) VALUES
+(1, 'hkfdbj', ';isflhdzk.chnlk.fd', 973, 55, ''),
+(2, 'hkfdbj', ';isflhdzk.chnlk.fd', 973, 55, ''),
+(3, 'jksfdn,mc', 'vsdmhbc,', 545, 354354, 'jkfdvhnj,nfdkc'),
+(4, 'jksfdn,mc', 'vsdmhbc,', 545, 354354, 'jkfdvhnj,nfdkc'),
+(5, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
+(6, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
+(7, 'dasd', 'asdas', 0, 0, '{\"data\":[\"6d68d1b0-1e35-11ee-9da1-657fbf3d66cf.sql\"]}');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `branches`
 --
 
@@ -94,7 +122,7 @@ CREATE TABLE `branches` (
   `ID` tinyint(126) NOT NULL,
   `address` mediumtext NOT NULL,
   `phone_number` tinyint(126) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -113,7 +141,7 @@ CREATE TABLE `contact` (
   `instagram` mediumtext NOT NULL,
   `linkedin` mediumtext NOT NULL,
   `skype` mediumint(9) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -136,7 +164,7 @@ CREATE TABLE `courses` (
   `schedule` mediumtext DEFAULT NULL,
   `sessions` int(11) NOT NULL,
   `hours` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `courses`
@@ -171,7 +199,7 @@ DELIMITER ;
 CREATE TABLE `course_category` (
   `id` smallint(20) NOT NULL,
   `name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `course_category`
@@ -197,7 +225,7 @@ CREATE TABLE `instructors` (
   `image` mediumtext NOT NULL,
   `specialize` char(254) NOT NULL,
   `details` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `instructors`
@@ -220,7 +248,7 @@ CREATE TABLE `latest_news` (
   `description` mediumtext NOT NULL,
   `date` datetime NOT NULL,
   `expiration_date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `latest_news`
@@ -242,7 +270,7 @@ CREATE TABLE `message` (
   `message` varchar(200) NOT NULL,
   `date` date NOT NULL DEFAULT current_timestamp(),
   `approved` tinyint(5) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `message`
@@ -266,7 +294,7 @@ CREATE TABLE `permission` (
   `role` varchar(40) NOT NULL,
   `url` varchar(40) NOT NULL,
   `method` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `permission`
@@ -288,7 +316,7 @@ CREATE TABLE `promo_code` (
   `discount` smallint(10) NOT NULL,
   `markter_id` smallint(10) NOT NULL,
   `expiration_date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `promo_code`
@@ -310,7 +338,7 @@ CREATE TABLE `request_registration` (
   `password` mediumtext NOT NULL,
   `email` mediumtext NOT NULL,
   `name` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `request_registration`
@@ -333,7 +361,7 @@ CREATE TABLE `students` (
   `degree` enum('excellent','very good','good','acceptable','bad') NOT NULL,
   `phone_number` int(11) NOT NULL,
   `branch` char(254) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `students`
@@ -361,7 +389,7 @@ CREATE TABLE `tracks` (
   `schedule` mediumtext NOT NULL,
   `price` smallint(255) NOT NULL,
   `duration` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks`
@@ -391,7 +419,7 @@ CREATE TABLE `tracks_courses_relations` (
   `id` int(11) NOT NULL,
   `course_id` int(11) NOT NULL,
   `track_id` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks_courses_relations`
@@ -427,7 +455,7 @@ CREATE TABLE `users` (
   `exp` varchar(255) NOT NULL,
   `hSibling` tinyint(1) NOT NULL,
   `type` int(5) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
@@ -464,6 +492,12 @@ ALTER TABLE `account`
 -- Indexes for table `achievements`
 --
 ALTER TABLE `achievements`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `applications`
+--
+ALTER TABLE `applications`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -560,6 +594,12 @@ ALTER TABLE `users`
 --
 ALTER TABLE `achievements`
   MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `applications`
+--
+ALTER TABLE `applications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `courses`

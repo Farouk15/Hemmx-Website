@@ -34,7 +34,6 @@ class applications {
     }
 
 
-
     static count() {
         return new Promise((resolve, reject) => { 
             db.table('applications')
