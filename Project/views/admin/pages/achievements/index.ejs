@@ -70,56 +70,57 @@
 											</div>
 										</div>
 									</div>
+									<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+										<div class="modal-dialog" style="max-width:800px!important">
+											<div class="modal-content">
+											<div class="modal-header">
+												<h5 class="modal-title" id="updateModalLabel">Achievements</h5>
+												<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+											</div>
+											<div class="modal-body">
+												<form id="update_form" action="http://localhost:2005/dashboard/achievements/update" method="POST">
+													<input type="hidden" name="id" id="achievements_id">
+								
+													<div class="mb-3">
+														<label class="form-label">Title</label>
+														<input name="title" id="achievements_title" type="text" value="<%= record.title %>" class="form-control">
+													</div>
+								
+													<div class="mb-3">
+														<label class="form-label">Description</label>
+														<textarea name="description" id="description" class="form-control"><%= record.description %></textarea>
+													</div>
+								
+													
+													<div class="mb-3">
+														<label class="form-label">Category</label>
+														<select class="form-control" name="type" id="type">
+															<option value="event">Event</option>
+															<option value="competition">Competition</option>
+														</select>
+													</div>
+													
+													<div class="mb-3">
+														<label for="inputProductDescription" class="form-label">Achievement Images</label>
+														<input id="inputImage1" name="img" class="image-uploadify" type="file" accept="image/*" multiple>
+													  </div>
+								
+													  <div id="imagePreview" class="m-3 row">
+													  </div>
+														
+														<div class="modal-footer">
+															<button type="submit" class="btn btn-primary" id="updateAchievment">Update</button>
+														</div>
+													</div>
+												</form>
+											</div>
+										</div>
+									</div>
 									<% }); %>
 								</tbody>
 							</table>
 						</div>
-						<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
-							<div class="modal-dialog" style="max-width:800px!important">
-								<div class="modal-content">
-								<div class="modal-header">
-									<h5 class="modal-title" id="updateModalLabel">Achievements</h5>
-									<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-								</div>
-								<div class="modal-body">
-									<form id="update_form" action="http://localhost:2005/dashboard/achievements/update" method="POST">
-										<input type="hidden" name="id" id="achievements_id">
-					
-										<div class="mb-3">
-											<label class="form-label">Title</label>
-											<input name="title" id="achievements_title" type="text" class="form-control">
-										</div>
-					
-										<div class="mb-3">
-											<label class="form-label">Description</label>
-											<textarea name="description" id="description" class="form-control"></textarea>
-										</div>
-					
-										
-										<div class="mb-3">
-											<label class="form-label">Category</label>
-											<select class="form-control" name="type" id="type">
-												<option value="event">Event</option>
-												<option value="competition">Competition</option>
-											</select>
-										</div>
-										
-										<div class="mb-3">
-											<label for="inputProductDescription" class="form-label">Achievement Images</label>
-											<input id="inputImage1" name="img" class="image-uploadify" type="file" accept="image/*" multiple>
-										  </div>
-					
-										  <div id="imagePreview" class="m-3 row">
-										  </div>
-											
-											<div class="modal-footer">
-												<button type="submit" class="btn btn-primary" id="updateAchievment">Update</button>
-											</div>
-										</div>
-									</form>
-								</div>
-							</div>
-						</div>
+
 					</div>
 				</div>
 						</div>

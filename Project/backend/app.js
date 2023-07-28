@@ -4,7 +4,7 @@ const path = require('path');
 const cors = require('cors');
 const Authorization = require('./middleware/Authorization');
 const cookieParser = require('cookie-parser')
-// const Authorization = require('./middleware/Authorization');
+
 app.listen(2005);
 
 app.set('views', path.join(__dirname, '../views'));
@@ -17,7 +17,7 @@ app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
 
-app.use(cookieParser())
+app.use(cookieParser());
 
 app.use('/', Authorization.isLoggedIn);
 app.use('/dashboard', Authorization.isLoggedIn);
@@ -67,7 +67,6 @@ app.use('/dashboard/tracks', tracksRouter);
 app.use('/dashboard/promo_code', promocodesRouter);
 app.use('/dashboard/applications', applicationsRouter);
 app.use('/dashboard/admins', adminsRouter);
-
 
 
 app.use('/', userViewsRouter);
