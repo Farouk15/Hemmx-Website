@@ -75,6 +75,22 @@ class adminsController {
         }) 
     }
 
+    static updateProfile(req, res) {
+        hashText.CreateEncryptText(req.body.password).then(hashedPass=>{
+            let user = {
+                id: req.body.id,
+                name: req.body.name,
+                email: req.body.email,
+                password: hashedPass
+            }  
+            Admin.update(user).then(data=>{
+                let token = this.createToken({email: user.email, type: "admin"});
+                res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
+                res.redirect('http://localhost:2005/dashboard');
+            });
+        }) 
+    }
+
     static destroy(req, res) {
         Admin.destroy(req.query.id).then(data=>{
             res.redirect('http://localhost:2005/dashboard/admins');

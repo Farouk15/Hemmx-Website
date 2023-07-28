@@ -8,7 +8,6 @@ class Authorization {
     if (token) {
       try {
         const decodedToken = jwt.verify(token, 'hemmx secret token');
-        console.log(decodedToken)
         if(decodedToken.email) {
           res.locals.isLoggedIn = true;
           if(decodedToken.type == "user") {

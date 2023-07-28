@@ -15,4 +15,8 @@ router.get('/logout',(req,res)=>{
     adminsController.logout(req, res);
 })
 
+router.get('/profile', (req,res)=>{
+    IndexController.profile(req, res);
+})
+
 module.exports = router;

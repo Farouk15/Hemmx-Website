@@ -44,6 +44,20 @@ class IndexController {
             res.render('admin/pages/admins/login', {admin: null});
         }
     }
+
+    static profile(req, res) {
+        if(res.locals.isLoggedIn) {
+            if(res.locals.type == "admin") {
+                Authorization.checkAdmin(req, res).then(admin => {
+                    res.render('admin/pages/profile', {admin: admin});
+                })
+            } else {
+                res.redirect('/login')
+            }
+        } else {
+            res.redirect('/')
+        }
+    }
 }
 
 module.exports = IndexController;
