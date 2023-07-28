@@ -51,6 +51,7 @@ const adminsRouter = require('./routes/admin/admins.route');
 // Define User Routes
 const userViewsRouter = require('./routes/user/userViews.route');
 const usersRouter = require('./routes/user/user.route');
+const empformrouter = require('./routes/user/empform.route');
 
 app.use('/dashboard', indexRoutes);
 app.use('/dashboard/courses', coursesRoutes);
@@ -66,5 +67,8 @@ app.use('/dashboard/tracks', tracksRouter);
 app.use('/dashboard/promo_code', promocodesRouter);
 app.use('/dashboard/applications', applicationsRouter);
 app.use('/dashboard/admins', adminsRouter);
+
+
 app.use('/', userViewsRouter);
 app.use('/user', usersRouter);
+app.use('/empform', empformrouter);

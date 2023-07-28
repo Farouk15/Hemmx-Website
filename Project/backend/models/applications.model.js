@@ -33,7 +33,6 @@ class applications {
         })
     }
 
-
     static update(data) {
         return new Promise((resolve, reject) => {
             db.table('applications').filter({email: data.email}).update({ status: 1 })

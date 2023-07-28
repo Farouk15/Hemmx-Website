@@ -1,10 +1,21 @@
+const Authorization = require('../../middleware/Authorization');
 const Message = require('../../models/messages.model');
 
 class MessageController {
 
     static index(req, res) {
         Message.all().then(data=>{
-            res.render('admin/pages/messages',{records: data})
+            if(res.locals.isLoggedIn) {
+                if(res.locals.type == "admin") {
+                    Authorization.checkAdmin(req, res).then(admin => {
+                        res.render('admin/pages/messages',{records: data, admin: admin})
+                    })
+                } else {
+                    res.redirect('/login')
+                }
+            } else {
+                res.redirect('/dashboard/login')
+            }
         });
     }
 

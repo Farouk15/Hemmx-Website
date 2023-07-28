@@ -5,8 +5,8 @@ const jwt = require('jsonwebtoken');
 const User = require('../../models/user.model');
 class userController {
     
-    static createToken(email){
-        return jwt.sign({ email }, 'hemmx secret token', {
+    static createToken(data){
+        return jwt.sign(data, 'hemmx secret token', {
             expiresIn: maxAge
         });
     };
@@ -80,11 +80,10 @@ class userController {
         let loginData = User.getLoginData(email);
         loginData.then(data=>{
             let hashedPass = data[0].password;
-        
             hashText.compareDecryptWithEncrypt(password, hashedPass)
                 .then(correct => {
                     if (correct) {
-                        let token = this.createToken(email);
+                        let token = this.createToken({email: email, type: "user"});
                         res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
                         res.redirect('http://localhost:2005')
                     } else {

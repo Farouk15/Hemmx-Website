@@ -2,6 +2,7 @@ const Track = require('../../models/tracks.model');
 const Course = require('../../models/course.model');
 const Instructor = require('../../models/instructors.model');
 const fs = require('fs');
+const Authorization = require('../../middleware/Authorization');
 
 class TracksController {
 
@@ -9,7 +10,17 @@ class TracksController {
         Track.all().then(data=>{
             Course.all().then(courses=>{
                 Instructor.all().then(instructors=>{
-            res.render('admin/pages/tracks', {records: data, courses: courses, instructors: instructors});
+                    if(res.locals.isLoggedIn) {
+                        if(res.locals.type == "admin") {
+                            Authorization.checkAdmin(req, res).then(admin => {
+                                res.render('admin/pages/tracks', {records: data, courses: courses, instructors: instructors, admin: admin});
+                            })
+                        } else {
+                            res.redirect('/login')
+                        }
+                    } else {
+                        res.redirect('/dashboard/login')
+                    }
                 })
             })
         });
@@ -19,8 +30,17 @@ class TracksController {
         Track.all().then(results=>{
             Course.all().then(courses=>{
                 Instructor.all().then(instructors=>{
-                    console.log(courses)
-                    res.render('admin/pages/tracks/create', {courses: courses, instructors: instructors});
+                    if(res.locals.isLoggedIn) {
+                        if(res.locals.type == "admin") {
+                            Authorization.checkAdmin(req, res).then(admin => {
+                                res.render('admin/pages/tracks/create', {courses: courses, instructors: instructors, admin: admin});
+                            })
+                        } else {
+                            res.redirect('/login')
+                        }
+                    } else {
+                        res.redirect('/dashboard/login')
+                    }
                 })
             })
         })

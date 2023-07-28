@@ -1,5 +1,6 @@
 const Achievement = require('../../models/achievement.model');
 const fs = require('fs');
+const Authorization = require('../../middleware/Authorization');
 
 class AchievementsController {
 
@@ -8,12 +9,32 @@ class AchievementsController {
             data.forEach(elem=>{
                 elem.img = JSON.parse(elem.img)
             })
-            res.render('admin/pages/achievements',{records: data})
+            if(res.locals.isLoggedIn) {
+                if(res.locals.type == "admin") {
+                    Authorization.checkAdmin(req, res).then(admin => {
+                        res.render('admin/pages/achievements',{records: data, admin: admin})
+                    })
+                } else {
+                    res.redirect('/login')
+                }
+            } else {
+                res.redirect('/dashboard/login')
+            }
         });
     }
 
     static create(req, res) {
-        res.render('admin/pages/achievements/create');
+        if(res.locals.isLoggedIn) {
+            if(res.locals.type == "admin") {
+                Authorization.checkAdmin(req, res).then(admin => {
+                    res.render('admin/pages/achievements/create', {admin: admin});
+                })
+            } else {
+                res.redirect('/login')
+            }
+        } else {
+            res.redirect('/dashboard/login')
+        }
     }
 
     static show(req, res) {

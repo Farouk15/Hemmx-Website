@@ -1,12 +1,23 @@
 const applications = require('../../models/applications.model');
 const fs = require('fs');
 const nodemailer = require('nodemailer');
+const Authorization = require('../../middleware/Authorization');
 
 class applicationsController {
 
     static index(req, res) {
         applications.all().then(data=>{
-            res.render('admin/pages/application',{records: data})
+            if(res.locals.isLoggedIn) {
+                if(res.locals.type == "admin") {
+                    Authorization.checkAdmin(req, res).then(admin => {
+                        res.render('admin/pages/application',{records: data, admin: admin})
+                    })
+                } else {
+                    res.redirect('/login')
+                }
+            } else {
+                res.redirect('/dashboard/login')
+            }
         });
     }
 

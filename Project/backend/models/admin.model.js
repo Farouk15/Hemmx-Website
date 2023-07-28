@@ -13,10 +13,20 @@ class admins {
         })
     }
 
-    static find(id) {
+    static find(email) {
         return new Promise((resolve, reject) => {
-            db.table('admins').filter({id: id}).getAll().then(admins=>{
+            db.table('admins').filter({email: email}).getAll().then(admins=>{
                 resolve(admins);
+            }).catch(err => {
+                reject(err);
+            })
+        })
+    }
+
+    static login(email){
+        return new Promise((resolve, reject) => {
+            db.table('admins').filter({email: email}).getAll().then(admin=>{
+                resolve(admin);
             }).catch(err => {
                 reject(err);
             })
