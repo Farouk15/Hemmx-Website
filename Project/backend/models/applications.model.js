@@ -34,6 +34,9 @@ class applications {
     }
 
 
+<<<<<<< HEAD
+    static count() {
+=======
     static update(data) {
         return new Promise((resolve, reject) => {
             db.table('applications').filter({email: data.email}).update({ status: 1 })
@@ -46,6 +49,7 @@ class applications {
     }
 
   static count() {
+>>>>>>> af4734df54b58ebe3d2b8ae303c3f381d180ca04
         return new Promise((resolve, reject) => { 
             db.table('applications')
             .count().then(count =>{
