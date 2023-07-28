@@ -41,6 +41,9 @@ class IndexController {
         if(res.locals.isLoggedIn && res.locals.type == "admin") {
             res.redirect('/dashboard')
         } else {
+            if(res.locals.type == "user") {
+                res.redirect('/login')
+            }
             res.render('admin/pages/admins/login', {admin: null});
         }
     }

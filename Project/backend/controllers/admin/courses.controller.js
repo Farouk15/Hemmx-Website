@@ -29,10 +29,10 @@ class CourseController {
     static create(req, res) {
         Instructor.all().then(results=>{
             Category.all().then(data=> {
-                if(res.locals.isLogged) {
+                if(res.locals.isLoggedIn) {
                     if(res.locals.type == "admin") {
                         Authorization.checkAdmin(req, res).then(admin => {
-                            res.render('admin/pages/courses/create', {instructors: results, categories: data});
+                            res.render('admin/pages/courses/create', {instructors: results, categories: data, admin: admin});
                         })
                     } else {
                         res.redirect('/login')
@@ -50,7 +50,7 @@ class CourseController {
         });
     }
 
-    static store(req, res) {        
+    static store(req, res) {
         Course.create(req.body).then(data=>{
             res.redirect('http://localhost:2005/dashboard/courses');
         });
@@ -73,6 +73,7 @@ class CourseController {
             } else{
                 delete req.body.image
             }
+            console.log(req.body)
             Course.update(req.body).then(data=>{
                 res.redirect('http://localhost:2005/dashboard/courses');
             });

@@ -22,6 +22,10 @@ router.post('/update', (req,res)=>{
     adminsController.update(req, res);
 })
 
+router.post('/updateProfile', (req,res)=>{
+    adminsController.updateProfile(req, res);
+})
+
 router.get('/destroy',(req,res)=>{
     adminsController.destroy(req, res)
 })

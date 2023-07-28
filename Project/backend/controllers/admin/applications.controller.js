@@ -33,30 +33,6 @@ class applicationsController {
         });
     }
 
-    static count(req, res) {
-        applications.count().then(data=>{
-            res.send({'results': data})
-        });
-    }
-
-    static competition(req, res) {
-        applications.competition().then(data=>{
-            data.forEach(elem=>{
-                elem.img = JSON.parse(elem.img)
-            })
-            res.send({'results': data})
-        });
-    }
-
-    static event(req, res) {
-        applications.event().then(data=>{
-            data.forEach(elem=>{
-                elem.img = JSON.parse(elem.img)
-            })
-            res.send(data)
-        });
-    }
-
     static accept(req, res) {
         
         const transport = nodemailer.createTransport({
@@ -81,7 +57,7 @@ class applicationsController {
             if (err) {
                 console.log(err)
             } else {
-                applications.update(req.query).then(data=>{
+                applications.update(req.query.email).then(data=>{
                     res.redirect('http://localhost:2005/dashboard/applications');
                 });
             }

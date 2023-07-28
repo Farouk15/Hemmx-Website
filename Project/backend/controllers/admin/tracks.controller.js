@@ -64,7 +64,7 @@ class TracksController {
         });
     }
 
-    static store(req, res) {        
+    static store(req, res) {    
         let courses_id = req.body.C_ID
         delete req.body.C_ID 
         req.body.image = req.file.filename;
@@ -103,7 +103,7 @@ class TracksController {
                 delete req.body.image
             }
 
-            Track.tracks_courses(req.body.ID).then(data2=>{
+            Track.tracks_courses([req.body.ID]).then(data2=>{
                 data2.forEach((elem)=>{
                     let found = -1
                     addedCourses_id.forEach((elem2,i)=>{
