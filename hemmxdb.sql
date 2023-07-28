@@ -87,6 +87,30 @@ INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `applications`
+--
+
+CREATE TABLE `applications` (
+  `id` int(11) NOT NULL,
+  `name` varchar(40) NOT NULL,
+  `email` varchar(60) NOT NULL,
+  `age` int(11) NOT NULL,
+  `number` int(20) NOT NULL,
+  `cv` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `applications`
+--
+
+INSERT INTO `applications` (`id`, `name`, `email`, `age`, `number`, `cv`) VALUES
+(1, 'hkfdbj', ';isflhdzk.chnlk.fd', 973, 55, ''),
+(2, 'hkfdbj', ';isflhdzk.chnlk.fd', 973, 55, ''),
+(3, 'jksfdn,mc', 'vsdmhbc,', 545, 354354, 'jkfdvhnj,nfdkc'),
+(4, 'jksfdn,mc', 'vsdmhbc,', 545, 354354, 'jkfdvhnj,nfdkc'),
+(5, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
+(6, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
+(7, 'dasd', 'asdas', 0, 0, '{\"data\":[\"6d68d1b0-1e35-11ee-9da1-657fbf3d66cf.sql\"]}');
 -- Table structure for table `admins`
 --
 
@@ -275,26 +299,6 @@ INSERT INTO `message` (`id`, `name`, `email`, `message`, `date`, `approved`) VAL
 (4, 'sender', 'test@example.com', 'Message body', '2022-03-28', 0),
 (6, 'Mohamed Nasr', 'test@example.com', 'fffgfgfgfgfgf', '2022-09-17', 1),
 (30, 'Ahmed Morsy', 'ahmedmorsi3634@gmail.com', 'Hi gyugyugyugyuguguuyuyyuyuuyuyyuyuyuyuyuyuyuyu', '2023-02-19', 1);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `permission`
---
-
-CREATE TABLE `permission` (
-  `role` varchar(40) NOT NULL,
-  `url` varchar(40) NOT NULL,
-  `method` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `permission`
---
-
-INSERT INTO `permission` (`role`, `url`, `method`) VALUES
-('admin', '*', '*'),
-('viewer', '/users/', 'POST');
 
 -- --------------------------------------------------------
 
@@ -489,6 +493,10 @@ ALTER TABLE `achievements`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `applications`
+--
+ALTER TABLE `applications`
+  ADD PRIMARY KEY (`id`);
 -- Indexes for table `admins`
 --
 ALTER TABLE `admins`
@@ -591,6 +599,10 @@ ALTER TABLE `achievements`
   MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
+-- AUTO_INCREMENT for table `applications`
+--
+ALTER TABLE `applications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
