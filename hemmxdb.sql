@@ -3,15 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
-<<<<<<< HEAD
--- Generation Time: Jul 09, 2023 at 10:56 AM
--- Server version: 10.4.27-MariaDB
--- PHP Version: 8.0.25
-=======
 -- Generation Time: Jul 10, 2023 at 09:20 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
->>>>>>> af4734df54b58ebe3d2b8ae303c3f381d180ca04
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -93,7 +87,6 @@ INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
 -- --------------------------------------------------------
 
 --
-<<<<<<< HEAD
 -- Table structure for table `applications`
 --
 
@@ -118,7 +111,6 @@ INSERT INTO `applications` (`id`, `name`, `email`, `age`, `number`, `cv`) VALUES
 (5, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
 (6, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
 (7, 'dasd', 'asdas', 0, 0, '{\"data\":[\"6d68d1b0-1e35-11ee-9da1-657fbf3d66cf.sql\"]}');
-=======
 -- Table structure for table `admins`
 --
 
@@ -135,7 +127,6 @@ CREATE TABLE `admins` (
 
 INSERT INTO `admins` (`id`, `name`, `email`, `password`) VALUES
 (4, 'Omar', 'omarabbas2005@gmail.com', '$2b$10$Cwjo228dyjpPRYrkdUtxWeNvL8xP22Xu6TcssI07w0A');
->>>>>>> af4734df54b58ebe3d2b8ae303c3f381d180ca04
 
 -- --------------------------------------------------------
 
@@ -312,26 +303,6 @@ INSERT INTO `message` (`id`, `name`, `email`, `message`, `date`, `approved`) VAL
 -- --------------------------------------------------------
 
 --
--- Table structure for table `permission`
---
-
-CREATE TABLE `permission` (
-  `role` varchar(40) NOT NULL,
-  `url` varchar(40) NOT NULL,
-  `method` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `permission`
---
-
-INSERT INTO `permission` (`role`, `url`, `method`) VALUES
-('admin', '*', '*'),
-('viewer', '/users/', 'POST');
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `promo_code`
 --
 
@@ -479,12 +450,8 @@ CREATE TABLE `users` (
   `address` varchar(255) NOT NULL,
   `exp` varchar(255) NOT NULL,
   `hSibling` tinyint(1) NOT NULL,
-<<<<<<< HEAD
-  `type` int(5) NOT NULL
-=======
   `type` int(5) NOT NULL,
   `isConfirmed` tinyint(2) NOT NULL DEFAULT 0
->>>>>>> af4734df54b58ebe3d2b8ae303c3f381d180ca04
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -526,18 +493,15 @@ ALTER TABLE `achievements`
   ADD PRIMARY KEY (`id`);
 
 --
-<<<<<<< HEAD
 -- Indexes for table `applications`
 --
 ALTER TABLE `applications`
   ADD PRIMARY KEY (`id`);
-=======
 -- Indexes for table `admins`
 --
 ALTER TABLE `admins`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
->>>>>>> af4734df54b58ebe3d2b8ae303c3f381d180ca04
 
 --
 -- Indexes for table `branches`
@@ -635,17 +599,14 @@ ALTER TABLE `achievements`
   MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
-<<<<<<< HEAD
 -- AUTO_INCREMENT for table `applications`
 --
 ALTER TABLE `applications`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
-=======
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
->>>>>>> af4734df54b58ebe3d2b8ae303c3f381d180ca04
 
 --
 -- AUTO_INCREMENT for table `courses`
