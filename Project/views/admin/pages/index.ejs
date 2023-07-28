@@ -127,10 +127,10 @@
 	   var myChart = new Chart(ctx, {
 		 type: 'bar',
 		 data: {
-		   labels: <%= names %>,
+		   labels: `<%= names %>`,
 		   datasets: [{
 			 label: 'Courses',
-			 data: <%= count %>,
+			 data: `<%= count %>`,
 			 borderColor: gradientStroke3,
 			 backgroundColor: gradientStroke3,
 			 hoverBackgroundColor: gradientStroke3,
@@ -163,6 +163,6 @@
 		  }
 	   }
 	   });
-	</Script>
+	</script>
 </body>
 </html>

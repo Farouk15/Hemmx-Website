@@ -2,6 +2,7 @@ const Course = require('../../models/course.model');
 const Instructor = require('../../models/instructors.model');
 const Category = require('../../models/category.model');
 const fs = require('fs');
+const Authorization = require('../../middleware/Authorization');
 
 class CourseController {
     
@@ -9,7 +10,17 @@ class CourseController {
         Course.all().then(courses=>{
             Instructor.all().then(instructors=>{
                 Category.all().then(categories=> {
-                    res.render('admin/pages/courses', {records: courses, instructors: instructors, categories: categories});
+                    if(res.locals.isLoggedIn) {
+                        if(res.locals.type == "admin") {
+                            Authorization.checkAdmin(req, res).then(admin => {
+                                res.render('admin/pages/courses', {records: courses, instructors: instructors, categories: categories, admin: admin});
+                            })
+                        } else {
+                            res.redirect('/login')
+                        }
+                    } else {
+                        res.redirect('/dashboard/login')
+                    }
                 })
             })
         });
@@ -18,7 +29,17 @@ class CourseController {
     static create(req, res) {
         Instructor.all().then(results=>{
             Category.all().then(data=> {
-                res.render('admin/pages/courses/create', {instructors: results, categories: data});
+                if(res.locals.isLogged) {
+                    if(res.locals.type == "admin") {
+                        Authorization.checkAdmin(req, res).then(admin => {
+                            res.render('admin/pages/courses/create', {instructors: results, categories: data});
+                        })
+                    } else {
+                        res.redirect('/login')
+                    }
+                } else {
+                    res.redirect('/dashboard/login')
+                }
             })
         })
     }

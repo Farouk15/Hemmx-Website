@@ -22,7 +22,6 @@ router.get('/',(req,res)=>{
 });
 
 router.get('/create',(req,res)=>{
-
     applicationsController.create(req, res);
 });
 
@@ -32,6 +31,14 @@ router.get('/show',(req,res)=>{
 
 router.get('/count',(req,res)=>{
     applicationsController.count(req, res);
+});
+
+router.get('/accept',(req,res)=>{
+    applicationsController.accept(req, res);
+});
+
+router.get('/reject',(req,res)=>{
+    applicationsController.reject(req, res);
 });
 
 module.exports = router;

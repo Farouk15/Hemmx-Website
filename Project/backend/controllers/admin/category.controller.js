@@ -1,3 +1,4 @@
+const Authorization = require('../../middleware/Authorization');
 const Category = require('../../models/category.model');
 const Course = require('../../models/course.model');
 
@@ -5,7 +6,17 @@ class CategoryController {
 
     static index(req, res) {
         Category.all().then(data=>{
-            res.render('admin/pages/category', {records: data});
+            if(res.locals.isLoggedIn) {
+                if(res.locals.type == "admin") {
+                    Authorization.checkAdmin(req, res).then(admin => {
+                        res.render('admin/pages/category', {records: data, admin: admin});
+                    })
+                } else {
+                    res.redirect('/login')
+                }
+            } else {
+                res.redirect('/dashboard/login')
+            }
         });
     }
 
@@ -16,7 +27,17 @@ class CategoryController {
     }
 
     static create(req, res) {
-        res.render('admin/pages/category/create');
+        if(res.locals.isLoggedIn) {
+            if(res.locals.type == "admin") {
+                Authorization.checkAdmin(req, res).then(admin => {
+                    res.render('admin/pages/category/create', {admin: admin});
+                })
+            } else {
+                res.redirect('/login')
+            }
+        } else {
+            res.redirect('/dashboard/login')
+        }
     }
 
     static store(req, res) {
@@ -29,7 +50,6 @@ class CategoryController {
         Course.destroyCategory(req.query.id).then(data=>{
             Category.destroy(req.query.id).then(data=>{
                 res.redirect('http://localhost:2005/dashboard/category');
-
             });
         });
     }

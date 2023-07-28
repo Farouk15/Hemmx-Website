@@ -1,14 +1,12 @@
-const { request } = require('express');
-const users  = require('../../models/user/user.model');
-const { email } = require('../../models/user.model');
+const nodemailer = require('nodemailer');
 const maxAge = 3 * 24 * 60 * 60;
 const hashText = require('../../middleware/hashText');
 const jwt = require('jsonwebtoken');
-const Users = require('../../models/user/user.model');
+const User = require('../../models/user.model');
 class userController {
     
-    static createToken(email){
-        return jwt.sign({ email }, 'hemmx secret token', {
+    static createToken(data){
+        return jwt.sign(data, 'hemmx secret token', {
             expiresIn: maxAge
         });
     };
@@ -32,12 +30,36 @@ class userController {
               };
               
             //Validation
-            users.add(user)
+            User.add(user)
                 .then(result=>{
                     const token = userController.createToken(user.email);
-                    res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
-                    res.render('user/about', {data: email})
-                    res.redirect('http://localhost:2005')
+                    const transport = nodemailer.createTransport({
+                        service:"Gmail",
+                        auth: {
+                            user:"omarabbas2005@gmail.com",
+                            pass:"mozcpsmisulmutui"
+                        },
+                        tls: {
+                            rejectUnauthorized: false
+                        }
+                    })
+            
+                    const message = {
+                        from:'omarabbas2005@gmail.com',
+                        to: req.body.email,
+                        subject: "Email Confirmation",
+                        html: `<h1>Please Confirm Your Email</h1>
+                        <a href="http://localhost:2005/user/confirm?token=${token}">Confirm Your Email</a>
+                        <p>This link will expire in 1 hour.</p>  `
+                    }
+            
+                    transport.sendMail(message, (err, data)=>{
+                        if (err) {
+                            console.log(err)
+                        } else {
+                                res.redirect('http://localhost:2005/login');
+                        }
+                    })
                 })
                 .catch(err=>{
                     res.status(400).json({success:false,
@@ -55,14 +77,13 @@ class userController {
     static login(req, res) {
         let email = req.body.email;
         let password = req.body.password;
-        let loginData = users.getLoginData(email);
+        let loginData = User.getLoginData(email);
         loginData.then(data=>{
             let hashedPass = data[0].password;
-        
             hashText.compareDecryptWithEncrypt(password, hashedPass)
                 .then(correct => {
                     if (correct) {
-                        let token = this.createToken(email);
+                        let token = this.createToken({email: email, type: "user"});
                         res.cookie('jwt', token, { httpOnly: true, maxAge: maxAge * 1000 });
                         res.redirect('http://localhost:2005')
                     } else {
@@ -107,7 +128,7 @@ class userController {
                 hSibling: req.body.hasSibling,
                 type: 1,
             };
-            Users.update(user).then(data=>{
+            User.update(user).then(data=>{
                 res.redirect('http://localhost:2005');
             });
         })
@@ -116,6 +137,15 @@ class userController {
     static logout(req, res) {
         res.clearCookie('jwt');
         res.redirect('/login');
+    }
+
+    static confirm(req, res) {
+        const decodedToken = jwt.verify(req.query.token, 'hemmx secret token');
+        const email = decodedToken.email;
+        User.confirm(email).then(data=>{
+            res.cookie('jwt', req.query.token, { httpOnly: true, maxAge: maxAge * 1000 });
+            res.redirect('http://localhost:2005/');
+        });
     }
 }
 
