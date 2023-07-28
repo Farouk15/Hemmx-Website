@@ -10,17 +10,19 @@ class TracksController {
         Track.all().then(data=>{
             Course.all().then(courses=>{
                 Instructor.all().then(instructors=>{
-                    if(res.locals.isLoggedIn) {
-                        if(res.locals.type == "admin") {
-                            Authorization.checkAdmin(req, res).then(admin => {
-                                res.render('admin/pages/tracks', {records: data, courses: courses, instructors: instructors, admin: admin});
-                            })
+                    Track.tracks_courses(data).then(track_courses=>{
+                        if(res.locals.isLoggedIn) {
+                            if(res.locals.type == "admin") {
+                                Authorization.checkAdmin(req, res).then(admin => {
+                                    res.render('admin/pages/tracks', {records: track_courses, courses: courses, instructors: instructors, admin: admin});
+                                })
+                            } else {
+                                res.redirect('/login')
+                            }
                         } else {
-                            res.redirect('/login')
+                            res.redirect('/dashboard/login')
                         }
-                    } else {
-                        res.redirect('/dashboard/login')
-                    }
+                    })
                 })
             })
         });

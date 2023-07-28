@@ -37,7 +37,11 @@
 										<tr>
 											<td><%= i++ %></td>
 											<td><%= record.name %></td>
-											<td id="<%= record.ID %>"></td>
+											<td>
+												<% record.track_courses.forEach( track_course => { %>
+													<%= track_course.course_name %>
+												<% }) %>
+											</td>
 											<td><%= record.price %></td>
 											<td><%= record.instructor_name %></td>
 											<td><%= record.description %></td>
@@ -109,15 +113,17 @@
 									
 														<div id="courses_checkbox" name="courses_checkbox" class="courses_checkbox">
 															<label for="" class="form-label py-3">Courses</label>
+															<% let z = 0; %>
 															<% courses.forEach(course =>{ %>
+																<% let x = record.track_courses.findIndex(track_course => {
+																	return track_course.id == course.id
+																}) %>
 																<div class="col-md-12">
-																	
 																	<div class="form-check form-check-inline" style="padding-right: 1.5em;">
-																		<input class="form-check-input require-two" name="C_ID" type="checkbox" id="course_<%= course.id %>" value="<%= course.id %>">
+																		<input class="form-check-input require-two"<%= x != -1 ? 'checked' : '' %> name="C_ID[]" type="checkbox" id="course_<%= course.id %>" value="<%= course.id %>">
 																		<label class="form-check-label" for="course_<%= course.id %>"><%= course.course_name %></label>
 																	</div>
 																</div>
-								
 															<% }); %>
 														</div>
 														
