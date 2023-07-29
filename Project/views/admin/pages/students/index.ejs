@@ -1,0 +1,54 @@
+<%- include('../../layouts/header'); %>
+    <div class="page-wrapper">
+      <div class="page-content">
+        
+        <div class="d-flex justify-content-between align-items-center">
+          <h6 class="mb-0 text-uppercase">Students</h6>
+        </div>
+        <div class="row">
+          <div class="col-xl-12 mx-auto">
+				<hr/>
+				<div class="card">
+					<div class="card-body">
+						<div class="table-responsive">
+							<table id="example2" class="table table-striped table-bordered">
+								<thead>
+									<tr>
+										<th>#</th>
+										<th>Name</th>
+										<th>E-mail</th>
+										<th>Registration Date</th>
+										<th>Birth Date</th>
+										<th>Phone Number</th>
+										<th>Parent Phone Number</th>
+										<th>Address</th>
+									</tr>
+								</thead>
+								<tbody id="tbody">
+									<% let i = 1; %>
+									<% records.forEach(record => { %>
+									<tr>
+										<td><%= i++ %></td>
+										<td><%= record.name %></td>
+										<td><%= record.email %></td>
+										<td><%= record.regD %></td>
+										<td><%= record.dob %></td>
+										<td><%= record.sMob %></td>
+										<td><%= record.pMob %></td>
+										<td><%= record.address %></td>
+									</tr>
+									<% }); %>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+						</div>
+					</div>
+				</div>
+	</div>
+<%- include('../../layouts/footer'); %>	
+<script type="text/javascript" src="/public/admin/assets/plugins/toastify/toastify.min.js"></script>
+<script src="/public/admin/assets/js/messages/index.js"></script>	
+</body>
+</html>
