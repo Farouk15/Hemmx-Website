@@ -30,3 +30,10 @@
     transition: transform 0.4s;
     background-color: #cadb2b;
 }
+
+@media ( max-width:991px)
+{
+    .login-btn{
+        width: 90%;
+    }
+}
