@@ -22,8 +22,16 @@ router.post('/update', (req,res)=>{
     adminsController.update(req, res);
 })
 
+router.post('/updateProfile', (req,res)=>{
+    adminsController.updateProfile(req, res);
+})
+
 router.get('/destroy',(req,res)=>{
     adminsController.destroy(req, res)
+})
+
+router.post('/login',(req,res)=>{
+    adminsController.login(req, res)
 })
 
 module.exports = router;

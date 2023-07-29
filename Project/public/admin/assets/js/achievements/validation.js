@@ -4,15 +4,17 @@ $(document).ready(function () {
             title :{
                 required : true, 
             },
-            type:{
+
+            description:{
                 required : true, 
+                minlength : 30
             },
-            // description:{
-            //     required : true, 
-            //     minlength : 30
-            // },
+            type:{
+                required : true
+                
+            },
             img:{
-                required : true, 
+                required : true
             }
         },
 
@@ -20,18 +22,17 @@ $(document).ready(function () {
             title:{
                 required:"Please enter a valid title",
             },
-            price:{
-                required : "Please enter a valid price",
+
+            description:{
+                required :"Please enter a valid description",
+                minlength: "Description must be a least 30 character"
             },
-            // description:{
-            //     required :"Please enter a valid description",
-            //     minlength: "Description must be a least 30 character"
-            // },
-            topic:{
-                required : "Please enter a valid Category",
+            type:{
+                required :"Please enter a valid type"
             },
+
             img:{
-                required : "Please upload your image", 
+                required : "Please upload your image"
             }
         }
 
@@ -44,10 +45,10 @@ $(document).ready(function () {
             type:{
                 required : true, 
             },
-            // description:{
-            //     required : true, 
-            //     minlength : 30
-            // },
+            description:{
+                required : true, 
+                minlength : 30
+            },
             img:{
                 required : false, 
             }
@@ -60,16 +61,17 @@ $(document).ready(function () {
             price:{
                 required : "Please enter a valid price",
             },
-            // description:{
-            //     required :"Please enter a valid description",
-            //     minlength: "Description must be a least 30 character"
-            // },
+            
+            description:{
+                required :"Please enter a valid description",
+                minlength: "Description must be a least 30 character"
+            },
             topic:{
                 required : "Please enter a valid category",
             }
-            // ,
-            // img:{
-            //     required : "Please upload your image", 
-            // }
+            ,
+            img:{
+                required : "Please upload your image", 
+            }
         }})
 })

@@ -32,7 +32,7 @@ class UserViewsController {
     }
 
     static login(req, res) {
-        if(res.locals.isLoggedIn) {
+        if(res.locals.isLoggedIn && res.locals.type == "user") {
             Authorization.checkUser(req, res).then(user => {
                 res.redirect('/')
             })

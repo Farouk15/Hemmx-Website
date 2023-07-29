@@ -41,7 +41,7 @@
                                     <div id="courses_checkbox" name="courses_checkbox" class="courses_checkbox">
                                         <% courses.forEach(course =>{ %>
                                         <div class="form-check form-check-inline" style="padding-right: 1.5em;">
-                                            <input class="form-check-input require-two" name="C_ID" type="checkbox" id="course_<%= course.id %>" value="<%= course.id %>">
+                                            <input class="form-check-input require-two" name="C_ID[]" type="checkbox" id="course_<%= course.id %>" value="<%= course.id %>">
                                             <label class="form-check-label" for="course_<%= course.id %>"><%= course.course_name %></label>
                                         </div>
                                         <% }); %>

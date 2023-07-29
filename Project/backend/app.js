@@ -4,7 +4,7 @@ const path = require('path');
 const cors = require('cors');
 const Authorization = require('./middleware/Authorization');
 const cookieParser = require('cookie-parser')
-// const Authorization = require('./middleware/Authorization');
+
 app.listen(2005);
 
 app.set('views', path.join(__dirname, '../views'));
@@ -17,7 +17,7 @@ app.use(express.json());
 
 app.use(express.urlencoded({extended:true}));
 
-app.use(cookieParser())
+app.use(cookieParser());
 
 app.use('/', Authorization.isLoggedIn);
 app.use('/dashboard', Authorization.isLoggedIn);
@@ -51,6 +51,7 @@ const adminsRouter = require('./routes/admin/admins.route');
 // Define User Routes
 const userViewsRouter = require('./routes/user/userViews.route');
 const usersRouter = require('./routes/user/user.route');
+const empformrouter = require('./routes/user/empform.route');
 
 app.use('/dashboard', indexRoutes);
 app.use('/dashboard/courses', coursesRoutes);
@@ -70,3 +71,4 @@ app.use('/dashboard/admins', adminsRouter);
 
 app.use('/', userViewsRouter);
 app.use('/user', usersRouter);
+app.use('/empform', empformrouter);
