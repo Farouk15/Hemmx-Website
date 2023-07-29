@@ -20,9 +20,7 @@
 										<th>Age</th>
 										<th>Number</th>
 										<th>CV</th>
-										<th>Status</th>
 										<th>Action</th>
-										
 
 									</tr>
 								</thead>
@@ -36,18 +34,17 @@
 										<td><%= record.age %></td>
 										<td><%= record.number %></td>
 										<td>	
-											<a href="" download><%= record.cv %></a>
+											<a href="<%= record.cv %>" download><%= record.cv %></a>
 										</td>
-										<td><%= record.status %></td>
 
 										<td>
-										<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#updateModal<%= record.id %>">
-											<a href="http://localhost:2005/dashboard/applications/accept?email=<%= record.email %>">Accept</a>
-										</button>
+										<a href="http://localhost:2005/dashboard/applications/accept?email=<%= record.email %>" class="btn btn-success">
+											Approve
+										</a>
 								
-										<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<%= record.id %>">
-											<a href="http://localhost:2005/dashboard/applications/reject?email=<%= record.email %>">Reject</a>
-										</button>    
+										<a href="http://localhost:2005/dashboard/applications/reject?email=<%= record.email %>" class="btn btn-danger">
+										  Reject
+										</a>    
 										</td>
 								
 									</tr>

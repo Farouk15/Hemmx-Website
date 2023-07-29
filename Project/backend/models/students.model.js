@@ -4,9 +4,9 @@ class Student {
 
     static all() {
         return new Promise((resolve, reject) => { 
-            db.table('students')
-            .getAll().then(course_category =>{
-                resolve(course_category);
+            db.table('users')
+            .getAll().then(students =>{
+                resolve(students);
             }).catch(err => {
                 reject(err);
             })

@@ -42,4 +42,8 @@ router.get('/contact', (req,res)=>{
     UserViewsController.contact(req, res);
 })
 
+router.get('/profile', (req,res)=>{
+    UserViewsController.profile(req, res);
+})
+
 module.exports = router;

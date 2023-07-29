@@ -1,0 +1,46 @@
+<%- include('../../layouts/header'); %>
+<div class="page-wrapper">
+    <div class="page-content">
+        <div class="row">
+            <div class="col-xl-8 mx-auto">
+                <h6 class="mb-0 text-uppercase">Update Profile</h6>
+                <hr/>
+                <div class="card border-top border-0 border-4 border-primary">
+                    <div class="card-body p-5">
+                        <div class="card-title d-flex align-items-center">
+                            <div><i class="bx bx-news me-1 font-22 text-primary"></i>
+                            </div>
+                            <h5 class="mb-0 text-primary">Update Profile</h5>
+                        </div>
+                        <hr>
+                        <form class="row g-3" method="post" action="http://localhost:2005/dashboard/admins/updateProfile">
+                            <input type="hidden" name="id" value="<%= admin[0].id %>">
+                            <div class="col-12">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" name="name" value="<%= admin[0].name %>" class="form-control" required>
+                            </div>
+                        
+                            <div class="col-12">
+                                <label class="form-label">Your Email</label>
+                                <input type="email" name="email" value="<%= admin[0].email %>" class="form-control" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Your Password</label>
+                                <input type="password" name="password" class="form-control">
+                            </div>
+                        
+                            <div class="col-12">
+                                <button class="btn btn-primary" type="submit">Update Profile</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+	<%- include('../../layouts/footer'); %>
+	<script src="/public/admin/assets/js/news/validation.js"></script>
+</body>
+</html>
+

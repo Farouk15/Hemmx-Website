@@ -4,7 +4,7 @@ class StudentsController {
     
     static index(req, res) {
         Student.all().then(data=>{
-            res.send({'results': data})
+            res.render('admin/pages/students',{records: data})
         });
     }
 

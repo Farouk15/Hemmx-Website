@@ -1,87 +1,87 @@
-// const permissionModel = require("../models/permission.model");
-// const userModel = require("../models/user.model");
-// const Authentication = require("./Authentication");
-
-// class Authorization{
-//     async authorize(req, res, next){
-//         console.log("authorize method");
-//         let token =req.headers.token;
-//         if(token==undefined || token =="" || token==null || token=="null"){
-//             res.status(400).json({success:false, error: "you must add token to your headers" });
-//         }else{
-//             Authentication.decodeToken(token)
-//                 .then(decodeToken=>{
-//                     userModel.find(decodeToken.username)
-//                         .then(data=>{
-                           
-//                             var isAdmin = data[0][0].isAdmin;
-//                             var isStudent = data[0][0].isStudent;
-//                             if(isAdmin)
-//                             permissionModel.find("admin", req.url,req.method).then(data=>{
-//                                 console.log("isAdmin")
-//                                 console.log(data[0])
-//                                 if(data[0].length>0) next();else
-//                                 res.status(401).json({success:false, error: "Not Authorized" });});
-//                             else if(isStudent)
-//                                 permissionModel.find("user", req.url,req.method).then(data=>{
-//                                     if(data[0].length>0) next();else
-//                                     res.status(401).json({success:false, error: "Not Authorized" });});
-//                             else
-//                                 res.status(401).json({success:false, error: "Not Authorized" });
-//                         }).catch(err=>{
-//                             res.status(400).json({success:false, error: err.message });
-//                         })
-                    
-//                 }).catch(err=>{
-//                     res.status(400).json({success:false, error: "your token not valid" });
-//                 })
-            
-//         }
-//     }
-// }
-// module.exports = new Authorization;
-
 const jwt = require('jsonwebtoken');
-const User = require('../models/user/user.model');
+const Admin = require('../models/admin.model');
+const User = require('../models/user.model');
+class Authorization {
 
-const requireAuth = (req, res, next) => {
-    const token = req.cookies.jwt;
-  
-    // check json web token exists & is verified
-    if (token) {
-      jwt.verify(token, 'hemmx secret token', (err, decodedToken) => {
-        if (err) {
-          console.log(err.message);
-          res.redirect('/login');
-        } else {
-          console.log(decodedToken);
-          next();
-        }
-      });
-    } else {
-      res.redirect('/login');
-    }
-  };
-  
-  // check current user
-  const checkUser = (req, res, next) => {
+  static isLoggedIn = (req, res, next) => {
     const token = req.cookies.jwt;
     if (token) {
-      jwt.verify(token, 'hemmx secret token', async (err, decodedToken) => {
-        if (err) {
-          res.locals.user = null;
-          next();
+      try {
+        const decodedToken = jwt.verify(token, 'hemmx secret token');
+        if(decodedToken.email) {
+          res.locals.isLoggedIn = true;
+          if(decodedToken.type == "user") {
+            res.locals.type = "user";
+            next();
+          } else if(decodedToken.type == "admin") {
+            res.locals.type = "admin";
+            next();
+          }
         } else {
-          let user = await User.find(decodedToken.email);
-          res.locals.user = user;
+          res.locals.isLoggedIn = false;
+          res.locals.type = null;
           next();
         }
-      });
+      } catch (error) {
+        res.locals.isLoggedIn = false;
+        res.locals.type = null;
+        next();
+      }
     } else {
-      res.locals.user = null;
+      res.locals.isLoggedIn = false;
+      res.locals.type = null;
       next();
     }
   };
   
-  
-  module.exports = { requireAuth, checkUser };
+  static checkUser(req, res) {
+    return new Promise((resolve, reject) => {
+      const token = req.cookies.jwt;
+      if (token) {
+        jwt.verify(token, 'hemmx secret token', async (err, decodedToken) => {
+          if (err) {
+            res.redirect('/login');
+            reject('Invalid token');
+          } else {
+            try {
+              const user = await User.find(decodedToken.email);
+              resolve(user)
+            } catch (error) {
+              reject(error);
+            }
+          }
+        });
+      } else {
+        res.redirect('/login');
+        reject('Token not found');
+      }
+    });
+  }  
+
+  static checkAdmin(req, res) {
+    return new Promise((resolve, reject) => {
+      const token = req.cookies.jwt;
+      if (token) {
+        jwt.verify(token, 'hemmx secret token', async (err, decodedToken) => {
+          if (err) {
+            res.redirect('/dashboard/login');
+            reject('Invalid token');
+          } else {
+            try {
+              const admin = await Admin.find(decodedToken.email);
+              resolve(admin)
+            } catch (error) {
+              reject(error);
+            }
+          }
+        });
+      } else {
+        res.redirect('/dashboard/login');
+        reject('Token not found');
+      }
+    });
+  }  
+
+}
+
+module.exports = Authorization;

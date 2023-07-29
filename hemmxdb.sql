@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 24, 2023 at 03:49 AM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 8.1.6
+-- Generation Time: Jul 10, 2023 at 09:20 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -31,7 +31,7 @@ CREATE TABLE `about_us` (
   `id` tinyint(1) NOT NULL,
   `description` varchar(1000) NOT NULL,
   `image` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `about_us`
@@ -52,7 +52,7 @@ CREATE TABLE `account` (
   `password` mediumtext NOT NULL,
   `email` mediumtext NOT NULL,
   `name` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -66,7 +66,7 @@ CREATE TABLE `achievements` (
   `description` varchar(500) NOT NULL,
   `img` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`img`)),
   `type` char(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `achievements`
@@ -87,19 +87,46 @@ INSERT INTO `achievements` (`id`, `title`, `description`, `img`, `type`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `admin`
+-- Table structure for table `applications`
 --
 
-CREATE TABLE `admin` (
-  `username` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `applications` (
+  `id` int(11) NOT NULL,
+  `name` varchar(40) NOT NULL,
+  `email` varchar(60) NOT NULL,
+  `age` int(11) NOT NULL,
+  `number` int(20) NOT NULL,
+  `cv` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `admin`
+-- Dumping data for table `applications`
 --
 
-INSERT INTO `admin` (`username`) VALUES
-('hemmx');
+INSERT INTO `applications` (`id`, `name`, `email`, `age`, `number`, `cv`) VALUES
+(1, 'hkfdbj', ';isflhdzk.chnlk.fd', 973, 55, ''),
+(2, 'hkfdbj', ';isflhdzk.chnlk.fd', 973, 55, ''),
+(3, 'jksfdn,mc', 'vsdmhbc,', 545, 354354, 'jkfdvhnj,nfdkc'),
+(4, 'jksfdn,mc', 'vsdmhbc,', 545, 354354, 'jkfdvhnj,nfdkc'),
+(5, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
+(6, 'kgjgh', 'vsdmhbc,', 3544, 5454354, 'ugkjghkjl'),
+(7, 'dasd', 'asdas', 0, 0, '{\"data\":[\"6d68d1b0-1e35-11ee-9da1-657fbf3d66cf.sql\"]}');
+-- Table structure for table `admins`
+--
+
+CREATE TABLE `admins` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `email` varchar(200) NOT NULL,
+  `password` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admins`
+--
+
+INSERT INTO `admins` (`id`, `name`, `email`, `password`) VALUES
+(4, 'Omar', 'omarabbas2005@gmail.com', '$2b$10$Cwjo228dyjpPRYrkdUtxWeNvL8xP22Xu6TcssI07w0A');
 
 -- --------------------------------------------------------
 
@@ -111,7 +138,7 @@ CREATE TABLE `branches` (
   `ID` tinyint(126) NOT NULL,
   `address` mediumtext NOT NULL,
   `phone_number` tinyint(126) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -130,7 +157,7 @@ CREATE TABLE `contact` (
   `instagram` mediumtext NOT NULL,
   `linkedin` mediumtext NOT NULL,
   `skype` mediumint(9) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -153,7 +180,7 @@ CREATE TABLE `courses` (
   `schedule` mediumtext DEFAULT NULL,
   `sessions` int(11) NOT NULL,
   `hours` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `courses`
@@ -188,7 +215,7 @@ DELIMITER ;
 CREATE TABLE `course_category` (
   `id` smallint(20) NOT NULL,
   `name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `course_category`
@@ -214,7 +241,7 @@ CREATE TABLE `instructors` (
   `image` mediumtext NOT NULL,
   `specialize` char(254) NOT NULL,
   `details` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `instructors`
@@ -237,7 +264,7 @@ CREATE TABLE `latest_news` (
   `description` mediumtext NOT NULL,
   `date` datetime NOT NULL,
   `expiration_date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `latest_news`
@@ -259,7 +286,7 @@ CREATE TABLE `message` (
   `message` varchar(200) NOT NULL,
   `date` date NOT NULL DEFAULT current_timestamp(),
   `approved` tinyint(5) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `message`
@@ -276,26 +303,6 @@ INSERT INTO `message` (`id`, `name`, `email`, `message`, `date`, `approved`) VAL
 -- --------------------------------------------------------
 
 --
--- Table structure for table `permission`
---
-
-CREATE TABLE `permission` (
-  `role` varchar(40) NOT NULL,
-  `url` varchar(40) NOT NULL,
-  `method` varchar(40) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `permission`
---
-
-INSERT INTO `permission` (`role`, `url`, `method`) VALUES
-('admin', '*', '*'),
-('viewer', '/users/', 'POST');
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `promo_code`
 --
 
@@ -305,7 +312,7 @@ CREATE TABLE `promo_code` (
   `discount` smallint(10) NOT NULL,
   `markter_id` smallint(10) NOT NULL,
   `expiration_date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `promo_code`
@@ -327,7 +334,7 @@ CREATE TABLE `request_registration` (
   `password` mediumtext NOT NULL,
   `email` mediumtext NOT NULL,
   `name` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `request_registration`
@@ -350,7 +357,7 @@ CREATE TABLE `students` (
   `degree` enum('excellent','very good','good','acceptable','bad') NOT NULL,
   `phone_number` int(11) NOT NULL,
   `branch` char(254) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `students`
@@ -378,7 +385,7 @@ CREATE TABLE `tracks` (
   `schedule` mediumtext NOT NULL,
   `price` smallint(255) NOT NULL,
   `duration` mediumtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks`
@@ -408,7 +415,7 @@ CREATE TABLE `tracks_courses_relations` (
   `id` int(11) NOT NULL,
   `course_id` int(11) NOT NULL,
   `track_id` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tracks_courses_relations`
@@ -420,7 +427,7 @@ INSERT INTO `tracks_courses_relations` (`id`, `course_id`, `track_id`) VALUES
 (27, 123, 1),
 (28, 1, 5),
 (29, 2, 5),
-(30, 3, 5),
+(30, 3, 6),
 (31, 120, 5),
 (32, 124, 2),
 (33, 125, 2);
@@ -442,23 +449,25 @@ CREATE TABLE `users` (
   `sMob` varchar(255) NOT NULL,
   `address` varchar(255) NOT NULL,
   `exp` varchar(255) NOT NULL,
-  `hSibling` varchar(255) NOT NULL,
-  `type` int(5) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `hSibling` tinyint(1) NOT NULL,
+  `type` int(5) NOT NULL,
+  `isConfirmed` tinyint(2) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `password`, `regD`, `dob`, `pMob`, `sMob`, `address`, `exp`, `hSibling`, `type`) VALUES
-(1, 'final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', '', '', '', '', '', '', '', 3),
-(2, 'gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', '', '', '', '', '', '', '', 3),
-(3, 'hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', '', '', '', '', '', '', '', 1),
-(4, 'o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '', '', '', '', '', '', '', 0),
-(8, 'oo', 'oo@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '2018-5-5', '2008-5-5', '01111111', '0111115', 'home', 'very good', 'yes', 1),
-(9, 'omar', 'omar234@gmail.com', '$2b$10$WAai6g1iDaTruUYtsu/Bo.dvpZ5OynaW3YV6RSuVROrmxORBg1XBK', '2023-06-23 10:17:36.425000', '2004/8/4', '01142011650', '01111333332', 'helwan', 'very good', 'no', 1),
-(13, 'Ahmed Mohamed Abdel Hamied Morsy', 'ahmedmorsi3634@gmail.com', '$2b$10$bPNsa0IBu3Wadv9ohddOOOMFVw4M1VBnPVOhTAWtuTYMyQYRcyqZe', '2023-06-23 21:36:28.871', '2023-06-22', '+201017479880', '01005267279', 'Egypt, Cairo, Ain Helwan Salah El din towers', '3', 'Yes', 1),
-(14, 'Ahmed Mohamed Abdel Hamied Morsy', 'ahmedmorsy3634@gmail.com', '$2b$10$f0ZeKms/m.2Oh2c73UT5iOsT5kVFcfFvfKVxFCgvMEs4xvm4.1Evi', '2023-06-24 03:12:59.648', '2023-06-13', '+201017479880', '01005267279', 'Egypt, Cairo, Ain Helwan Salah El din towers', '4', 'Yes', 1);
+INSERT INTO `users` (`id`, `name`, `email`, `password`, `regD`, `dob`, `pMob`, `sMob`, `address`, `exp`, `hSibling`, `type`, `isConfirmed`) VALUES
+(1, 'final', 'final@gmail.com', '$2b$10$DHpU63yTdlVUqEhCl5NQsOZtGnvNTo4TmQMrkQMGki7jqTrPJcYVi', '', '', '', '', '', '', 0, 3, 0),
+(2, 'gg', 'gg@gmail.com', '$2b$10$Cb826ovsT30IrTTI59epy.tNpeteerAbi4vRlp.NfB3bWuvxWWTLa', '', '', '', '', '', '', 0, 3, 0),
+(3, 'hemmx', 'hemmx@gmail.com', '$2b$10$sy5Msb9ZvkIPnW1n2/GQq.TIW0HI9HUMUT3iZQESlBNg0RoD3XdAK', '', '', '', '', '', '', 0, 1, 0),
+(4, 'o', 'o@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '', '', '', '', '', '', 0, 0, 0),
+(8, 'oo', 'oo@gmail.com', '$2b$10$KARD0eiepTxFQ/XauXWeZ.KFvTDJm9/ftlctgvKlOOnpREfhcR9/6', '2018-5-5', '2008-5-5', '01111111', '0111115', 'home', 'very good', 0, 1, 0),
+(9, 'omar', 'omar234@gmail.com', '$2b$10$WAai6g1iDaTruUYtsu/Bo.dvpZ5OynaW3YV6RSuVROrmxORBg1XBK', '2023-06-23 10:17:36.425000', '2004/8/4', '01142011650', '01111333332', 'helwan', 'very good', 0, 1, 0),
+(20, 'Mohamed', 'mohamed@gmail.com', '$2b$10$54waufd6tFPM2rfSPnF3C.tsRUvoeTvUfBTaomJxIvnuAh3vBQAGe', '2023-07-07 21:18:59.435', '2023-07-04', '01017479880', '01017479880', 'Salah El dien towers', 'no', 0, 1, 0),
+(21, 'Ahmed Morsy', 'ahmedmorsy9875@gmail.com', '$2b$10$mHrJs/B4FOUP33VO4wft3uUwaGIi9or7D/uSZQzk/BrRi8ng.WlDm', '2023-07-07 21:48:50.642', '2023-06-29', '01017479880', '01005267279', 'Salah El dien towers', 'no', 0, 1, 0),
+(37, 'Omar ahmed', 'omartpp9741@gmail.com', '$2b$10$na.oLcSAF8K5KKXb5OEx7.tLDmoN2JqXYn9Miy9DdXuKuI.cVoaWO', '2023-07-09 21:55:19.735', '2023-07-12', '01140149948', '01140149948', 'Ismail kamel', '5', 0, 1, 1);
 
 --
 -- Indexes for dumped tables
@@ -484,10 +493,15 @@ ALTER TABLE `achievements`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `admin`
+-- Indexes for table `applications`
 --
-ALTER TABLE `admin`
-  ADD UNIQUE KEY `username` (`username`);
+ALTER TABLE `applications`
+  ADD PRIMARY KEY (`id`);
+-- Indexes for table `admins`
+--
+ALTER TABLE `admins`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- Indexes for table `branches`
@@ -585,6 +599,16 @@ ALTER TABLE `achievements`
   MODIFY `id` smallint(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
+-- AUTO_INCREMENT for table `applications`
+--
+ALTER TABLE `applications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+-- AUTO_INCREMENT for table `admins`
+--
+ALTER TABLE `admins`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
@@ -648,7 +672,7 @@ ALTER TABLE `tracks_courses_relations`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- Constraints for dumped tables
